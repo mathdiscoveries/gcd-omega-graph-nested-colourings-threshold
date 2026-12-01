@@ -1,0 +1,351 @@
+{
+  "schema_version": 2,
+  "target": "GcdOmegaGraphNestedColouringsThreshold",
+  "spec_module": "Challenge",
+  "source_doc": "note-d1.md",
+  "sources_sha256": "112aa93281413a411d03e11fb34c6ff446f00aae4b776fe621cacee09ba7d0d7",
+  "packet_sha256": "86cf27f2f698323275c8192a966badb0f5e1e53e1778d3e84487009e6023390e",
+  "spec_author": {
+    "model": "gemini-4-neon-xhigh",
+    "family": "google"
+  },
+  "auditors": [
+    {
+      "seat": "lean-auditor-blind",
+      "model": "claude-opus-5-5",
+      "family": "anthropic",
+      "verdict": "PASS",
+      "blocking_reds": 0,
+      "notes": "Blind cross-family statement-fidelity audit of all 21 Challenge.lean theorems against note-d1.md, using the sealed Phase-1 back-translation (PHASE1.sha256 verified). All 21 are graded exact, including the 5 headline results: Theorem (i), Theorem (ii) in list and prefix form, and the Corollary at k >= 1 and k = 0. 21/21 count as Lean; 0 weaker, 0 different, 0 unformalized; 0 blocking reds. The 9 trusted definitions are exact, and Defs.lean is byte-identical to Challenge.lean's definition block. All 10 footguns are signed off and none distorts a statement. All 18 hypothesis-bearing theorems have matching Sanity witnesses. The source scan found 0 sorry outside Challenge.lean, 0 admit, 0 native_decide, 0 axiom, 0 unsafe, 0 implemented_by and 0 @[extern]; the 9 decide +kernel uses are kernel-checked. Verify.lean and comparator.json cover all 21 theorems. Strength deviations all run toward greater generality: G_eq_bot proves n < 2 * 2^k against the note's n < 2^k, half_threshold covers k >= 1 against the k >= 9 context, forced_clique is graph-free, and several rows also allow N = 0. Non-blocking hardening items, outside note Section 0 and recorded in audit.md: (a) chi(G_n^(k)) = lim_k(n) + 1 for n <= 35 * 2^k is proved in the note and used privately in Main.lean but is not a Challenge theorem; (b) the minimality and 17-vertex remarks of Lemma 2 are not stated; (c) Solution.lean's title phrase \"optimal on every initial segment exists exactly for N < 35 * 2^k\" follows from Lean-proved facts but is not itself a Challenge statement; (d) comparator.json has definition_names = []. Not run here: lake build, #print axioms and the comparator, which have no toolchain or Mathlib build in this sandbox; the axiom footprint rests on the gate's build receipts."
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "C1",
+      "is_main": true,
+      "lean_theorem": "GcdOmegaGraphNestedColouringsThreshold.colourZero_isNested",
+      "informal_statement": "(i) For k = 0, the colouring c(1) = 0, c(x) = pi(lpf(x)) for x >= 2 is a nested colouring of G_N^(0) for every N >= 1.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "e04b4d006a806a31bb7e23adbdeacb27075a65e884a71b9247f7437c70ecac6a",
+      "nonvacuous_witness": "GcdOmegaGraphNestedColouringsThreshold.Sanity.colourZero_isNested_nonvacuous",
+      "notes": "Theorem (i). Lean: forall N, IsNested N 0 colourZero, with colourZero x = if x = 1 then 0 else primeCounting (minFac x); minFac x is lpf(x) for x >= 2, so this is the note's c. IsNested is the list form (proper on G_N^(0) and c(x) <= lim_0(x) = pi(x) for every vertex), which is the meaning the note fixes in Section 2.2 (\"From here on \"nested\" means list-nested\") and exactly what Section 3 proves. The literal Section 1 prefix-form reading follows for the same colouring by isNestedPrefix_of_isNested (Lean-proved, row C6). Lean also covers N = 0 (vacuous). No hypothesis added, nothing weakened."
+    },
+    {
+      "claim_id": "C2",
+      "is_main": true,
+      "lean_theorem": "GcdOmegaGraphNestedColouringsThreshold.exists_isNested_iff",
+      "informal_statement": "(ii) For every k >= 1 and N >= 1, G_N^(k) has a nested colouring if and only if N < 35 * 2^k.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "395fdb98a6da3bb6286597b3fb43eed46a64f6cbf10510522c76e1471f7ba94f",
+      "nonvacuous_witness": "GcdOmegaGraphNestedColouringsThreshold.Sanity.exists_isNested_iff_nonvacuous",
+      "notes": "Theorem (ii), list form. Lean: forall k N, 1 <= k -> 1 <= N -> ((exists c, IsNested N k c) <-> N < 35 * 2 ^ k). Same quantifiers, the same two hypotheses, both directions of the iff, and the threshold 35 * 2^k computed in N without truncation. \"Nested\" is the list form, the note's working meaning from Section 2.2 on; the literal Section 1 prefix form is the separate row exists_isNestedPrefix_iff. The existential ranges over all c : N -> N and only values on {1..N} are constrained, matching \"a map c from the vertex set to the nonnegative integers\". An encoding slip would break one direction: a too-sparse G would falsify non-existence at N = 35 * 2^k, and a too-strict deadline or adjacency would falsify existence at 35 * 2^k - 1. Sanity.lean pins G (edges 70~15, 70~21 at k = 1 and 4~8 at k = 2; non-edges 70/10, 70/14 and 4/8 at k = 1) and deadline (lim_1(70) = 11). An independent Python re-check here confirms that the embedded k = 8 certificate, restricted along x -> 2^(8-k) x, is nested at N = 35 * 2^k - 1 for k = 1..8, and that the 17-vertex set S of Section 5 has no list colouring at k = 1."
+    },
+    {
+      "claim_id": "C3",
+      "is_main": true,
+      "lean_theorem": "GcdOmegaGraphNestedColouringsThreshold.exists_isNestedPrefix_iff",
+      "informal_statement": "(ii) For every k >= 1 and N >= 1, G_N^(k) has a nested colouring if and only if N < 35 * 2^k.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "c49b2d41f44db9a4ed330d75cdecc8e7a3a4fbb74fffd790ea78c98d1002da6d",
+      "nonvacuous_witness": "GcdOmegaGraphNestedColouringsThreshold.Sanity.exists_isNestedPrefix_iff_nonvacuous",
+      "notes": "Theorem (ii), prefix form. Lean: forall k N, 1 <= k -> 1 <= N -> ((exists c, IsNestedPrefix N k c) <-> N < 35 * 2 ^ k), where IsNestedPrefix N k c says c is proper on G_N^(k) and |c({1..n})| <= lim_k(n) + 1 for every 1 <= n <= N. This is the note's literal Section 1 definition of \"nested\" (\"A proper colouring c of G_N^(k) is nested if for every n with 1 <= n <= N the set c({1, ..., n}) has at most lim_k(n) + 1 elements\"), so this row is the most literal formalization of Theorem (ii). Same hypotheses and threshold as the list form."
+    },
+    {
+      "claim_id": "C4",
+      "is_main": true,
+      "lean_theorem": "GcdOmegaGraphNestedColouringsThreshold.no_online_optimal_colouring",
+      "informal_statement": "For every k >= 1 there is no colouring of the positive integers whose restriction to {1, ..., n} is, for every n >= 1, a proper colouring of G_n^(k) with chi(G_n^(k)) colours.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "cf7b94c89cb2460defb082ddbea1c8893837ecd3e83128c55dd0620b78784de2",
+      "nonvacuous_witness": "GcdOmegaGraphNestedColouringsThreshold.Sanity.no_online_optimal_colouring_nonvacuous",
+      "notes": "Corollary, k >= 1. Lean: forall k, 1 <= k -> not exists c : N -> N, forall n, 1 <= n -> IsProperColouring n k c and forall m, (G n k).Colorable m -> |c({1..n})| <= m. \"With chi(G_n^(k)) colours\" is encoded as \"at most every m for which G_n^(k) is m-colourable\", which is at most chi(G_n^(k)) because the graph is finite and so Colorable chi holds. A proper colouring that uses t colours witnesses Colorable t, so the count is then exactly chi. The Lean predicate on c therefore coincides with the note's, and the negated existential is the same statement. The chromatic number enters through Mathlib's SimpleGraph.Colorable and not through the deadline, so the corollary is not reduced to Theorem (ii) by definition. Under a stricter palette reading (colours in {0..chi-1}) the Lean statement is at least as strong, because that class sits inside the Lean class. The negation is not an encoding triviality: c = id is proper on every G_n^(k), and the same predicate is satisfied at k = 0 by colourZero (colourZero_online_optimal). There is no hypothesis beyond 1 <= k, matching \"proved here without any external input\"."
+    },
+    {
+      "claim_id": "C5",
+      "is_main": true,
+      "lean_theorem": "GcdOmegaGraphNestedColouringsThreshold.colourZero_online_optimal",
+      "informal_statement": "For every k >= 1 there is no colouring of the positive integers whose restriction to {1, ..., n} is, for every n >= 1, a proper colouring of G_n^(k) with chi(G_n^(k)) colours. For k = 0 the colouring of (i) is such a colouring.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "348b2f176b16e21704ff5fa5da75f3e8bfeb537c1f809cc3e564c741ac5aba13",
+      "nonvacuous_witness": "GcdOmegaGraphNestedColouringsThreshold.Sanity.colourZero_online_optimal_nonvacuous",
+      "notes": "Corollary, k = 0. The claim is the second sentence; the first is quoted only as the referent of \"such a colouring\". Lean: forall n, 1 <= n -> IsProperColouring n 0 colourZero and forall m, (G n 0).Colorable m -> |colourZero({1..n})| <= m. This is the predicate of no_online_optimal_colouring (proper on every prefix, with at most and hence exactly chi colours), instantiated at k = 0 with the colouring of (i)."
+    },
+    {
+      "claim_id": "C6",
+      "is_main": false,
+      "lean_theorem": "GcdOmegaGraphNestedColouringsThreshold.isNestedPrefix_of_isNested",
+      "informal_statement": "List-nested implies nested: for n <= N, every x <= n has c(x) <= lim_k(x) <= lim_k(n) (lim_k nondecreasing), so c({1, ..., n}) is contained in {0, ..., lim_k(n)}, a set of lim_k(n) + 1 elements.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "da2e50bca95abfd4488c0c21ee429bcb1c535e56d133cef0da9442b616d98f6b",
+      "nonvacuous_witness": "GcdOmegaGraphNestedColouringsThreshold.Sanity.isNestedPrefix_of_isNested_nonvacuous",
+      "notes": "Lean: forall N k c, IsNested N k c -> IsNestedPrefix N k c, for the same c, as in the note (Section 2.2, first bullet)."
+    },
+    {
+      "claim_id": "C7",
+      "is_main": false,
+      "lean_theorem": "GcdOmegaGraphNestedColouringsThreshold.exists_isNested_iff_exists_isNestedPrefix",
+      "informal_statement": "G_N^(k) has a nested colouring iff it has a list-nested one",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "15c151a706a54b8a5e923559ae0aa4a6bd8f35d59712b8ccbd714f1a8c2421bd",
+      "nonvacuous_witness": "GcdOmegaGraphNestedColouringsThreshold.Sanity.exists_isNested_iff_exists_isNestedPrefix_nonvacuous",
+      "notes": "Lean: forall N k, (exists c, IsNested N k c) <-> exists c, IsNestedPrefix N k c. Like the note, it is an equivalence of existence, since the relabelling in order of first appearance changes the colouring. Lean also allows N = 0, where both sides hold trivially."
+    },
+    {
+      "claim_id": "C8",
+      "is_main": false,
+      "lean_theorem": "GcdOmegaGraphNestedColouringsThreshold.scaledClique_spec",
+      "informal_statement": "If n >= 2^k, the set Q_n = {2^k} together with {2^k p : p prime, 2^k p <= n} is a clique of G_n^(k) with pi(floor(n / 2^k)) + 1 = lim_k(n) + 1 elements",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "2297adde030a8a6e73d82322f1592ea3d8372e74502cbe5da89c3e4f642286e4",
+      "nonvacuous_witness": "GcdOmegaGraphNestedColouringsThreshold.Sanity.scaledClique_spec_nonvacuous",
+      "notes": "Lean: for 2^k <= n, every element of scaledClique n k lies in [1, n], any two distinct elements x, y have Omega(gcd(x, y)) = k (which, with membership in [1, n], is exactly adjacency in G n k), and the card is primeCounting (n / 2^k) + 1. scaledClique n k = {2^k} union {2^k p : p prime, 1 <= p <= floor(n / 2^k)}, which is Q_n because p <= floor(n / 2^k) <-> 2^k p <= n. The consequence chi(G_n^(k)) >= lim_k(n) + 1 is not a separate Challenge theorem; it is used inside the proof of colourZero_online_optimal."
+    },
+    {
+      "claim_id": "C9",
+      "is_main": false,
+      "lean_theorem": "GcdOmegaGraphNestedColouringsThreshold.G_eq_bot",
+      "informal_statement": "If n < 2^k, then G_n^(k) has no edges",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "7b2b3bce5f030f5373ea67f5e2d88e98dedaab60d96528cc55928393362f6c98",
+      "nonvacuous_witness": "GcdOmegaGraphNestedColouringsThreshold.Sanity.G_eq_bot_nonvacuous",
+      "notes": "Lean: forall n k, n < 2 * 2 ^ k -> G n k = bot. The Lean hypothesis is weaker than the note's n < 2^k, so the Lean theorem is strictly STRONGER. It also covers 2^k <= n < 2^(k+1), which is true: two distinct multiples of a common divisor g >= 2^k have maximum at least 2g >= 2^(k+1). This was checked numerically here for k <= 5, together with tightness at n = 2^(k+1). The note's sentence is the instance n < 2^k <= 2 * 2^k, a one-step specialization, so the quoted claim is fully covered. It is graded exact under this audit's stated convention: the Lean statement entails the quoted sentence by a one-step specialization and adds only true generality. The strength difference is disclosed in Challenge.lean's docstring (\"here for n < 2 * 2^k, which contains it\") and is listed in audit.md as the largest strength deviation among the 21 rows."
+    },
+    {
+      "claim_id": "C10",
+      "is_main": false,
+      "lean_theorem": "GcdOmegaGraphNestedColouringsThreshold.forced_clique",
+      "informal_statement": "Let v_0, v_1, ..., v_m be a clique of a graph and c a proper colouring with c(v_i) <= i for each i. Then c(v_i) = i for every i.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "1a7f084c0624333f2aa3bdfdcdf12a4fcda1c610cc316bb1f040c7d8ee07299c",
+      "nonvacuous_witness": "GcdOmegaGraphNestedColouringsThreshold.Sanity.forced_clique_nonvacuous",
+      "notes": "Lean: for any c : N -> N and list v : List N, if c v[i] != c v[j] for distinct positions i != j and c v[i] <= i at every position, then c v[i] = i at every position. In the note's proof, the hypotheses \"clique + proper colouring\" are used only through their consequence \"pairwise distinct colours along the list\", which is exactly the Lean hypothesis. Lean is therefore the graph-free abstraction and implies the note's lemma for any graph on naturals; for another vertex type, compose with an enumeration. Obstruction.lean applies it to the 12-vertex clique of G_70^(1) through adjacency, exactly as Section 5 step 1 does. Exact, a generalization by abstraction with no weakening."
+    },
+    {
+      "claim_id": "C11",
+      "is_main": false,
+      "lean_theorem": "GcdOmegaGraphNestedColouringsThreshold.not_exists_isNested_70",
+      "informal_statement": "G_70^(1) has no nested colouring.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "6746c6cf8d55132c6bc33c0e6c5668ece2e7ff762f8da619cb8e9e3e339f4ebd",
+      "notes": "Lemma 2. Lean: not exists c, IsNested 70 1 c. This is the list form, the note's convention from Section 2.2 on; the prefix form is equivalent by exists_isNested_iff_exists_isNestedPrefix. The note's further remarks are not Challenge theorems: the subgraph induced on the 17-vertex set S already has no list colouring, and S is inclusion-minimal (audit.md, Section 6). Both remarks were re-checked here by exhaustive Python search."
+    },
+    {
+      "claim_id": "C12",
+      "is_main": false,
+      "lean_theorem": "GcdOmegaGraphNestedColouringsThreshold.cardFactors_gcd_two_pow_mul",
+      "informal_statement": "Let j >= 0. For x, y >= 1, gcd(2^j x, 2^j y) = 2^j gcd(x, y), so Omega(gcd(2^j x, 2^j y)) = j + Omega(gcd(x, y))",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "89a4adf624542b02ea0901f46dc7ccf7cb3e3d75e468105d477b9a9818a6c5b0",
+      "nonvacuous_witness": "GcdOmegaGraphNestedColouringsThreshold.Sanity.cardFactors_gcd_two_pow_mul_nonvacuous",
+      "notes": "Lemma 3, displayed identity. Lean: forall j x y, 1 <= x -> 1 <= y -> gcd(2^j x, 2^j y) = 2^j gcd(x, y) and Omega(gcd(2^j x, 2^j y)) = j + Omega(gcd(x, y)), with Omega = ArithmeticFunction.cardFactors (counted with multiplicity, as in Section 1). It has the same hypotheses; j >= 0 is automatic in N."
+    },
+    {
+      "claim_id": "C13",
+      "is_main": false,
+      "lean_theorem": "GcdOmegaGraphNestedColouringsThreshold.deadline_add_two_pow_mul",
+      "informal_statement": "lim_(k+j)(2^j x) = pi(floor(2^j x / 2^(k+j))) = lim_k(x)",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "80bd11433c39ddb9c522c12b48999b2149c652aadb6ef5a763203929fc916081",
+      "nonvacuous_witness": "GcdOmegaGraphNestedColouringsThreshold.Sanity.deadline_add_two_pow_mul_nonvacuous",
+      "notes": "Lemma 3, deadline scaling. Lean: forall k j x, deadline (k + j) (2 ^ j * x) = deadline k x, with deadline k x = primeCounting (x / 2 ^ k). It also holds at x = 0, which is not a vertex."
+    },
+    {
+      "claim_id": "C14",
+      "is_main": false,
+      "lean_theorem": "GcdOmegaGraphNestedColouringsThreshold.isNested_dilate",
+      "informal_statement": "If c is a nested colouring of G_M^(k+j) and 2^j N <= M, then x -> c(2^j x) is a nested colouring of G_N^(k). The same holds with \"proper colouring with colours in {0, ..., m - 1}\" in place of \"nested\".",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "304e7d921240622ed8fb47b58aaa7c2dba057e645fd8df8c2e5e6c99ad358beb",
+      "nonvacuous_witness": "GcdOmegaGraphNestedColouringsThreshold.Sanity.isNested_dilate_nonvacuous",
+      "notes": "Lemma 3(a). Lean, for 2^j N <= M: (A) IsNested M (k + j) c -> IsNested N k (x -> c (2^j x)); (B) forall m, IsProperColouring M (k + j) c -> (forall x in [1, M], c x < m) -> IsProperColouring N k (x -> c (2^j x)) and forall x in [1, N], c (2^j x) < m. \"Colours in {0, ..., m - 1}\" is encoded as c x < m on the vertex set. These are both clauses of the note. Lemma 3(b) is derived in Main.lean (private not_exists_isNested_threshold) and reaches the Challenge through exists_isNested_iff. The isomorphism remark is not stated; only the edge-preserving direction is needed."
+    },
+    {
+      "claim_id": "C15",
+      "is_main": false,
+      "lean_theorem": "GcdOmegaGraphNestedColouringsThreshold.isNested_mono",
+      "informal_statement": "If c is a nested colouring of G_N^(k) and 1 <= N' <= N, then c restricted to {1, ..., N'} is a nested colouring of G_N'^(k)",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "8d179f25ccb3407394893917fd378c6a7ad55772278a0016eff816c016e1c7ad",
+      "nonvacuous_witness": "GcdOmegaGraphNestedColouringsThreshold.Sanity.isNested_mono_nonvacuous",
+      "notes": "Section 2.4. Lean: forall N N' k c, N' <= N -> IsNested N k c -> IsNested N' k c. \"c restricted to {1..N'}\" is the same total function read on Vertices N'. Lean drops 1 <= N', and N' = 0 is vacuous. It uses the list form, per the note's convention from Section 2.2."
+    },
+    {
+      "claim_id": "C16",
+      "is_main": false,
+      "lean_theorem": "GcdOmegaGraphNestedColouringsThreshold.isNested_halfLift",
+      "informal_statement": "Let k >= 1 and 2 <= N < 3^k. If G_(floor(N/2))^(k-1) has a nested colouring c', then c(x) = c'(x/2) for even x <= N, c(x) = 0 for odd x <= N is a nested colouring of G_N^(k).",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "1b0c8e887a939f682b2c7db8f4605bd529f4d805964f5d09821836f800f3dd1c",
+      "nonvacuous_witness": "GcdOmegaGraphNestedColouringsThreshold.Sanity.isNested_halfLift_nonvacuous",
+      "notes": "Lemma 4. Lean: forall N k c', 1 <= k -> 2 <= N -> N < 3 ^ k -> IsNested (N / 2) (k - 1) c' -> IsNested N k (halfLift c'), with halfLift c' x = if 2 | x then c' (x / 2) else 0. The hypotheses are the same. N / 2 is the floor the note writes, and k - 1 is exact under 1 <= k. halfLift has no activity guard, matching the note's construction in which every even x takes c'(x/2); Sanity.halfLift_even_inactive pins this."
+    },
+    {
+      "claim_id": "C17",
+      "is_main": false,
+      "lean_theorem": "GcdOmegaGraphNestedColouringsThreshold.isProperColouring_halfLift",
+      "informal_statement": "The same holds with \"proper colouring with colours in {0, ..., m - 1}\" (m >= 1) in place of \"nested\".",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "2529515fa8e1d05156f039162306b6b336e739890e0d8e40646af718c96d3ab0",
+      "nonvacuous_witness": "GcdOmegaGraphNestedColouringsThreshold.Sanity.isProperColouring_halfLift_nonvacuous",
+      "notes": "Lemma 4, proper m-colouring version; the sentence refers to Lemma 4 just before it in Section 7. Lean has the same hypotheses as isNested_halfLift plus 1 <= m, IsProperColouring (N / 2) (k - 1) c' and c' x < m on [1, N / 2]. Its conclusion is IsProperColouring N k (halfLift c') and halfLift c' x < m on [1, N]."
+    },
+    {
+      "claim_id": "C18",
+      "is_main": false,
+      "lean_theorem": "GcdOmegaGraphNestedColouringsThreshold.threshold_cmp_three_pow",
+      "informal_statement": "35 * 2^k < 3^k for every k >= 9, and 35 * 2^k > 3^k for 0 <= k <= 8.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "d291d06a3311448c90611e981a585fc5037fe73622d8e39f3d121a09cd11d818",
+      "nonvacuous_witness": "GcdOmegaGraphNestedColouringsThreshold.Sanity.threshold_cmp_three_pow_nonvacuous",
+      "notes": "Lemma 5. Lean: forall k, (9 <= k -> 35 * 2 ^ k < 3 ^ k) and (k <= 8 -> 3 ^ k < 35 * 2 ^ k). 0 <= k is automatic in N."
+    },
+    {
+      "claim_id": "C19",
+      "is_main": false,
+      "lean_theorem": "GcdOmegaGraphNestedColouringsThreshold.half_threshold",
+      "informal_statement": "floor(N/2) = 35 * 2^(k-1) - 1 since N is odd",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "f7d3821391bd20a9d800ae2a554040b48070c69e70ac727ffc7339122fc0956e",
+      "nonvacuous_witness": "GcdOmegaGraphNestedColouringsThreshold.Sanity.half_threshold_nonvacuous",
+      "notes": "Section 8; the same sentence fixes N = 35 * 2^k - 1. Lean: forall k, 1 <= k -> (35 * 2 ^ k - 1) / 2 = 35 * 2 ^ (k - 1) - 1. The note's sentence sits in the k >= 9 induction step, while the Lean statement holds for every k >= 1 (N is odd for every k >= 1) and so covers that context. 1 <= k is necessary: at k = 0 truncated subtraction makes the identity read 17 = 34, which is false. Under 1 <= k no subtraction truncates. Exact: the Lean statement covers the note's range, and the extra range is true."
+    },
+    {
+      "claim_id": "C20",
+      "is_main": false,
+      "lean_theorem": "GcdOmegaGraphNestedColouringsThreshold.exists_isNested_8959",
+      "informal_statement": "Let E(k) be the statement \"G_(35 * 2^k - 1)^(k) has a nested colouring\". - **E(8).** Each of the two stored nested colourings of G_8959^(8) in the pinned inputs is one (Section 9). One certificate suffices",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "20bcb8a8a75912425167362b962ad3369d54a357f2e47052b5567ba67d7d6e3c",
+      "notes": "The claim is E(8): G_8959^(8) has a nested colouring. Lean: exists c, IsNested 8959 8 c, proved in the kernel by decide +kernel checks of one embedded certificate. That certificate is CertData.nestedCert8959, whose header records it as the pod builder's nested-k8-n8959.json with sha256 892ef846..., the first pinned input. The second certificate (the shadow falsifier's) is not embedded or checked in Lean. The note itself says one certificate suffices, so E(8) is fully covered; \"each of the two\" is a provenance remark about a second file that this Lean does not check. An independent Python re-check of the embedded data found 162 distinct keys, equal to {x <= 8959 : Omega(x) >= 8}, 864 edges, every deadline c(x) <= pi(floor(x/256)) met, and a proper colouring, matching the note's Section 9 counts. Exact for E(8)."
+    },
+    {
+      "claim_id": "C21",
+      "is_main": false,
+      "lean_theorem": "GcdOmegaGraphNestedColouringsThreshold.colorable_8960",
+      "informal_statement": "Let M_k = 35 * 2^k and let C(k) be \"G_(M_k)^(k) has a proper colouring with colours in {0, ..., 11}\". - C(8): the stored proper 12-colouring of G_8960^(8) (Section 9).",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "lean_statement_sha256": "66ba1e0f791d9c5dfc21be7388a94f16af8e517b6a183fa09b5cada5c89276c8",
+      "notes": "C(8). Lean: (G 8960 8).Colorable 12, i.e. Nonempty ((G 8960 8).Coloring (Fin 12)): a proper colouring of G_8960^(8) with colours in Fin 12 = {0..11}, which is exactly C(8). It gives only chi <= 12; the matching chi >= 12 is scaledClique_spec at n = 8960, k = 8, as in the note. The embedded data is CertData.proper12Cert8960, recorded as proper12-k8-n8960.json with sha256 4bad8b09.... An independent re-check found 163 keys, equal to the active set at N = 8960, 900 edges, colours 0..11, and a proper colouring."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "kind": "division_operator",
+      "declaration": "GcdOmegaGraphNestedColouringsThreshold.deadline",
+      "justification": "x / 2 ^ k is floor division in N, and floor is the stated semantics: Section 0 writes lim_k(x) = pi(floor(x / 2^k)). The divisor 2^k >= 1 is never 0, so the x / 0 = 0 convention cannot fire. pi(floor(x / 2^k)) counts primes p with 2^k p <= x, the size of the scaled clique minus one, which keeps the deadline and the clique bound consistent. Pinned by Sanity.deadline_1_70 (pi(35) = 11) and deadline_scaling_ex."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "GcdOmegaGraphNestedColouringsThreshold.halfLift",
+      "justification": "x / 2 is evaluated only in the branch 2 | x, where it is the exact half. This is the note's c'(x/2) \"for even x\". Odd x take the literal 0. At x = 0 the guard holds and gives c'(0), but 0 is never a vertex, so no statement sees it."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "GcdOmegaGraphNestedColouringsThreshold.half_threshold",
+      "justification": "(35 * 2^k - 1) / 2 is the floor of an odd number, and the note writes floor(N/2) explicitly. For k >= 1, 35 * 2^k - 1 = 2 (35 * 2^(k-1) - 1) + 1, so the floor is exactly the right-hand side and nothing is rounded away. Checked numerically for k = 1..199."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "GcdOmegaGraphNestedColouringsThreshold.half_threshold",
+      "justification": "There are three N-subtractions: 35 * 2^k - 1 >= 69, k - 1 (exact under the hypothesis 1 <= k), and 35 * 2^(k-1) - 1 >= 34. None truncates in the hypothesis range. At k = 0 truncation would make the statement false ((35 - 1) / 2 = 17 vs 35 * 2^0 - 1 = 34), and 1 <= k excludes exactly that case. The note uses the identity only for k >= 9, inside this range."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "GcdOmegaGraphNestedColouringsThreshold.isNested_halfLift",
+      "justification": "N / 2 sets the source graph G_(floor(N/2))^(k-1), exactly the note's floor(N/2). Vertices (N / 2) = [1, floor(N/2)] is exactly the set of halves of even vertices of [1, N], because 2a <= N <-> a <= floor(N/2), so the domain neither loses nor gains vertices. The remaining division is the guarded x / 2 inside halfLift. Under 2 <= N, N / 2 >= 1, so the source graph is nonempty, as the note requires."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "GcdOmegaGraphNestedColouringsThreshold.isNested_halfLift",
+      "justification": "The only subtraction is k - 1 in the source graph's index, and the theorem assumes 1 <= k, so it is exact. This is the note's \"k >= 1\" and G^(k-1). Without that hypothesis k = 0 would truncate to 0, and the hypothesis is present."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "GcdOmegaGraphNestedColouringsThreshold.isProperColouring_halfLift",
+      "justification": "Same as isNested_halfLift. N / 2 is the note's floor(N/2), Vertices (N / 2) is exactly the halves of even vertices <= N, and the colour bound hypothesis c' x < m ranges over that same set. halfLift's division is guarded by 2 | x."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "GcdOmegaGraphNestedColouringsThreshold.isProperColouring_halfLift",
+      "justification": "k - 1 under the explicit hypothesis 1 <= k is exact, matching \"k >= 1\" and G^(k-1) in the note. The colour bound uses m with 1 <= m, so colour 0 on odd vertices is < m; no subtraction is involved."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "GcdOmegaGraphNestedColouringsThreshold.scaledClique",
+      "justification": "Icc 1 (n / 2 ^ k) filtered by Nat.Prime is {p prime : p <= floor(n / 2^k)} = {p prime : 2^k p <= n}, because p <= floor(n/2^k) <-> 2^k p <= n for 2^k >= 1. That is exactly the index set of Q_n in Section 2.3, and the divisor is never 0. When n < 2^k the filter is empty and the set is {2^k}, which lies outside [1, n]; the spec theorem rules this out with 2^k <= n, matching the note's \"If n >= 2^k\". Pinned by Sanity.scaledClique_6_1."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "GcdOmegaGraphNestedColouringsThreshold.scaledClique_spec",
+      "justification": "The cardinality primeCounting (n / 2 ^ k) + 1 uses the same floor as scaledClique and deadline, so |Q_n| = lim_k(n) + 1 holds literally, as the note states (\"pi(floor(n / 2^k)) + 1 = lim_k(n) + 1 elements\"). The divisor 2^k is nonzero and the hypothesis 2^k <= n makes 2^k a vertex."
+    }
+  ],
+  "trusted_definitions_reviewed": [
+    {
+      "declaration": "GcdOmegaGraphNestedColouringsThreshold.Vertices",
+      "status": "exact",
+      "notes": "abbrev Vertices n := Set.Icc 1 n (as a type), i.e. {1, ..., n}: the note's \"Vertices are the integers 1, ..., N\". Empty at n = 0 (all statements quantified over it are then vacuous); 0 is never a vertex, so every gcd of two vertices is >= 1 and Mathlib's Omega(0) = 0 convention never enters."
+    },
+    {
+      "declaration": "GcdOmegaGraphNestedColouringsThreshold.G",
+      "status": "exact",
+      "notes": "Adj x y := x != y and cardFactors (gcd x y) = k on Vertices n: the note's \"distinct x, y are adjacent exactly when Omega(gcd(x, y)) = k\". cardFactors is Omega with multiplicity, Omega(1) = 0, as in Section 1. symm and loopless are proof fields only. Sanity: repeated_factor_edge (4~8 at k = 2), repeated_factor_not_one (4/8 at k = 1, multiplicity counts), coprime_edge, no_loop, edge_70_15, edge_70_21, nonedge_70_10, nonedge_70_14."
+    },
+    {
+      "declaration": "GcdOmegaGraphNestedColouringsThreshold.deadline",
+      "status": "exact",
+      "notes": "deadline k x := primeCounting (x / 2 ^ k) = pi(floor(x / 2^k)) = lim_k(x). primeCounting n counts primes <= n (pi(0) = pi(1) = 0), and N-division is the floor the note writes. Sanity: deadline_1_70 (= 11), deadline_1_70_ne, deadline_scaling_ex, deadline_scaling_needs_shift."
+    },
+    {
+      "declaration": "GcdOmegaGraphNestedColouringsThreshold.IsProperColouring",
+      "status": "exact",
+      "notes": "forall x y : Vertices N, (G N k).Adj x y -> c x != c y with c : N -> N, i.e. \"c(x) != c(y) for every edge xy\" for a map into the nonnegative integers; only values on {1..N} matter, and every map on {1..N} extends to N. Sanity: isProperColouring_ex and not_isProperColouring_const."
+    },
+    {
+      "declaration": "GcdOmegaGraphNestedColouringsThreshold.IsNested",
+      "status": "exact",
+      "notes": "IsProperColouring N k c and forall x : Vertices N, c x <= deadline k x: the note's \"list-nested\" (\"c(x) <= lim_k(x) for every x <= N\"). Sanity: isNested_ex, not_isNested_exceeds."
+    },
+    {
+      "declaration": "GcdOmegaGraphNestedColouringsThreshold.IsNestedPrefix",
+      "status": "exact",
+      "notes": "IsProperColouring N k c and forall n, 1 <= n -> n <= N -> |image c (Icc 1 n)| <= deadline k n + 1: the note's Section 1 \"nested, prefix form\" (\"for every n with 1 <= n <= N the set c({1, ..., n}) has at most lim_k(n) + 1 elements\"). Sanity: isNestedPrefix_ex, not_isNestedPrefix_const."
+    },
+    {
+      "declaration": "GcdOmegaGraphNestedColouringsThreshold.colourZero",
+      "status": "exact",
+      "notes": "if x = 1 then 0 else primeCounting (minFac x): \"c(1) = 0, c(x) = pi(lpf(x)) for x >= 2\" (minFac x = lpf(x) for x >= 2). colourZero 0 = pi(2) = 1 is irrelevant, since 0 is not a vertex. Sanity: colourZero_values (c(1) = 0, c(6) = 1), colourZero_six_ne."
+    },
+    {
+      "declaration": "GcdOmegaGraphNestedColouringsThreshold.scaledClique",
+      "status": "exact",
+      "notes": "insert (2^k) (image (2^k * .) (filter Prime (Icc 1 (n / 2^k)))) = {2^k} union {2^k p : p prime, 2^k p <= n} = Q_n of Section 2.3, since p <= floor(n/2^k) <-> 2^k p <= n. For n < 2^k it degenerates to {2^k}, outside [1, n]; scaledClique_spec excludes this with 2^k <= n, as the note does. Sanity: scaledClique_6_1 (card 3), not_mem_scaledClique_6_1."
+    },
+    {
+      "declaration": "GcdOmegaGraphNestedColouringsThreshold.halfLift",
+      "status": "exact",
+      "notes": "if 2 | x then c' (x / 2) else 0: Lemma 4's \"c(x) = c'(x/2) for even x <= N, c(x) = 0 for odd x <= N\". The division is exact under the guard, and there is no activity guard, as in the note. Sanity: halfLift_even, halfLift_odd_ne, halfLift_even_inactive, halfLift_even_inactive_ne_zero."
+    }
+  ]
+}

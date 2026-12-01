@@ -1,0 +1,103 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A colouring of the gcd-Omega graph that is optimal on every initial segment exists exactly for N < 35 * 2^k"
+  description: "For k >= 0 and N >= 1, let G_N^(k) be the graph on {1, ..., N} where distinct x, y are adjacent iff Omega(gcd(x, y)) = k, with deadline lim_k(x) = pi(floor(x / 2^k)). A colouring is nested if it is proper and optimal on every initial segment {1, ..., n} (equivalently c(x) <= lim_k(x)). This Lean 4 + Mathlib formalization proves that for k = 0 the least-prime-factor rule is nested and prefix-optimal for all N, whereas for every k >= 1 a nested colouring exists iff N < 35 * 2^k, and consequently no colouring of the positive integers is optimal on all initial segments (zero sorry, zero native_decide, standard axioms only). https://mathdiscoveries.org/results/gcd-omega-graph-nested-colourings-threshold"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C15", "11A05"]
+
+sources:
+  - title: "A colouring of the gcd-Omega graph that is optimal on every initial segment exists exactly for N < 35 * 2^k"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/gcd-omega-graph-nested-colourings-threshold"
+    type: paper
+    location: "https://mathdiscoveries.org/results/gcd-omega-graph-nested-colourings-threshold"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+related_formalizations: []
+
+status:
+  scope: "Lean 4 + Mathlib formalization (21 compared theorems covering all main results and proof pieces; zero sorry, zero native_decide, standard axioms only)."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "AI systems for mathematical discovery and Lean 4 formalization."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "None."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI systems (automated review)"
+  notes: "Checked via GcdOmegaGraphNestedColouringsThreshold/Verify.lean (zero sorry, zero native_decide, standard axioms only). Independent kernel verification is recorded in Palomar's mechanical verification report. No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "GcdOmegaGraphNestedColouringsThreshold"
+  theorems:
+    - name: "isNestedPrefix_of_isNested"
+      informal: "\"These are equivalent (relabel by first appearance; `lim_k` nondecreasing)\": the list form implies the prefix form for the same colouring."
+    - name: "exists_isNested_iff_exists_isNestedPrefix"
+      informal: "\"These are equivalent (relabel by first appearance; `lim_k` nondecreasing)\": a list-form nested colouring exists iff a prefix-form one does."
+    - name: "colourZero_isNested"
+      informal: "Theorem (i): \"`k = 0`: `c(1) = 0`, `c(x) = π(minFac x)` for `x ≥ 2` is nested for every `N`\"."
+    - name: "exists_isNested_iff"
+      informal: "Theorem (ii): \"for `k ≥ 1`, nested colouring of `G_N^(k)` exists iff `N < 35 * 2^k`\" (list form, `N ≥ 1`)."
+    - name: "exists_isNestedPrefix_iff"
+      informal: "Theorem (ii) in prefix form."
+    - name: "no_online_optimal_colouring"
+      informal: "Corollary (`k ≥ 1`): \"for `k ≥ 1` no `c : ℕ → ℕ` is, for every `n ≥ 1`, a proper colouring of `G_n^(k)` using at most `m` colours on `{1..n}` whenever `G_n^(k)` is `m`-colourable.\""
+    - name: "colourZero_online_optimal"
+      informal: "Corollary (`k = 0`): the `k = 0` colouring `colourZero` is, for every `n ≥ 1`, a proper colouring of `G_n^(0)` using at most `m` colours on `{1..n}` whenever `G_n^(0)` is `m`-colourable."
+    - name: "scaledClique_spec"
+      informal: "Piece 1 (clique bound): \"for `n ≥ 2^k`, `{2^k} ∪ {2^k p : p prime, 2^k p ≤ n}` is a clique (gcd = `2^k`) of size `π(n/2^k) + 1`\"."
+    - name: "G_eq_bot"
+      informal: "Piece 1: \"For `n < 2^k` the graph is edgeless\" (here for `n < 2 * 2^k`, which contains it)."
+    - name: "forced_clique"
+      informal: "Piece 2 (Lemma 1, forced clique): \"clique `v_0..v_m` with `c(v_i) ≤ i` forces `c(v_i) = i`\". Stated for any list whose entries have pairwise distinct colours."
+    - name: "not_exists_isNested_70"
+      informal: "Piece 3 (Lemma 2, obstruction at `k = 1`, `N = 70`)."
+    - name: "cardFactors_gcd_two_pow_mul"
+      informal: "Piece 4 (Lemma 3, dilation): \"Let `j ≥ 0`. For `x, y ≥ 1`, `gcd(2^j x, 2^j y) = 2^j gcd(x, y)`, so `Ω(gcd(2^j x, 2^j y)) = j + Ω(gcd(x, y))`\"."
+    - name: "deadline_add_two_pow_mul"
+      informal: "Piece 4 (Lemma 3, deadline scaling): \"`lim_(k+j)(2^j x) = lim_k(x)`\" for every `j ≥ 0`."
+    - name: "isNested_dilate"
+      informal: "Piece 4 (Lemma 3(a), restriction): \"If `c` is a nested colouring of `G_M^(k+j)` and `2^j N ≤ M`, then `x ↦ c(2^j x)` is a nested colouring of `G_N^(k)`. The same holds with 'proper colouring with colours in `{0, …, m - 1}`' in place of 'nested'.\""
+    - name: "isNested_mono"
+      informal: "Piece 5 (prefix monotonicity): \"nested on `{1..N}` restricts to `{1..N'}` for `N' ≤ N`\"."
+    - name: "isNested_halfLift"
+      informal: "Piece 6 (Lemma 4, halving): \"Let `k ≥ 1` and `2 ≤ N < 3^k`. If `G_(⌊N/2⌋)^(k-1)` has a nested colouring `c'`, then `c(x) = c'(x/2)` for even `x ≤ N`, `c(x) = 0` for odd `x ≤ N` is a nested colouring of `G_N^(k)`.\""
+    - name: "isProperColouring_halfLift"
+      informal: "Piece 6 (Lemma 4, proper `m`-colouring form): \"The same holds with 'proper colouring with colours in `{0, …, m - 1}`' (`m ≥ 1`) in place of 'nested'.\""
+    - name: "threshold_cmp_three_pow"
+      informal: "Piece 7 (Lemma 5): \"`35 * 2^k < 3^k` for every `k ≥ 9`, and `35 * 2^k > 3^k` for `0 ≤ k ≤ 8`\"."
+    - name: "half_threshold"
+      informal: "Piece 7: \"`floor((35*2^k - 1)/2) = 35*2^(k-1) - 1`\" (for `k ≥ 1`)."
+    - name: "exists_isNested_8959"
+      informal: "Piece 8 (certificate): a nested colouring of `G_8959^(8)` exists."
+    - name: "colorable_8960"
+      informal: "Certificate for the corollary: `G_8960^(8)` has a proper 12-colouring."

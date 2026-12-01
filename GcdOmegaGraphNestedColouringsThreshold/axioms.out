@@ -1,0 +1,39 @@
+'GcdOmegaGraphNestedColouringsThreshold.isNestedPrefix_of_isNested' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GcdOmegaGraphNestedColouringsThreshold.exists_isNested_iff_exists_isNestedPrefix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GcdOmegaGraphNestedColouringsThreshold.colourZero_isNested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphNestedColouringsThreshold.exists_isNested_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphNestedColouringsThreshold.exists_isNestedPrefix_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GcdOmegaGraphNestedColouringsThreshold.no_online_optimal_colouring' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GcdOmegaGraphNestedColouringsThreshold.colourZero_online_optimal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GcdOmegaGraphNestedColouringsThreshold.scaledClique_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphNestedColouringsThreshold.G_eq_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphNestedColouringsThreshold.forced_clique' depends on axioms: [propext, Quot.sound]
+'GcdOmegaGraphNestedColouringsThreshold.not_exists_isNested_70' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GcdOmegaGraphNestedColouringsThreshold.cardFactors_gcd_two_pow_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GcdOmegaGraphNestedColouringsThreshold.deadline_add_two_pow_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GcdOmegaGraphNestedColouringsThreshold.isNested_dilate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphNestedColouringsThreshold.isNested_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphNestedColouringsThreshold.isNested_halfLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphNestedColouringsThreshold.isProperColouring_halfLift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GcdOmegaGraphNestedColouringsThreshold.threshold_cmp_three_pow' depends on axioms: [propext, Quot.sound]
+'GcdOmegaGraphNestedColouringsThreshold.half_threshold' depends on axioms: [propext, Quot.sound]
+'GcdOmegaGraphNestedColouringsThreshold.exists_isNested_8959' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphNestedColouringsThreshold.colorable_8960' depends on axioms: [propext, Classical.choice, Quot.sound]

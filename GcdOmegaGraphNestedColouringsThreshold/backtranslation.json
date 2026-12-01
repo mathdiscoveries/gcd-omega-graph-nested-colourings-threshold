@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "packet_sha256": "86cf27f2f698323275c8192a966badb0f5e1e53e1778d3e84487009e6023390e",
+  "model": "claude-opus-5-5",
+  "family": "anthropic",
+  "definitions": [
+    {
+      "name": "GcdOmegaGraphNestedColouringsThreshold.G",
+      "english": "G n k is the simple graph on {1, ..., n} in which distinct x and y are adjacent exactly when gcd(x, y) has exactly k prime factors counted with multiplicity (Omega(gcd(x, y)) = k). For k = 0 this is the coprimality graph."
+    },
+    {
+      "name": "GcdOmegaGraphNestedColouringsThreshold.IsNested",
+      "english": "IsNested N k c says c is a proper colouring of G N k and every vertex x in {1, ..., N} receives a colour c(x) <= pi(floor(x / 2^k)) (colours are 0-indexed, so x may use one of pi(floor(x/2^k)) + 1 colours). Equivalently each prefix {1, ..., n} is coloured from the fixed palette {0, ..., pi(floor(n/2^k))}."
+    },
+    {
+      "name": "GcdOmegaGraphNestedColouringsThreshold.IsNestedPrefix",
+      "english": "IsNestedPrefix N k c says c is a proper colouring of G N k and, for every n with 1 <= n <= N, the number of distinct colours c uses on {1, ..., n} is at most pi(floor(n/2^k)) + 1."
+    },
+    {
+      "name": "GcdOmegaGraphNestedColouringsThreshold.IsProperColouring",
+      "english": "IsProperColouring N k c says the colouring c : N -> N (only its values on {1, ..., N} matter) gives different colours to any two vertices adjacent in G N k. No bound on the number of colours."
+    },
+    {
+      "name": "GcdOmegaGraphNestedColouringsThreshold.Vertices",
+      "english": "Vertices n is the set of integers {1, ..., n} (the subtype of natural numbers x with 1 <= x <= n); it is empty when n = 0."
+    },
+    {
+      "name": "GcdOmegaGraphNestedColouringsThreshold.colourZero",
+      "english": "colourZero x is 0 if x = 1, and otherwise pi(least prime factor of x), i.e. the 1-based index of the smallest prime dividing x."
+    },
+    {
+      "name": "GcdOmegaGraphNestedColouringsThreshold.deadline",
+      "english": "deadline k x = pi(floor(x / 2^k)), the number of primes p with 2^k * p <= x."
+    },
+    {
+      "name": "GcdOmegaGraphNestedColouringsThreshold.halfLift",
+      "english": "halfLift c' x is c'(x/2) when x is even and 0 when x is odd (the division is exact because it is used only for even x)."
+    },
+    {
+      "name": "GcdOmegaGraphNestedColouringsThreshold.scaledClique",
+      "english": "scaledClique n k is the finite set {2^k} together with {2^k * p : p prime, p <= floor(n / 2^k)}."
+    }
+  ],
+  "renderings": [
+    {
+      "lean_theorem": "GcdOmegaGraphNestedColouringsThreshold.G_eq_bot",
+      "english": "For all n and k, if n < 2 * 2^k then the graph G n k has no edges."
+    },
+    {
+      "lean_theorem": "GcdOmegaGraphNestedColouringsThreshold.cardFactors_gcd_two_pow_mul",
+      "english": "For all j and all x, y >= 1: gcd(2^j x, 2^j y) = 2^j * gcd(x, y), and Omega(gcd(2^j x, 2^j y)) = j + Omega(gcd(x, y))."
+    },
+    {
+      "lean_theorem": "GcdOmegaGraphNestedColouringsThreshold.colorable_8960",
+      "english": "The graph G 8960 8 (integers 1..8960, adjacency Omega(gcd) = 8) has a proper colouring with at most 12 colours."
+    },
+    {
+      "lean_theorem": "GcdOmegaGraphNestedColouringsThreshold.colourZero_isNested",
+      "english": "For every N, colourZero is a nested colouring of G N 0: it properly colours the coprimality graph on {1, ..., N} and gives each x a colour at most pi(x)."
+    },
+    {
+      "lean_theorem": "GcdOmegaGraphNestedColouringsThreshold.colourZero_online_optimal",
+      "english": "For every n >= 1, colourZero is a proper colouring of G n 0, and for every m such that G n 0 is m-colourable, the number of distinct colours colourZero uses on {1, ..., n} is at most m; i.e. on every prefix it uses exactly the chromatic number of G n 0 colours."
+    },
+    {
+      "lean_theorem": "GcdOmegaGraphNestedColouringsThreshold.deadline_add_two_pow_mul",
+      "english": "For all k, j, x: deadline (k + j) (2^j * x) = deadline k x, i.e. pi(floor(2^j x / 2^(k+j))) = pi(floor(x / 2^k))."
+    },
+    {
+      "lean_theorem": "GcdOmegaGraphNestedColouringsThreshold.exists_isNestedPrefix_iff",
+      "english": "For all k >= 1 and N >= 1: there is a proper colouring of G N k that uses at most pi(floor(n/2^k)) + 1 distinct colours on every prefix {1, ..., n} with n <= N if and only if N < 35 * 2^k."
+    },
+    {
+      "lean_theorem": "GcdOmegaGraphNestedColouringsThreshold.exists_isNested_8959",
+      "english": "There is a nested colouring of G 8959 8, i.e. a proper colouring of the Omega(gcd) = 8 graph on {1, ..., 8959} with c(x) <= pi(floor(x / 256)) for every x."
+    },
+    {
+      "lean_theorem": "GcdOmegaGraphNestedColouringsThreshold.exists_isNested_iff",
+      "english": "For all k >= 1 and N >= 1: the graph G N k (vertices 1..N, distinct x, y adjacent iff gcd(x, y) has exactly k prime factors with multiplicity) has a proper colouring c with c(x) <= pi(floor(x / 2^k)) for every vertex x if and only if N < 35 * 2^k."
+    },
+    {
+      "lean_theorem": "GcdOmegaGraphNestedColouringsThreshold.exists_isNested_iff_exists_isNestedPrefix",
+      "english": "For all N and k: a nested colouring of G N k exists if and only if a colouring of G N k exists that is proper and uses at most pi(floor(n/2^k)) + 1 distinct colours on every prefix {1, ..., n} with 1 <= n <= N."
+    },
+    {
+      "lean_theorem": "GcdOmegaGraphNestedColouringsThreshold.forced_clique",
+      "english": "For any c : N -> N and any list v of naturals: if the values c(v[i]) are pairwise distinct over distinct positions i, and c(v[i]) <= i for every position i, then c(v[i]) = i for every position i."
+    },
+    {
+      "lean_theorem": "GcdOmegaGraphNestedColouringsThreshold.half_threshold",
+      "english": "For every k >= 1, floor((35 * 2^k - 1) / 2) = 35 * 2^(k-1) - 1."
+    },
+    {
+      "lean_theorem": "GcdOmegaGraphNestedColouringsThreshold.isNestedPrefix_of_isNested",
+      "english": "For all N, k, c: if c is a nested colouring of G N k then c also satisfies the prefix condition (proper, and at most pi(floor(n/2^k)) + 1 distinct colours on each prefix {1, ..., n}, n <= N)."
+    },
+    {
+      "lean_theorem": "GcdOmegaGraphNestedColouringsThreshold.isNested_dilate",
+      "english": "For all N, M, k, j and c with 2^j * N <= M: (a) if c is a nested colouring of G M (k + j) then x -> c(2^j x) is a nested colouring of G N k; and (b) for every m, if c is a proper colouring of G M (k + j) with all colours on {1, ..., M} below m, then x -> c(2^j x) is a proper colouring of G N k with all colours on {1, ..., N} below m."
+    },
+    {
+      "lean_theorem": "GcdOmegaGraphNestedColouringsThreshold.isNested_halfLift",
+      "english": "For all N, k, c' with k >= 1, 2 <= N and N < 3^k: if c' is a nested colouring of G floor(N/2) (k - 1), then halfLift c' (colour c'(x/2) on even x, colour 0 on odd x) is a nested colouring of G N k."
+    },
+    {
+      "lean_theorem": "GcdOmegaGraphNestedColouringsThreshold.isNested_mono",
+      "english": "For all N, N', k, c with N' <= N: if c is a nested colouring of G N k then c is a nested colouring of G N' k."
+    },
+    {
+      "lean_theorem": "GcdOmegaGraphNestedColouringsThreshold.isProperColouring_halfLift",
+      "english": "For all N, k, m, c' with k >= 1, 2 <= N, N < 3^k and m >= 1: if c' is a proper colouring of G floor(N/2) (k - 1) with all colours on {1, ..., floor(N/2)} below m, then halfLift c' is a proper colouring of G N k with all colours on {1, ..., N} below m."
+    },
+    {
+      "lean_theorem": "GcdOmegaGraphNestedColouringsThreshold.no_online_optimal_colouring",
+      "english": "For every k >= 1 there is no single colouring c : N -> N such that, for every n >= 1, c is a proper colouring of G n k and the number of distinct colours c uses on {1, ..., n} is at most every m for which G n k is m-colourable (i.e. at most the chromatic number of G n k)."
+    },
+    {
+      "lean_theorem": "GcdOmegaGraphNestedColouringsThreshold.not_exists_isNested_70",
+      "english": "There is no nested colouring of G 70 1, i.e. no proper colouring of the graph on {1, ..., 70} with x, y adjacent iff gcd(x, y) is prime, such that c(x) <= pi(floor(x / 2)) for every x."
+    },
+    {
+      "lean_theorem": "GcdOmegaGraphNestedColouringsThreshold.scaledClique_spec",
+      "english": "For all n and k with 2^k <= n, the set S = {2^k} U {2^k p : p prime, p <= floor(n/2^k)} satisfies: every element lies in {1, ..., n}; every two distinct elements have a gcd with exactly k prime factors counted with multiplicity (so S is a clique of G n k); and |S| = pi(floor(n / 2^k)) + 1."
+    },
+    {
+      "lean_theorem": "GcdOmegaGraphNestedColouringsThreshold.threshold_cmp_three_pow",
+      "english": "For every k: if k >= 9 then 35 * 2^k < 3^k, and if k <= 8 then 3^k < 35 * 2^k."
+    }
+  ]
+}

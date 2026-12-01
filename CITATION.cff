@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+type: software
+message: "If you use or cite this Lean 4 formalization, please cite it using the metadata below."
+title: "A colouring of the gcd-Omega graph that is optimal on every initial segment exists exactly for N < 35 * 2^k"
+authors:
+  - family-names: "Hughes"
+    given-names: "Tyler B."
+    orcid: "https://orcid.org/0000-0001-6221-9014"
+version: "v1.0.0"
+date-released: "2026-11-29"
+license: "Apache-2.0"
+repository-code: "https://github.com/mathdiscoveries/gcd-omega-graph-nested-colourings-threshold"
+url: "https://mathdiscoveries.org/results/gcd-omega-graph-nested-colourings-threshold"

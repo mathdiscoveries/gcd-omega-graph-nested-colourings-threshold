@@ -1,0 +1,261 @@
+{
+  "definitions": [
+    {
+      "equations": [
+        {
+          "name": "GcdOmegaGraphNestedColouringsThreshold.G.eq_1",
+          "statement": "∀ (n k : ℕ), GcdOmegaGraphNestedColouringsThreshold.G n k = { Adj := fun (x y : GcdOmegaGraphNestedColouringsThreshold.Vertices n) => x ≠ y ∧ (ArithmeticFunction.cardFactors : ℕ → ℕ) ((↑x : ℕ).gcd (↑y : ℕ)) = k, symm := ⋯, loopless := ⋯ }"
+        }
+      ],
+      "kind": "def",
+      "name": "GcdOmegaGraphNestedColouringsThreshold.G",
+      "type": "(n : ℕ) → ℕ → SimpleGraph (GcdOmegaGraphNestedColouringsThreshold.Vertices n)",
+      "value": "fun (n k : ℕ) =>\n  {\n    Adj := fun (x y : GcdOmegaGraphNestedColouringsThreshold.Vertices n) =>\n      x ≠ y ∧ ArithmeticFunction.cardFactors ((↑x).gcd ↑y) = k,\n    symm := ⋯, loopless := ⋯ }",
+      "value_typed": "fun (n k : ℕ) =>\n  {\n    Adj := fun (x y : GcdOmegaGraphNestedColouringsThreshold.Vertices n) =>\n      x ≠ y ∧ (ArithmeticFunction.cardFactors : ℕ → ℕ) ((↑x : ℕ).gcd (↑y : ℕ)) = k,\n    symm := ⋯, loopless := ⋯ }"
+    },
+    {
+      "kind": "def",
+      "name": "GcdOmegaGraphNestedColouringsThreshold.IsNested",
+      "type": "ℕ → ℕ → (ℕ → ℕ) → Prop",
+      "value": "fun (N k : ℕ) (c : ℕ → ℕ) =>\n  GcdOmegaGraphNestedColouringsThreshold.IsProperColouring N k c ∧\n    ∀ (x : GcdOmegaGraphNestedColouringsThreshold.Vertices N),\n      c ↑x ≤ GcdOmegaGraphNestedColouringsThreshold.deadline k ↑x",
+      "value_typed": "fun (N k : ℕ) (c : ℕ → ℕ) =>\n  GcdOmegaGraphNestedColouringsThreshold.IsProperColouring N k c ∧\n    ∀ (x : GcdOmegaGraphNestedColouringsThreshold.Vertices N),\n      c (↑x : ℕ) ≤ GcdOmegaGraphNestedColouringsThreshold.deadline k (↑x : ℕ)"
+    },
+    {
+      "kind": "def",
+      "name": "GcdOmegaGraphNestedColouringsThreshold.IsNestedPrefix",
+      "type": "ℕ → ℕ → (ℕ → ℕ) → Prop",
+      "value": "fun (N k : ℕ) (c : ℕ → ℕ) =>\n  GcdOmegaGraphNestedColouringsThreshold.IsProperColouring N k c ∧\n    ∀ (n : ℕ),\n      1 ≤ n → n ≤ N → (Finset.image c (Finset.Icc 1 n)).card ≤ GcdOmegaGraphNestedColouringsThreshold.deadline k n + 1"
+    },
+    {
+      "kind": "def",
+      "name": "GcdOmegaGraphNestedColouringsThreshold.IsProperColouring",
+      "type": "ℕ → ℕ → (ℕ → ℕ) → Prop",
+      "value": "fun (N k : ℕ) (c : ℕ → ℕ) =>\n  ∀ (x y : GcdOmegaGraphNestedColouringsThreshold.Vertices N),\n    (GcdOmegaGraphNestedColouringsThreshold.G N k).Adj x y → c ↑x ≠ c ↑y",
+      "value_typed": "fun (N k : ℕ) (c : ℕ → ℕ) =>\n  ∀ (x y : GcdOmegaGraphNestedColouringsThreshold.Vertices N),\n    (GcdOmegaGraphNestedColouringsThreshold.G N k).Adj x y → c (↑x : ℕ) ≠ c (↑y : ℕ)"
+    },
+    {
+      "kind": "def",
+      "name": "GcdOmegaGraphNestedColouringsThreshold.Vertices",
+      "type": "ℕ → Type",
+      "value": "fun (n : ℕ) => ↑(Set.Icc 1 n)",
+      "value_typed": "fun (n : ℕ) => (↑(Set.Icc 1 n) : Type)"
+    },
+    {
+      "kind": "def",
+      "name": "GcdOmegaGraphNestedColouringsThreshold.colourZero",
+      "type": "ℕ → ℕ",
+      "value": "fun (x : ℕ) => if x = 1 then 0 else x.minFac.primeCounting"
+    },
+    {
+      "kind": "def",
+      "name": "GcdOmegaGraphNestedColouringsThreshold.deadline",
+      "type": "ℕ → ℕ → ℕ",
+      "value": "fun (k x : ℕ) => (x / 2 ^ k).primeCounting"
+    },
+    {
+      "kind": "def",
+      "name": "GcdOmegaGraphNestedColouringsThreshold.halfLift",
+      "type": "(ℕ → ℕ) → ℕ → ℕ",
+      "value": "fun (c' : ℕ → ℕ) (x : ℕ) => if 2 ∣ x then c' (x / 2) else 0"
+    },
+    {
+      "kind": "def",
+      "name": "GcdOmegaGraphNestedColouringsThreshold.scaledClique",
+      "type": "ℕ → ℕ → Finset ℕ",
+      "value": "fun (n k : ℕ) =>\n  insert (2 ^ k) (Finset.image (fun (x : ℕ) => 2 ^ k * x) (Finset.filter Nat.Prime (Finset.Icc 1 (n / 2 ^ k))))"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "GcdOmegaGraphNestedColouringsThreshold.deadline",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "GcdOmegaGraphNestedColouringsThreshold.halfLift",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "GcdOmegaGraphNestedColouringsThreshold.half_threshold",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "GcdOmegaGraphNestedColouringsThreshold.half_threshold",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "GcdOmegaGraphNestedColouringsThreshold.isNested_halfLift",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "GcdOmegaGraphNestedColouringsThreshold.isNested_halfLift",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "GcdOmegaGraphNestedColouringsThreshold.isProperColouring_halfLift",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "GcdOmegaGraphNestedColouringsThreshold.isProperColouring_halfLift",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "GcdOmegaGraphNestedColouringsThreshold.scaledClique",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "GcdOmegaGraphNestedColouringsThreshold.scaledClique_spec",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    }
+  ],
+  "kind": "ourotrix-fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "GcdOmegaGraphNestedColouringsThreshold.G_eq_bot",
+      "statement": "∀ (n k : ℕ), n < 2 * 2 ^ k → GcdOmegaGraphNestedColouringsThreshold.G n k = ⊥",
+      "statement_sha256": "7b2b3bce5f030f5373ea67f5e2d88e98dedaab60d96528cc55928393362f6c98"
+    },
+    {
+      "name": "GcdOmegaGraphNestedColouringsThreshold.cardFactors_gcd_two_pow_mul",
+      "statement": "∀ (j x y : ℕ), 1 ≤ x → 1 ≤ y → (2 ^ j * x).gcd (2 ^ j * y) = 2 ^ j * x.gcd y ∧ ArithmeticFunction.cardFactors ((2 ^ j * x).gcd (2 ^ j * y)) = j + ArithmeticFunction.cardFactors (x.gcd y)",
+      "statement_sha256": "89a4adf624542b02ea0901f46dc7ccf7cb3e3d75e468105d477b9a9818a6c5b0",
+      "statement_typed": "∀ (j x y : ℕ), 1 ≤ x → 1 ≤ y → (2 ^ j * x).gcd (2 ^ j * y) = 2 ^ j * x.gcd y ∧ (ArithmeticFunction.cardFactors : ℕ → ℕ) ((2 ^ j * x).gcd (2 ^ j * y)) = j + (ArithmeticFunction.cardFactors : ℕ → ℕ) (x.gcd y)"
+    },
+    {
+      "name": "GcdOmegaGraphNestedColouringsThreshold.colorable_8960",
+      "statement": "(GcdOmegaGraphNestedColouringsThreshold.G 8960 8).Colorable 12",
+      "statement_sha256": "66ba1e0f791d9c5dfc21be7388a94f16af8e517b6a183fa09b5cada5c89276c8"
+    },
+    {
+      "name": "GcdOmegaGraphNestedColouringsThreshold.colourZero_isNested",
+      "statement": "∀ (N : ℕ), GcdOmegaGraphNestedColouringsThreshold.IsNested N 0 GcdOmegaGraphNestedColouringsThreshold.colourZero",
+      "statement_sha256": "e04b4d006a806a31bb7e23adbdeacb27075a65e884a71b9247f7437c70ecac6a"
+    },
+    {
+      "name": "GcdOmegaGraphNestedColouringsThreshold.colourZero_online_optimal",
+      "statement": "∀ (n : ℕ), 1 ≤ n → GcdOmegaGraphNestedColouringsThreshold.IsProperColouring n 0 GcdOmegaGraphNestedColouringsThreshold.colourZero ∧ ∀ (m : ℕ), (GcdOmegaGraphNestedColouringsThreshold.G n 0).Colorable m → (Finset.image GcdOmegaGraphNestedColouringsThreshold.colourZero (Finset.Icc 1 n)).card ≤ m",
+      "statement_sha256": "348b2f176b16e21704ff5fa5da75f3e8bfeb537c1f809cc3e564c741ac5aba13"
+    },
+    {
+      "name": "GcdOmegaGraphNestedColouringsThreshold.deadline_add_two_pow_mul",
+      "statement": "∀ (k j x : ℕ), GcdOmegaGraphNestedColouringsThreshold.deadline (k + j) (2 ^ j * x) = GcdOmegaGraphNestedColouringsThreshold.deadline k x",
+      "statement_sha256": "80bd11433c39ddb9c522c12b48999b2149c652aadb6ef5a763203929fc916081"
+    },
+    {
+      "name": "GcdOmegaGraphNestedColouringsThreshold.exists_isNestedPrefix_iff",
+      "statement": "∀ (k N : ℕ), 1 ≤ k → 1 ≤ N → ((∃ (c : ℕ → ℕ), GcdOmegaGraphNestedColouringsThreshold.IsNestedPrefix N k c) ↔ N < 35 * 2 ^ k)",
+      "statement_sha256": "c49b2d41f44db9a4ed330d75cdecc8e7a3a4fbb74fffd790ea78c98d1002da6d"
+    },
+    {
+      "name": "GcdOmegaGraphNestedColouringsThreshold.exists_isNested_8959",
+      "statement": "∃ (c : ℕ → ℕ), GcdOmegaGraphNestedColouringsThreshold.IsNested 8959 8 c",
+      "statement_sha256": "20bcb8a8a75912425167362b962ad3369d54a357f2e47052b5567ba67d7d6e3c"
+    },
+    {
+      "name": "GcdOmegaGraphNestedColouringsThreshold.exists_isNested_iff",
+      "statement": "∀ (k N : ℕ), 1 ≤ k → 1 ≤ N → ((∃ (c : ℕ → ℕ), GcdOmegaGraphNestedColouringsThreshold.IsNested N k c) ↔ N < 35 * 2 ^ k)",
+      "statement_sha256": "395fdb98a6da3bb6286597b3fb43eed46a64f6cbf10510522c76e1471f7ba94f"
+    },
+    {
+      "name": "GcdOmegaGraphNestedColouringsThreshold.exists_isNested_iff_exists_isNestedPrefix",
+      "statement": "∀ (N k : ℕ), (∃ (c : ℕ → ℕ), GcdOmegaGraphNestedColouringsThreshold.IsNested N k c) ↔ ∃ (c : ℕ → ℕ), GcdOmegaGraphNestedColouringsThreshold.IsNestedPrefix N k c",
+      "statement_sha256": "15c151a706a54b8a5e923559ae0aa4a6bd8f35d59712b8ccbd714f1a8c2421bd"
+    },
+    {
+      "name": "GcdOmegaGraphNestedColouringsThreshold.forced_clique",
+      "statement": "∀ (c : ℕ → ℕ) (v : List ℕ), (∀ (i j : ℕ) (hi : i < v.length) (hj : j < v.length), i ≠ j → c v[i] ≠ c v[j]) → (∀ (i : ℕ) (hi : i < v.length), c v[i] ≤ i) → ∀ (i : ℕ) (hi : i < v.length), c v[i] = i",
+      "statement_sha256": "1a7f084c0624333f2aa3bdfdcdf12a4fcda1c610cc316bb1f040c7d8ee07299c"
+    },
+    {
+      "name": "GcdOmegaGraphNestedColouringsThreshold.half_threshold",
+      "statement": "∀ (k : ℕ), 1 ≤ k → (35 * 2 ^ k - 1) / 2 = 35 * 2 ^ (k - 1) - 1",
+      "statement_sha256": "f7d3821391bd20a9d800ae2a554040b48070c69e70ac727ffc7339122fc0956e"
+    },
+    {
+      "name": "GcdOmegaGraphNestedColouringsThreshold.isNestedPrefix_of_isNested",
+      "statement": "∀ (N k : ℕ) (c : ℕ → ℕ), GcdOmegaGraphNestedColouringsThreshold.IsNested N k c → GcdOmegaGraphNestedColouringsThreshold.IsNestedPrefix N k c",
+      "statement_sha256": "da2e50bca95abfd4488c0c21ee429bcb1c535e56d133cef0da9442b616d98f6b"
+    },
+    {
+      "name": "GcdOmegaGraphNestedColouringsThreshold.isNested_dilate",
+      "statement": "∀ (N M k j : ℕ) (c : ℕ → ℕ), 2 ^ j * N ≤ M → (GcdOmegaGraphNestedColouringsThreshold.IsNested M (k + j) c → GcdOmegaGraphNestedColouringsThreshold.IsNested N k fun (x : ℕ) => c (2 ^ j * x)) ∧ ∀ (m : ℕ), GcdOmegaGraphNestedColouringsThreshold.IsProperColouring M (k + j) c → (∀ (x : GcdOmegaGraphNestedColouringsThreshold.Vertices M), c ↑x < m) → (GcdOmegaGraphNestedColouringsThreshold.IsProperColouring N k fun (x : ℕ) => c (2 ^ j * x)) ∧ ∀ (x : GcdOmegaGraphNestedColouringsThreshold.Vertices N), c (2 ^ j * ↑x) < m",
+      "statement_sha256": "304e7d921240622ed8fb47b58aaa7c2dba057e645fd8df8c2e5e6c99ad358beb",
+      "statement_typed": "∀ (N M k j : ℕ) (c : ℕ → ℕ), 2 ^ j * N ≤ M → (GcdOmegaGraphNestedColouringsThreshold.IsNested M (k + j) c → GcdOmegaGraphNestedColouringsThreshold.IsNested N k fun (x : ℕ) => c (2 ^ j * x)) ∧ ∀ (m : ℕ), GcdOmegaGraphNestedColouringsThreshold.IsProperColouring M (k + j) c → (∀ (x : GcdOmegaGraphNestedColouringsThreshold.Vertices M), c (↑x : ℕ) < m) → (GcdOmegaGraphNestedColouringsThreshold.IsProperColouring N k fun (x : ℕ) => c (2 ^ j * x)) ∧ ∀ (x : GcdOmegaGraphNestedColouringsThreshold.Vertices N), c (2 ^ j * (↑x : ℕ)) < m"
+    },
+    {
+      "name": "GcdOmegaGraphNestedColouringsThreshold.isNested_halfLift",
+      "statement": "∀ (N k : ℕ) (c' : ℕ → ℕ), 1 ≤ k → 2 ≤ N → N < 3 ^ k → GcdOmegaGraphNestedColouringsThreshold.IsNested (N / 2) (k - 1) c' → GcdOmegaGraphNestedColouringsThreshold.IsNested N k (GcdOmegaGraphNestedColouringsThreshold.halfLift c')",
+      "statement_sha256": "1b0c8e887a939f682b2c7db8f4605bd529f4d805964f5d09821836f800f3dd1c"
+    },
+    {
+      "name": "GcdOmegaGraphNestedColouringsThreshold.isNested_mono",
+      "statement": "∀ (N N' k : ℕ) (c : ℕ → ℕ), N' ≤ N → GcdOmegaGraphNestedColouringsThreshold.IsNested N k c → GcdOmegaGraphNestedColouringsThreshold.IsNested N' k c",
+      "statement_sha256": "8d179f25ccb3407394893917fd378c6a7ad55772278a0016eff816c016e1c7ad"
+    },
+    {
+      "name": "GcdOmegaGraphNestedColouringsThreshold.isProperColouring_halfLift",
+      "statement": "∀ (N k m : ℕ) (c' : ℕ → ℕ), 1 ≤ k → 2 ≤ N → N < 3 ^ k → 1 ≤ m → GcdOmegaGraphNestedColouringsThreshold.IsProperColouring (N / 2) (k - 1) c' → (∀ (x : GcdOmegaGraphNestedColouringsThreshold.Vertices (N / 2)), c' ↑x < m) → GcdOmegaGraphNestedColouringsThreshold.IsProperColouring N k (GcdOmegaGraphNestedColouringsThreshold.halfLift c') ∧ ∀ (x : GcdOmegaGraphNestedColouringsThreshold.Vertices N), GcdOmegaGraphNestedColouringsThreshold.halfLift c' ↑x < m",
+      "statement_sha256": "2529515fa8e1d05156f039162306b6b336e739890e0d8e40646af718c96d3ab0",
+      "statement_typed": "∀ (N k m : ℕ) (c' : ℕ → ℕ), 1 ≤ k → 2 ≤ N → N < 3 ^ k → 1 ≤ m → GcdOmegaGraphNestedColouringsThreshold.IsProperColouring (N / 2) (k - 1) c' → (∀ (x : GcdOmegaGraphNestedColouringsThreshold.Vertices (N / 2)), c' (↑x : ℕ) < m) → GcdOmegaGraphNestedColouringsThreshold.IsProperColouring N k (GcdOmegaGraphNestedColouringsThreshold.halfLift c') ∧ ∀ (x : GcdOmegaGraphNestedColouringsThreshold.Vertices N), GcdOmegaGraphNestedColouringsThreshold.halfLift c' (↑x : ℕ) < m"
+    },
+    {
+      "name": "GcdOmegaGraphNestedColouringsThreshold.no_online_optimal_colouring",
+      "statement": "∀ (k : ℕ), 1 ≤ k → ¬∃ (c : ℕ → ℕ), ∀ (n : ℕ), 1 ≤ n → GcdOmegaGraphNestedColouringsThreshold.IsProperColouring n k c ∧ ∀ (m : ℕ), (GcdOmegaGraphNestedColouringsThreshold.G n k).Colorable m → (Finset.image c (Finset.Icc 1 n)).card ≤ m",
+      "statement_sha256": "cf7b94c89cb2460defb082ddbea1c8893837ecd3e83128c55dd0620b78784de2"
+    },
+    {
+      "name": "GcdOmegaGraphNestedColouringsThreshold.not_exists_isNested_70",
+      "statement": "¬∃ (c : ℕ → ℕ), GcdOmegaGraphNestedColouringsThreshold.IsNested 70 1 c",
+      "statement_sha256": "6746c6cf8d55132c6bc33c0e6c5668ece2e7ff762f8da619cb8e9e3e339f4ebd"
+    },
+    {
+      "name": "GcdOmegaGraphNestedColouringsThreshold.scaledClique_spec",
+      "statement": "∀ (n k : ℕ), 2 ^ k ≤ n → (∀ x ∈ GcdOmegaGraphNestedColouringsThreshold.scaledClique n k, 1 ≤ x ∧ x ≤ n) ∧ (∀ x ∈ GcdOmegaGraphNestedColouringsThreshold.scaledClique n k, ∀ y ∈ GcdOmegaGraphNestedColouringsThreshold.scaledClique n k, x ≠ y → ArithmeticFunction.cardFactors (x.gcd y) = k) ∧ (GcdOmegaGraphNestedColouringsThreshold.scaledClique n k).card = (n / 2 ^ k).primeCounting + 1",
+      "statement_sha256": "2297adde030a8a6e73d82322f1592ea3d8372e74502cbe5da89c3e4f642286e4",
+      "statement_typed": "∀ (n k : ℕ), 2 ^ k ≤ n → (∀ x ∈ GcdOmegaGraphNestedColouringsThreshold.scaledClique n k, 1 ≤ x ∧ x ≤ n) ∧ (∀ x ∈ GcdOmegaGraphNestedColouringsThreshold.scaledClique n k, ∀ y ∈ GcdOmegaGraphNestedColouringsThreshold.scaledClique n k, x ≠ y → (ArithmeticFunction.cardFactors : ℕ → ℕ) (x.gcd y) = k) ∧ (GcdOmegaGraphNestedColouringsThreshold.scaledClique n k).card = (n / 2 ^ k).primeCounting + 1"
+    },
+    {
+      "name": "GcdOmegaGraphNestedColouringsThreshold.threshold_cmp_three_pow",
+      "statement": "∀ (k : ℕ), (9 ≤ k → 35 * 2 ^ k < 3 ^ k) ∧ (k ≤ 8 → 3 ^ k < 35 * 2 ^ k)",
+      "statement_sha256": "d291d06a3311448c90611e981a585fc5037fe73622d8e39f3d121a09cd11d818"
+    }
+  ]
+}

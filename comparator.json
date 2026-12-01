@@ -1,0 +1,33 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "GcdOmegaGraphNestedColouringsThreshold.isNestedPrefix_of_isNested",
+    "GcdOmegaGraphNestedColouringsThreshold.exists_isNested_iff_exists_isNestedPrefix",
+    "GcdOmegaGraphNestedColouringsThreshold.colourZero_isNested",
+    "GcdOmegaGraphNestedColouringsThreshold.exists_isNested_iff",
+    "GcdOmegaGraphNestedColouringsThreshold.exists_isNestedPrefix_iff",
+    "GcdOmegaGraphNestedColouringsThreshold.no_online_optimal_colouring",
+    "GcdOmegaGraphNestedColouringsThreshold.colourZero_online_optimal",
+    "GcdOmegaGraphNestedColouringsThreshold.scaledClique_spec",
+    "GcdOmegaGraphNestedColouringsThreshold.G_eq_bot",
+    "GcdOmegaGraphNestedColouringsThreshold.forced_clique",
+    "GcdOmegaGraphNestedColouringsThreshold.not_exists_isNested_70",
+    "GcdOmegaGraphNestedColouringsThreshold.cardFactors_gcd_two_pow_mul",
+    "GcdOmegaGraphNestedColouringsThreshold.deadline_add_two_pow_mul",
+    "GcdOmegaGraphNestedColouringsThreshold.isNested_dilate",
+    "GcdOmegaGraphNestedColouringsThreshold.isNested_mono",
+    "GcdOmegaGraphNestedColouringsThreshold.isNested_halfLift",
+    "GcdOmegaGraphNestedColouringsThreshold.isProperColouring_halfLift",
+    "GcdOmegaGraphNestedColouringsThreshold.threshold_cmp_three_pow",
+    "GcdOmegaGraphNestedColouringsThreshold.half_threshold",
+    "GcdOmegaGraphNestedColouringsThreshold.exists_isNested_8959",
+    "GcdOmegaGraphNestedColouringsThreshold.colorable_8960"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
