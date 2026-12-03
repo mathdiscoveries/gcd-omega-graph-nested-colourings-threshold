@@ -133,7 +133,7 @@
       "claim_id": "C13",
       "is_main": false,
       "lean_theorem": "GcdOmegaGraphNestedColouringsThreshold.deadline_add_two_pow_mul",
-      "informal_statement": "lim_(k+j)(2^j x) = pi(floor(2^j x / 2^(k+j))) = lim_k(x)",
+      "informal_statement": "Piece 4 (Lemma 3, deadline scaling): \"`lim_(k+j)(2^j x) = lim_k(x)`\" for every `j ≥ 0`.",
       "fidelity": "exact",
       "counts_as_lean": true,
       "lean_statement_sha256": "80bd11433c39ddb9c522c12b48999b2149c652aadb6ef5a763203929fc916081",
@@ -193,7 +193,7 @@
       "claim_id": "C19",
       "is_main": false,
       "lean_theorem": "GcdOmegaGraphNestedColouringsThreshold.half_threshold",
-      "informal_statement": "floor(N/2) = 35 * 2^(k-1) - 1 since N is odd",
+      "informal_statement": "Piece 7: \"`floor((35*2^k - 1)/2) = 35*2^(k-1) - 1`\" (for `k ≥ 1`).",
       "fidelity": "exact",
       "counts_as_lean": true,
       "lean_statement_sha256": "f7d3821391bd20a9d800ae2a554040b48070c69e70ac727ffc7339122fc0956e",
@@ -262,7 +262,7 @@
     {
       "kind": "division_operator",
       "declaration": "GcdOmegaGraphNestedColouringsThreshold.scaledClique",
-      "justification": "Icc 1 (n / 2 ^ k) filtered by Nat.Prime is {p prime : p <= floor(n / 2^k)} = {p prime : 2^k p <= n}, because p <= floor(n/2^k) <-> 2^k p <= n for 2^k >= 1. That is exactly the index set of Q_n in Section 2.3, and the divisor is never 0. When n < 2^k the filter is empty and the set is {2^k}, which lies outside [1, n]; the spec theorem rules this out with 2^k <= n, matching the note's \"If n >= 2^k\". Pinned by Sanity.scaledClique_6_1."
+      "justification": "Icc 1 (n / 2 ^ k) filtered by Nat.Prime is {p prime : p <= floor(n / 2^k)} = {p prime : 2^k p <= n}, because p <= floor(n/2^k) <-> 2^k p <= n for 2^k >= 1. That is exactly the index set of Q_n in Section 2.3, and the divisor is never 0. When n < 2^k the filter is empty and the set is {2^k}, which lies outside [1, n]; the shipped formalization theorem rules this out with 2^k <= n, matching the note's \"If n >= 2^k\". Pinned by Sanity.scaledClique_6_1."
     },
     {
       "kind": "division_operator",
@@ -273,48 +273,39 @@
   "trusted_definitions_reviewed": [
     {
       "declaration": "GcdOmegaGraphNestedColouringsThreshold.Vertices",
-      "status": "exact",
-      "notes": "abbrev Vertices n := Set.Icc 1 n (as a type), i.e. {1, ..., n}: the note's \"Vertices are the integers 1, ..., N\". Empty at n = 0 (all statements quantified over it are then vacuous); 0 is never a vertex, so every gcd of two vertices is >= 1 and Mathlib's Omega(0) = 0 convention never enters."
+      "status": "exact"
     },
     {
       "declaration": "GcdOmegaGraphNestedColouringsThreshold.G",
-      "status": "exact",
-      "notes": "Adj x y := x != y and cardFactors (gcd x y) = k on Vertices n: the note's \"distinct x, y are adjacent exactly when Omega(gcd(x, y)) = k\". cardFactors is Omega with multiplicity, Omega(1) = 0, as in Section 1. symm and loopless are proof fields only. Sanity: repeated_factor_edge (4~8 at k = 2), repeated_factor_not_one (4/8 at k = 1, multiplicity counts), coprime_edge, no_loop, edge_70_15, edge_70_21, nonedge_70_10, nonedge_70_14."
+      "status": "exact"
     },
     {
       "declaration": "GcdOmegaGraphNestedColouringsThreshold.deadline",
-      "status": "exact",
-      "notes": "deadline k x := primeCounting (x / 2 ^ k) = pi(floor(x / 2^k)) = lim_k(x). primeCounting n counts primes <= n (pi(0) = pi(1) = 0), and N-division is the floor the note writes. Sanity: deadline_1_70 (= 11), deadline_1_70_ne, deadline_scaling_ex, deadline_scaling_needs_shift."
+      "status": "exact"
     },
     {
       "declaration": "GcdOmegaGraphNestedColouringsThreshold.IsProperColouring",
-      "status": "exact",
-      "notes": "forall x y : Vertices N, (G N k).Adj x y -> c x != c y with c : N -> N, i.e. \"c(x) != c(y) for every edge xy\" for a map into the nonnegative integers; only values on {1..N} matter, and every map on {1..N} extends to N. Sanity: isProperColouring_ex and not_isProperColouring_const."
+      "status": "exact"
     },
     {
       "declaration": "GcdOmegaGraphNestedColouringsThreshold.IsNested",
-      "status": "exact",
-      "notes": "IsProperColouring N k c and forall x : Vertices N, c x <= deadline k x: the note's \"list-nested\" (\"c(x) <= lim_k(x) for every x <= N\"). Sanity: isNested_ex, not_isNested_exceeds."
+      "status": "exact"
     },
     {
       "declaration": "GcdOmegaGraphNestedColouringsThreshold.IsNestedPrefix",
-      "status": "exact",
-      "notes": "IsProperColouring N k c and forall n, 1 <= n -> n <= N -> |image c (Icc 1 n)| <= deadline k n + 1: the note's Section 1 \"nested, prefix form\" (\"for every n with 1 <= n <= N the set c({1, ..., n}) has at most lim_k(n) + 1 elements\"). Sanity: isNestedPrefix_ex, not_isNestedPrefix_const."
+      "status": "exact"
     },
     {
       "declaration": "GcdOmegaGraphNestedColouringsThreshold.colourZero",
-      "status": "exact",
-      "notes": "if x = 1 then 0 else primeCounting (minFac x): \"c(1) = 0, c(x) = pi(lpf(x)) for x >= 2\" (minFac x = lpf(x) for x >= 2). colourZero 0 = pi(2) = 1 is irrelevant, since 0 is not a vertex. Sanity: colourZero_values (c(1) = 0, c(6) = 1), colourZero_six_ne."
+      "status": "exact"
     },
     {
       "declaration": "GcdOmegaGraphNestedColouringsThreshold.scaledClique",
-      "status": "exact",
-      "notes": "insert (2^k) (image (2^k * .) (filter Prime (Icc 1 (n / 2^k)))) = {2^k} union {2^k p : p prime, 2^k p <= n} = Q_n of Section 2.3, since p <= floor(n/2^k) <-> 2^k p <= n. For n < 2^k it degenerates to {2^k}, outside [1, n]; scaledClique_spec excludes this with 2^k <= n, as the note does. Sanity: scaledClique_6_1 (card 3), not_mem_scaledClique_6_1."
+      "status": "exact"
     },
     {
       "declaration": "GcdOmegaGraphNestedColouringsThreshold.halfLift",
-      "status": "exact",
-      "notes": "if 2 | x then c' (x / 2) else 0: Lemma 4's \"c(x) = c'(x/2) for even x <= N, c(x) = 0 for odd x <= N\". The division is exact under the guard, and there is no activity guard, as in the note. Sanity: halfLift_even, halfLift_odd_ne, halfLift_even_inactive, halfLift_even_inactive_ne_zero."
+      "status": "exact"
     }
   ]
 }

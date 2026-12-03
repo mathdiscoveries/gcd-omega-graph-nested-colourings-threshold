@@ -14,9 +14,9 @@
       "path": "GcdOmegaGraphNestedColouringsThreshold/fidelity.json",
       "source_sha256": "c21487881de0d425e47515deea4d1f9f4d737254366bb86e03d4b104be2d398f",
       "source_lines": 351,
-      "reader_sha256": "97fa17da35389935299987cb37816c57be191210106896f332cd8b2a165fa63b",
-      "reader_lines": 320,
-      "summary": "8 internal workflow fields removed"
+      "reader_sha256": "9bd61296bbf96fd100f1f67d8f5d2e614077c93138481319a2655cc3e22016fe",
+      "reader_lines": 311,
+      "summary": "10 internal workflow fields removed; 1 text field normalized"
     },
     {
       "path": "GcdOmegaGraphNestedColouringsThreshold/receipt.json",
