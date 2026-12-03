@@ -1,4 +1,4 @@
-# A colouring of the gcd-Omega graph that is optimal on every initial segment exists exactly for N < 35 * 2^k
+# For k >= 1, a colouring of the gcd-Omega graph that is optimal on every initial segment exists exactly for N < 35 * 2^k
 
 Lean 4 + Mathlib formalization packaged for the Palomar Registry.
 

@@ -2,8 +2,8 @@
 version: "v0.4"
 
 project:
-  name: "A colouring of the gcd-Omega graph that is optimal on every initial segment exists exactly for N < 35 * 2^k"
-  description: "For k >= 0 and N >= 1, let G_N^(k) be the graph on {1, ..., N} where distinct x, y are adjacent iff Omega(gcd(x, y)) = k, with deadline lim_k(x) = pi(floor(x / 2^k)). A colouring is nested if it is proper and optimal on every initial segment {1, ..., n} (equivalently c(x) <= lim_k(x)). This Lean 4 + Mathlib formalization proves that for k = 0 the least-prime-factor rule is nested and prefix-optimal for all N, whereas for every k >= 1 a nested colouring exists iff N < 35 * 2^k, and consequently no colouring of the positive integers is optimal on all initial segments (zero sorry, zero native_decide, standard axioms only). https://mathdiscoveries.org/results/gcd-omega-graph-nested-colourings-threshold"
+  name: "For k >= 1, a colouring of the gcd-Omega graph that is optimal on every initial segment exists exactly for N < 35 * 2^k"
+  description: "For k >= 0 and N >= 1, let G_N^(k) be the graph on {1, ..., N} where distinct x, y are adjacent iff Omega(gcd(x, y)) = k, with deadline lim_k(x) = pi(floor(x / 2^k)). A colouring is prefix-nested if it is proper and optimal on every initial segment {1, ..., n}; satisfying c(x) <= lim_k(x) implies prefix-optimality for the same colouring, and existence is equivalent after relabeling colours. This Lean 4 + Mathlib formalization proves that for k = 0 the least-prime-factor rule is nested and prefix-optimal for all N, whereas for every k >= 1 a nested colouring exists iff N < 35 * 2^k, and consequently for k >= 1 no colouring of the positive integers is optimal on all initial segments (zero sorry, zero native_decide, standard axioms only). https://mathdiscoveries.org/results/gcd-omega-graph-nested-colourings-threshold"
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -15,7 +15,7 @@ classification:
   msc2020: ["05C15", "11A05"]
 
 sources:
-  - title: "A colouring of the gcd-Omega graph that is optimal on every initial segment exists exactly for N < 35 * 2^k"
+  - title: "For k >= 1, a colouring of the gcd-Omega graph that is optimal on every initial segment exists exactly for N < 35 * 2^k"
     authors:
       - "Tyler B. Hughes"
     id: "https://doi.org/10.5281/zenodo.24726520"
@@ -43,7 +43,7 @@ sources:
     location: "preprint"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Terminology disambiguation: Definition 2.1 defines an unrelated graph-theoretic notion of \"nested colouring\" where each colour class is linearly ordered by open-neighbourhood inclusion; contains."
+    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Terminology disambiguation: Definition 2.1 defines an unrelated graph-theoretic notion of \"nested colouring\" where each colour class is linearly ordered by open-neighbourhood inclusion."
   - title: "Prime Certificates for Exact Vertex-Coprime Ramsey Numbers"
     authors:
       - "Z. Du"
@@ -55,7 +55,7 @@ sources:
     location: "preprint"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Establishes exact coprime Ramsey numbers on the k=0 coprime graph via prime cliques (Lemma 3.1) and prime-bin colourings (Theorem 3.2), notes chi(G_n) = pi(n)+1 as the k=2 base case ."
+    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Establishes exact coprime Ramsey numbers on the k=0 coprime graph via prime cliques (Lemma 3.1) and prime-bin colourings (Theorem 3.2), and notes chi(G_n) = pi(n)+1 as the base case."
 
 related_formalizations: []
 

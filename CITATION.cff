@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 type: software
 message: "If you use or cite this Lean 4 formalization, please cite it using the metadata below."
-title: "A colouring of the gcd-Omega graph that is optimal on every initial segment exists exactly for N < 35 * 2^k"
+title: "For k >= 1, a colouring of the gcd-Omega graph that is optimal on every initial segment exists exactly for N < 35 * 2^k"
 authors:
   - family-names: "Hughes"
     given-names: "Tyler B."
