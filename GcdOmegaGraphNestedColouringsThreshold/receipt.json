@@ -1,6 +1,5 @@
 {
   "status": "PASS",
-  "pure_init_fast_path": false,
   "verify_file": "GcdOmegaGraphNestedColouringsThreshold/Verify.lean",
   "declarations_verified": 21,
   "axioms_stdout_sha256": "1a294915a91a66f98991a9734bfcc152f3cc336724ab2454f0978025c1bc5cea",
@@ -1118,8 +1117,7 @@
         "name": "GcdOmegaGraphNestedColouringsThreshold.Sanity.isNested_dilate_nonvacuous",
         "statement": "∃ (N : ℕ) (M : ℕ) (_k : ℕ) (j : ℕ) (_c : ℕ → ℕ) (_ : 2 ^ j * N ≤ M), True"
       }
-    ],
-    "bridges": []
+    ]
   },
   "target": "GcdOmegaGraphNestedColouringsThreshold",
   "spec_file": "Challenge.lean",
