@@ -86,7 +86,7 @@ review:
   status: agent-reviewed
   reviewers:
     - "AI systems (automated review)"
-  notes: "Checked via GcdOmegaGraphNestedColouringsThreshold/Verify.lean (zero sorry, zero native_decide, standard axioms only). Independent kernel verification is recorded in Palomar's mechanical verification report. No human mathematician has yet refereed the proof."
+  notes: "Checked via GcdOmegaGraphNestedColouringsThreshold/Verify.lean (zero sorry, zero native_decide, standard axioms only). Independent mechanical replay in the Palomar submission pipeline is pending submission. No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "GcdOmegaGraphNestedColouringsThreshold"

@@ -1,0 +1,46 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files prior to reader export. Each entry maps a modified reader file to its source digest and exact shipped bytes.",
+  "files": [
+    {
+      "path": "GcdOmegaGraphNestedColouringsThreshold/fidelity-packet.json",
+      "source_sha256": "229f93b0071b875df01bdb5262c1580d3c38911d580adde18e47b88d4c20d6c2",
+      "source_lines": 261,
+      "reader_sha256": "1a0d151848d365579cf27ef98e7bad7f36c8a150ee9dfdac719d9a3286d18e10",
+      "reader_lines": 261,
+      "summary": "1 internal workflow field removed"
+    },
+    {
+      "path": "GcdOmegaGraphNestedColouringsThreshold/fidelity.json",
+      "source_sha256": "c21487881de0d425e47515deea4d1f9f4d737254366bb86e03d4b104be2d398f",
+      "source_lines": 351,
+      "reader_sha256": "97fa17da35389935299987cb37816c57be191210106896f332cd8b2a165fa63b",
+      "reader_lines": 320,
+      "summary": "8 internal workflow fields removed"
+    },
+    {
+      "path": "GcdOmegaGraphNestedColouringsThreshold/receipt.json",
+      "source_sha256": "c8ae9770f4afb39fee9579f46fa809fbd0df692d0544c273692b63a4b391ea80",
+      "source_lines": 1722,
+      "reader_sha256": "1c40b459f77f70ea3d861d44b4007ac5b5483a239393984c5b2a162b0e3f885b",
+      "reader_lines": 1713,
+      "summary": "9 internal workflow fields removed"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "c90deffb202e5a03d3201785d220e9e92a8f3e3f56b942acd0b03db505b59c21",
+      "source_lines": 18,
+      "reader_sha256": "94d58a8a47257d68726ae532fab76b3767cb20ea644379b2ece76e3fc69df37d",
+      "reader_lines": 20,
+      "summary": "reader checksum note added"
+    },
+    {
+      "path": "lake-manifest.json",
+      "source_sha256": "0be27743d2a841ae60b7518b7d7a7ddb5f8fee060e638554ff7e6c7b02ec038d",
+      "source_lines": 117,
+      "reader_sha256": "a2eab970f7c83562fd53b3761e387968dcd97c2c7c6d4425397062cda8af7e12",
+      "reader_lines": 117,
+      "summary": "1 internal workflow field removed"
+    }
+  ]
+}

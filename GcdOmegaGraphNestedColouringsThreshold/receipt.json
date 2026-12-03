@@ -1,6 +1,5 @@
 {
   "status": "PASS",
-  "mode": "full_kernel_build",
   "pure_init_fast_path": false,
   "verify_file": "GcdOmegaGraphNestedColouringsThreshold/Verify.lean",
   "declarations_verified": 21,
@@ -170,11 +169,9 @@
       "different": 0,
       "unformalized": 0
     },
-    "g11_summary": "21 of 21 claims exact in Lean",
     "auditors_count": 1,
     "errors": []
   },
-  "fidelity_evidence_sha256": "858cba72a3e354e3cdfc4f0e55d52cc230436568ba9fbaaf7118bd8c54574e0e",
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
@@ -215,8 +212,7 @@
     ],
     "custom_definition_count": 11,
     "spec_comparator_checked": 32,
-    "spec_mismatches": [],
-    "stderr_tail": ""
+    "spec_mismatches": []
   },
   "kernel_fidelity": {
     "ok": true,
@@ -1123,14 +1119,11 @@
         "statement": "∃ (N : ℕ) (M : ℕ) (_k : ℕ) (j : ℕ) (_c : ℕ → ℕ) (_ : 2 ^ j * N ≤ M), True"
       }
     ],
-    "bridges": [],
-    "packet_sha256": "86cf27f2f698323275c8192a966badb0f5e1e53e1778d3e84487009e6023390e"
+    "bridges": []
   },
   "target": "GcdOmegaGraphNestedColouringsThreshold",
   "spec_file": "Challenge.lean",
-  "blind_spec_file": null,
   "sanity_file": "GcdOmegaGraphNestedColouringsThreshold/Sanity.lean",
-  "source_doc": "/Users/tyler/repos/mathdisc/.wts/mcl-gcd-omega-graph-nested-colourings-threshold/findings/gcd-omega-graph-nested-colourings-threshold/evidence/theoretician/note-d1.md",
   "source_files": 9,
   "sources_sha256": "112aa93281413a411d03e11fb34c6ff446f00aae4b776fe621cacee09ba7d0d7",
   "per_file_sha256": {
@@ -1654,8 +1647,7 @@
   "allow_native_decide": false,
   "fidelity_mode": true,
   "audit": {
-    "ok": true,
-    "file": "audit.md"
+    "ok": true
   },
   "sanity": {
     "ok": true,
@@ -1717,6 +1709,5 @@
     "negative_tests": 12,
     "errors": []
   },
-  "blind_spec": null,
   "axioms_out": "GcdOmegaGraphNestedColouringsThreshold/axioms.out"
 }

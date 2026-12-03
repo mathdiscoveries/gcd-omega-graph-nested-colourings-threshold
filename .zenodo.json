@@ -27,6 +27,11 @@
       "identifier": "https://mathdiscoveries.org/results/gcd-omega-graph-nested-colourings-threshold",
       "relation": "isSupplementTo",
       "resource_type": "other"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/j.disc.2012.03.019",
+      "relation": "references",
+      "resource_type": "publication-article"
     }
   ],
   "notes": "Unrefereed AI-assisted Lean 4 formalization. No human mathematician has yet refereed the proof."
