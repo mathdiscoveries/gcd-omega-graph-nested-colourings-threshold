@@ -24,6 +24,38 @@ sources:
     relationship: formalizes
     author_endorsement: participated
     note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/gcd-omega-graph-nested-colourings-threshold."
+  - title: "On coloring problems with local constraints"
+    authors:
+      - "F. Bonomo"
+      - "Y. Faenza"
+      - "G. Oriolo"
+    id: "https://doi.org/10.1016/j.disc.2012.03.019"
+    type: paper
+    location: "Discrete Mathematics 312 (2012), 2027–2039"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). defines mu-colouring (f(v) <= mu(v)) and (gamma,mu)-colouring, situating list-nested colourings as mu-colourings with mu(x) = lim_k(x)+1; proves polynomial-time solvability on height-<= 2."
+  - title: "Nested colourings of graphs"
+    authors:
+      - "D. Cook II"
+    id: "https://arxiv.org/abs/1306.0140"
+    type: paper
+    location: "preprint"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Terminology disambiguation: Definition 2.1 defines an unrelated graph-theoretic notion of \"nested colouring\" where each colour class is linearly ordered by open-neighbourhood inclusion; contains."
+  - title: "Prime Certificates for Exact Vertex-Coprime Ramsey Numbers"
+    authors:
+      - "Z. Du"
+      - "W. Xi"
+      - "Z. Deng"
+      - "L. Ma"
+    id: "https://arxiv.org/abs/2605.26815"
+    type: paper
+    location: "preprint"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Establishes exact coprime Ramsey numbers on the k=0 coprime graph via prime cliques (Lemma 3.1) and prime-bin colourings (Theorem 3.2), notes chi(G_n) = pi(n)+1 as the k=2 base case ."
 
 related_formalizations: []
 
