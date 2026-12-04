@@ -22,9 +22,9 @@
       "path": "GcdOmegaGraphNestedColouringsThreshold/receipt.json",
       "source_sha256": "c8ae9770f4afb39fee9579f46fa809fbd0df692d0544c273692b63a4b391ea80",
       "source_lines": 1722,
-      "reader_sha256": "547a1acbea1584f62de4f4e7e55a7f2de52db4bf2d69f05e8d6f5d38b468d5eb",
-      "reader_lines": 1711,
-      "summary": "11 internal workflow fields removed"
+      "reader_sha256": "116b2cbc5bacb2886fd5a11f7afd1751704c00eb577fdc12a1f875db103dd611",
+      "reader_lines": 1710,
+      "summary": "12 internal workflow fields removed"
     },
     {
       "path": "README.md",
