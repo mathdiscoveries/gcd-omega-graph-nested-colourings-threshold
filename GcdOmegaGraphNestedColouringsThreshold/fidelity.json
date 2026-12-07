@@ -3,12 +3,6 @@
   "target": "GcdOmegaGraphNestedColouringsThreshold",
   "spec_module": "Challenge",
   "sources_sha256": "112aa93281413a411d03e11fb34c6ff446f00aae4b776fe621cacee09ba7d0d7",
-  "auditors": [
-    {
-      "verdict": "PASS",
-      "blocking_reds": 0
-    }
-  ],
   "claims": [
     {
       "claim_id": "C1",

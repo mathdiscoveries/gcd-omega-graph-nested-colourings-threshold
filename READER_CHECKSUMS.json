@@ -8,30 +8,30 @@
       "source_lines": 261,
       "reader_sha256": "1a0d151848d365579cf27ef98e7bad7f36c8a150ee9dfdac719d9a3286d18e10",
       "reader_lines": 261,
-      "summary": "1 internal workflow field removed"
+      "summary": "standalone reader metadata export"
     },
     {
       "path": "GcdOmegaGraphNestedColouringsThreshold/fidelity.json",
       "source_sha256": "c21487881de0d425e47515deea4d1f9f4d737254366bb86e03d4b104be2d398f",
       "source_lines": 351,
-      "reader_sha256": "9bd61296bbf96fd100f1f67d8f5d2e614077c93138481319a2655cc3e22016fe",
-      "reader_lines": 311,
-      "summary": "10 internal workflow fields removed; 1 text field normalized"
+      "reader_sha256": "0f88d8a7d7e0de3e50ffd9c161609f5df465dc6fc4617a6588b2615c2ed92c1c",
+      "reader_lines": 305,
+      "summary": "standalone reader metadata export; reader prose normalized"
     },
     {
       "path": "GcdOmegaGraphNestedColouringsThreshold/receipt.json",
       "source_sha256": "c8ae9770f4afb39fee9579f46fa809fbd0df692d0544c273692b63a4b391ea80",
       "source_lines": 1722,
-      "reader_sha256": "116b2cbc5bacb2886fd5a11f7afd1751704c00eb577fdc12a1f875db103dd611",
-      "reader_lines": 1710,
-      "summary": "12 internal workflow fields removed"
+      "reader_sha256": "44b59b99a61c29887b021b5420f21c98679e5c2466048c4ee8bbc9230e1f21ae",
+      "reader_lines": 1709,
+      "summary": "standalone reader metadata export"
     },
     {
       "path": "README.md",
-      "source_sha256": "c90deffb202e5a03d3201785d220e9e92a8f3e3f56b942acd0b03db505b59c21",
-      "source_lines": 18,
-      "reader_sha256": "94d58a8a47257d68726ae532fab76b3767cb20ea644379b2ece76e3fc69df37d",
-      "reader_lines": 20,
+      "source_sha256": "cc1ff35c49264ae4abd87e0c2022da8fd26f6e29ec7a017233d75099defdbf41",
+      "source_lines": 24,
+      "reader_sha256": "5ce5008630cbd37219604a05e705fb73a3a37758b51196bec0223f95f5dc8c3c",
+      "reader_lines": 26,
       "summary": "reader checksum note added"
     },
     {
@@ -40,7 +40,7 @@
       "source_lines": 117,
       "reader_sha256": "a2eab970f7c83562fd53b3761e387968dcd97c2c7c6d4425397062cda8af7e12",
       "reader_lines": 117,
-      "summary": "1 internal workflow field removed"
+      "summary": "standalone reader metadata export"
     }
   ]
 }
