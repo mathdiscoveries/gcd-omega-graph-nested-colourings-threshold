@@ -133,3 +133,5 @@ alignment:
       informal: "Piece 8 (certificate): a nested colouring of `G_8959^(8)` exists."
     - name: "colorable_8960"
       informal: "Certificate for the corollary: `G_8960^(8)` has a proper 12-colouring."
+
+acknowledgements: "Built on Lean 4 and Mathlib; mathematical background and prior work credited to F. Bonomo, D. Cook II, and Z. Du and cited authors in sources."
