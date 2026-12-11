@@ -37,3 +37,28 @@
 'GcdOmegaGraphNestedColouringsThreshold.half_threshold' depends on axioms: [propext, Quot.sound]
 'GcdOmegaGraphNestedColouringsThreshold.exists_isNested_8959' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GcdOmegaGraphNestedColouringsThreshold.colorable_8960' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphNestedColouringsThreshold.cardFactors_gcd_two_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GcdOmegaGraphNestedColouringsThreshold.cardFactors_le_of_dvd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GcdOmegaGraphNestedColouringsThreshold.deadline_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphNestedColouringsThreshold.deadline_succ_two_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GcdOmegaGraphNestedColouringsThreshold.gcd_le_half_of_ne' depends on axioms: [propext, Quot.sound]
+'GcdOmegaGraphNestedColouringsThreshold.pow_cardFactors_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphNestedColouringsThreshold.primeCounting_inj_on_primes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GcdOmegaGraphNestedColouringsThreshold.primeCounting_lt_of_prime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GcdOmegaGraphNestedColouringsThreshold.three_pow_cardFactors_le_of_odd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GcdOmegaGraphNestedColouringsThreshold.threshold_lt_three_pow' depends on axioms: [propext, Quot.sound]
+'GcdOmegaGraphNestedColouringsThreshold.two_pow_cardFactors_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

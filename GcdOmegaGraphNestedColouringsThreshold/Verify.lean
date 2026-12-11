@@ -12,9 +12,10 @@ set_option autoImplicit false
 /-!
 # GcdOmegaGraphNestedColouringsThreshold Verification Entrypoint
 
-Prints the exact axiom footprint of every main theorem and proof piece in
-`Challenge.lean`. All must depend strictly on `{propext, Classical.choice, Quot.sound}`
-with `0 sorry` and `0 native_decide`.
+Prints the exact axiom footprint of every main theorem, proof piece, and public
+library theorem in the import closure of `GcdOmegaGraphNestedColouringsThreshold`.
+All must depend strictly on `{propext, Classical.choice, Quot.sound}` with
+`0 sorry` and `0 native_decide`.
 -/
 
 #print axioms GcdOmegaGraphNestedColouringsThreshold.isNestedPrefix_of_isNested
@@ -38,3 +39,14 @@ with `0 sorry` and `0 native_decide`.
 #print axioms GcdOmegaGraphNestedColouringsThreshold.half_threshold
 #print axioms GcdOmegaGraphNestedColouringsThreshold.exists_isNested_8959
 #print axioms GcdOmegaGraphNestedColouringsThreshold.colorable_8960
+#print axioms GcdOmegaGraphNestedColouringsThreshold.cardFactors_gcd_two_mul
+#print axioms GcdOmegaGraphNestedColouringsThreshold.cardFactors_le_of_dvd
+#print axioms GcdOmegaGraphNestedColouringsThreshold.deadline_mono
+#print axioms GcdOmegaGraphNestedColouringsThreshold.deadline_succ_two_mul
+#print axioms GcdOmegaGraphNestedColouringsThreshold.gcd_le_half_of_ne
+#print axioms GcdOmegaGraphNestedColouringsThreshold.pow_cardFactors_le
+#print axioms GcdOmegaGraphNestedColouringsThreshold.primeCounting_inj_on_primes
+#print axioms GcdOmegaGraphNestedColouringsThreshold.primeCounting_lt_of_prime
+#print axioms GcdOmegaGraphNestedColouringsThreshold.three_pow_cardFactors_le_of_odd
+#print axioms GcdOmegaGraphNestedColouringsThreshold.threshold_lt_three_pow
+#print axioms GcdOmegaGraphNestedColouringsThreshold.two_pow_cardFactors_le

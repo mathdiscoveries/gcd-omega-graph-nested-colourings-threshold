@@ -1,38 +1,38 @@
 {
   "schema": "reader-checksums-v1",
-  "note": "Digests printed in the paper or companion dossier identify the audited source files prior to reader export. Each entry maps a modified reader file to its source digest and exact shipped bytes.",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its source digest and exact shipped bytes; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged.",
   "files": [
     {
-      "path": "GcdOmegaGraphNestedColouringsThreshold/fidelity-packet.json",
-      "source_sha256": "229f93b0071b875df01bdb5262c1580d3c38911d580adde18e47b88d4c20d6c2",
-      "source_lines": 261,
-      "reader_sha256": "1a0d151848d365579cf27ef98e7bad7f36c8a150ee9dfdac719d9a3286d18e10",
-      "reader_lines": 261,
-      "summary": "standalone reader metadata export"
-    },
-    {
       "path": "GcdOmegaGraphNestedColouringsThreshold/fidelity.json",
-      "source_sha256": "c21487881de0d425e47515deea4d1f9f4d737254366bb86e03d4b104be2d398f",
-      "source_lines": 351,
-      "reader_sha256": "0f88d8a7d7e0de3e50ffd9c161609f5df465dc6fc4617a6588b2615c2ed92c1c",
-      "reader_lines": 305,
+      "source_sha256": "f6f71b01242112ff4a107ea7465b020968f629f4085fc8d24b99df383b1faec1",
+      "source_lines": 327,
+      "reader_sha256": "6f2dffc853dbc38a69176f63e0bb91b7ce900975da799ef0ed4f7e7e7af23d73",
+      "reader_lines": 283,
       "summary": "standalone reader metadata export; reader prose normalized"
     },
     {
       "path": "GcdOmegaGraphNestedColouringsThreshold/receipt.json",
-      "source_sha256": "c8ae9770f4afb39fee9579f46fa809fbd0df692d0544c273692b63a4b391ea80",
-      "source_lines": 1722,
-      "reader_sha256": "44b59b99a61c29887b021b5420f21c98679e5c2466048c4ee8bbc9230e1f21ae",
-      "reader_lines": 1709,
-      "summary": "standalone reader metadata export"
+      "source_sha256": "8bbe15dd393084a37a3a7338e1ad2eeaef075e47efbcbf80b5a25cb1d851da77",
+      "source_lines": 1804,
+      "reader_sha256": "572f96af275dd397e72767bbf4a3489c2e21905b4df6294d474e85d9823a1936",
+      "reader_lines": 1738,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "README.md",
-      "source_sha256": "cc1ff35c49264ae4abd87e0c2022da8fd26f6e29ec7a017233d75099defdbf41",
-      "source_lines": 24,
-      "reader_sha256": "5ce5008630cbd37219604a05e705fb73a3a37758b51196bec0223f95f5dc8c3c",
-      "reader_lines": 26,
+      "source_sha256": "98e3426dd9e8e2c46390a11beeb61bf23dc64c40bdb5970c7d61fdd7a9888dae",
+      "source_lines": 26,
+      "reader_sha256": "b85eab9d87b14d9411b2bd2d860e7b7510eb7d3290746e7be5a5e64030892885",
+      "reader_lines": 28,
       "summary": "reader checksum note added"
+    },
+    {
+      "path": "formalization.yaml",
+      "source_sha256": "7ef88363d22a75c8866e7764fd1ff964c102f34512059faf5d32235469e02e18",
+      "source_lines": 195,
+      "reader_sha256": "7af6d03d2a060c2bda3d880cb9ce85de01b0aae0f994b4f58ce6de5536a875fe",
+      "reader_lines": 195,
+      "summary": "standalone reader metadata export"
     },
     {
       "path": "lake-manifest.json",

@@ -1,8 +1,8 @@
 {
   "status": "PASS",
   "verify_file": "GcdOmegaGraphNestedColouringsThreshold/Verify.lean",
-  "declarations_verified": 21,
-  "axioms_stdout_sha256": "1a294915a91a66f98991a9734bfcc152f3cc336724ab2454f0978025c1bc5cea",
+  "declarations_verified": 32,
+  "axioms_stdout_sha256": "9dc4a06cc7e4a38ad0fb4f719d021d83a69506b5c0a79d508856f5cdd0c6128d",
   "kernel_bound": true,
   "spec_footguns": [
     {
@@ -193,7 +193,18 @@
       "GcdOmegaGraphNestedColouringsThreshold.threshold_cmp_three_pow": "∀ (k : Nat),   And (instLENat.le 9 k → instLTNat.lt (instHMul.hMul 35 (instHPow.hPow 2 k)) (instHPow.hPow 3 k))     (instLENat.le k 8 → instLTNat.lt (instHPow.hPow 3 k) (instHMul.hMul 35 (instHPow.hPow 2 k)))",
       "GcdOmegaGraphNestedColouringsThreshold.half_threshold": "∀ (k : Nat),   instLENat.le 1 k →     Eq (instHDiv.hDiv (instHSub.hSub (instHMul.hMul 35 (instHPow.hPow 2 k)) 1) 2)       (instHSub.hSub (instHMul.hMul 35 (instHPow.hPow 2 (instHSub.hSub k 1))) 1)",
       "GcdOmegaGraphNestedColouringsThreshold.exists_isNested_8959": "Exists fun c => GcdOmegaGraphNestedColouringsThreshold.IsNested 8959 8 c",
-      "GcdOmegaGraphNestedColouringsThreshold.colorable_8960": "(GcdOmegaGraphNestedColouringsThreshold.G 8960 8).Colorable 12"
+      "GcdOmegaGraphNestedColouringsThreshold.colorable_8960": "(GcdOmegaGraphNestedColouringsThreshold.G 8960 8).Colorable 12",
+      "GcdOmegaGraphNestedColouringsThreshold.cardFactors_gcd_two_mul": "∀ (x y : Nat),   Ne x 0 →     Ne y 0 →       Eq         (ArithmeticFunction.instFunLikeNat.coe ArithmeticFunction.cardFactors           ((instHMul.hMul 2 x).gcd (instHMul.hMul 2 y)))         (instHAdd.hAdd (ArithmeticFunction.instFunLikeNat.coe ArithmeticFunction.cardFactors (x.gcd y)) 1)",
+      "GcdOmegaGraphNestedColouringsThreshold.cardFactors_le_of_dvd": "∀ {d n : Nat},   Nat.instDvd.dvd d n →     Ne n 0 →       instLENat.le (ArithmeticFunction.instFunLikeNat.coe ArithmeticFunction.cardFactors d)         (ArithmeticFunction.instFunLikeNat.coe ArithmeticFunction.cardFactors n)",
+      "GcdOmegaGraphNestedColouringsThreshold.deadline_mono": "∀ (k : Nat), Monotone (GcdOmegaGraphNestedColouringsThreshold.deadline k)",
+      "GcdOmegaGraphNestedColouringsThreshold.deadline_succ_two_mul": "∀ (k x : Nat),   Eq (GcdOmegaGraphNestedColouringsThreshold.deadline (instHAdd.hAdd k 1) (instHMul.hMul 2 x))     (GcdOmegaGraphNestedColouringsThreshold.deadline k x)",
+      "GcdOmegaGraphNestedColouringsThreshold.gcd_le_half_of_ne": "∀ {x y N : Nat},   instLENat.le 1 x →     instLENat.le x N → instLENat.le 1 y → instLENat.le y N → Ne x y → instLENat.le (x.gcd y) (instHDiv.hDiv N 2)",
+      "GcdOmegaGraphNestedColouringsThreshold.pow_cardFactors_le": "∀ {n m : Nat},   instLENat.le 1 n →     (∀ (q : Nat), Nat.Prime q → Nat.instDvd.dvd q n → instLENat.le m q) →       instLENat.le (instHPow.hPow m (ArithmeticFunction.instFunLikeNat.coe ArithmeticFunction.cardFactors n)) n",
+      "GcdOmegaGraphNestedColouringsThreshold.primeCounting_inj_on_primes": "∀ {p q : Nat}, Nat.Prime p → Nat.Prime q → Eq p.primeCounting q.primeCounting → Eq p q",
+      "GcdOmegaGraphNestedColouringsThreshold.primeCounting_lt_of_prime": "∀ {p q : Nat}, instLTNat.lt p q → Nat.Prime q → instLTNat.lt p.primeCounting q.primeCounting",
+      "GcdOmegaGraphNestedColouringsThreshold.three_pow_cardFactors_le_of_odd": "∀ {n : Nat},   instLENat.le 1 n →     Not (Nat.instDvd.dvd 2 n) →       instLENat.le (instHPow.hPow 3 (ArithmeticFunction.instFunLikeNat.coe ArithmeticFunction.cardFactors n)) n",
+      "GcdOmegaGraphNestedColouringsThreshold.threshold_lt_three_pow": "∀ (k : Nat), instLENat.le 9 k → instLTNat.lt (instHMul.hMul 35 (instHPow.hPow 2 k)) (instHPow.hPow 3 k)",
+      "GcdOmegaGraphNestedColouringsThreshold.two_pow_cardFactors_le": "∀ {n : Nat},   instLENat.le 1 n →     instLENat.le (instHPow.hPow 2 (ArithmeticFunction.instFunLikeNat.coe ArithmeticFunction.cardFactors n)) n"
     },
     "trusted_definition_surface": [
       "GcdOmegaGraphNestedColouringsThreshold.G (GcdOmegaGraphNestedColouringsThreshold.Defs)",
@@ -1122,7 +1133,7 @@
   "spec_file": "Challenge.lean",
   "sanity_file": "GcdOmegaGraphNestedColouringsThreshold/Sanity.lean",
   "source_files": 9,
-  "sources_sha256": "112aa93281413a411d03e11fb34c6ff446f00aae4b776fe621cacee09ba7d0d7",
+  "sources_sha256": "b64136877508812350336bb32b4d04f14a81e44741ef0bfa4d7f325f49675963",
   "per_file_sha256": {
     "GcdOmegaGraphNestedColouringsThreshold.lean": "2f9765a3afddea5f0d0dda67134787fcb1155078f01ebeb975ae5de279811853",
     "GcdOmegaGraphNestedColouringsThreshold/Basic.lean": "5f1357325fbd00d9053edcf388aa99c456635be192f3a610393086eb250e4d72",
@@ -1132,7 +1143,19 @@
     "GcdOmegaGraphNestedColouringsThreshold/Main.lean": "d2eb46e382c4cbe575e2f9e11b92aad94e6758b62f6237872fbfcc636c70ebc6",
     "GcdOmegaGraphNestedColouringsThreshold/Obstruction.lean": "b7d8c8585762b242c697f793c67cd097e7ea600de43a0f574703ddc09b1409f2",
     "GcdOmegaGraphNestedColouringsThreshold/Sanity.lean": "ac6ed1eb86790651c94dc743b9cd1bb67f2beed256b4bb69091c660bd624af9f",
-    "GcdOmegaGraphNestedColouringsThreshold/Verify.lean": "56fa6ab6e0e456f8bb473911c9bd6a9626b2b91edffb9c8b5f93c3a0a28a0e7b"
+    "GcdOmegaGraphNestedColouringsThreshold/Verify.lean": "29e8cf63e12f747fa922ccf404da71ba0af106d8f8ef0288fa84d7221326ca6a"
+  },
+  "inputs_sha256": {
+    "GcdOmegaGraphNestedColouringsThreshold/Verify.lean": "29e8cf63e12f747fa922ccf404da71ba0af106d8f8ef0288fa84d7221326ca6a",
+    "GcdOmegaGraphNestedColouringsThreshold.lean": "2f9765a3afddea5f0d0dda67134787fcb1155078f01ebeb975ae5de279811853",
+    "GcdOmegaGraphNestedColouringsThreshold/Basic.lean": "5f1357325fbd00d9053edcf388aa99c456635be192f3a610393086eb250e4d72",
+    "GcdOmegaGraphNestedColouringsThreshold/CertData.lean": "1c6a44050698d654126c552872418196094b46305f2d7d3e461d39e706ecc096",
+    "GcdOmegaGraphNestedColouringsThreshold/Certificates.lean": "fee61dacd816909c7b379fd490b06aa79935e738b0085bcbb488635e4a8b1fd6",
+    "GcdOmegaGraphNestedColouringsThreshold/Defs.lean": "7c5c69c0551a5c3b3416d3ce3c27e2352eb220639ffd27ea8c9495a2384b935f",
+    "GcdOmegaGraphNestedColouringsThreshold/Main.lean": "d2eb46e382c4cbe575e2f9e11b92aad94e6758b62f6237872fbfcc636c70ebc6",
+    "GcdOmegaGraphNestedColouringsThreshold/Obstruction.lean": "b7d8c8585762b242c697f793c67cd097e7ea600de43a0f574703ddc09b1409f2",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "a2eab970f7c83562fd53b3761e387968dcd97c2c7c6d4425397062cda8af7e12"
   },
   "per_file_code_signatures": {
     "GcdOmegaGraphNestedColouringsThreshold.lean": {
@@ -1622,8 +1645,8 @@
       "unclosed_string": false
     },
     "GcdOmegaGraphNestedColouringsThreshold/Verify.lean": {
-      "code_sha256": "a0d95eeaf34da23bb9a19fdd96512d3b7eb120acc5af6a013a0c32584121dd4a",
-      "code_lines": 24,
+      "code_sha256": "ac113cf0e506e3e6f6a408117726272582b6172a7d1d99f3765f6e73d4d9de18",
+      "code_lines": 35,
       "doc_slots": [
         [
           3,
@@ -1638,7 +1661,7 @@
   },
   "config_sha256": {
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "0be27743d2a841ae60b7518b7d7a7ddb5f8fee060e638554ff7e6c7b02ec038d",
+    "lake-manifest.json": "a2eab970f7c83562fd53b3761e387968dcd97c2c7c6d4425397062cda8af7e12",
     "lakefile.toml": "522c3b6ee9a4d544a1030ee35ae3f3b6cf8117d4dc147614fd50298b69c2932e"
   },
   "allow_native_decide": false,
@@ -1705,5 +1728,11 @@
     "negative_tests": 12,
     "errors": []
   },
-  "axioms_out": "GcdOmegaGraphNestedColouringsThreshold/axioms.out"
+  "reader_copy_rewrites": {
+    "lake-manifest.json": {
+      "source_sha256": "0be27743d2a841ae60b7518b7d7a7ddb5f8fee060e638554ff7e6c7b02ec038d",
+      "reader_sha256": "a2eab970f7c83562fd53b3761e387968dcd97c2c7c6d4425397062cda8af7e12",
+      "reason": "manifest-name-sync"
+    }
+  }
 }
