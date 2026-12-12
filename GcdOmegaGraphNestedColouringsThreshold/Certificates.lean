@@ -17,8 +17,14 @@ Proves `exists_isNested_8959` and `colorable_8960` in pure-kernel Lean 4
    `Ω(x) ≥ 8` in ~200 steps, proved complete by induction on `k`.
 2. `isOmega8` tests `Ω(g) = 8` exactly on `1 ≤ g ≤ 4480` by stripping only the
    11 primes `≤ 31` (since `37 * 2^7 = 4736 > 4480`).
-3. `decide` verifies active completeness, deadlines (via `pi35`), and properness
-   across all monochromatic pairs of both certificates in the kernel.
+3. `decide +kernel` verifies active-vertex completeness, key uniqueness, and properness
+   across all monochromatic pairs for both certificates, while checking distinct colour
+   constraints for each role:
+   - `nestedCert8959` checks vertex deadlines `c(x) ≤ deadline 8 x` (via `pi35`), proving
+     the nested colouring `exists_isNested_8959`;
+   - `proper12Cert8960` checks the fixed 12-colour palette (`c(x) < 12`, without per-vertex
+     deadlines), supplying the separate endpoint proper-colouring bound `colorable_8960`
+     used in the online-optimality corollary (`no_online_optimal_colouring`).
 -/
 
 @[expose] public section

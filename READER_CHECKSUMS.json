@@ -3,6 +3,16 @@
   "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its source digest and exact shipped bytes; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged.",
   "files": [
     {
+      "path": "GcdOmegaGraphNestedColouringsThreshold/Certificates.lean",
+      "source_sha256": "3a41abd6d670122a4cc1f6a061dfcdee8276495b1b4c602f80c18cae19001e8f",
+      "source_lines": 479,
+      "reader_sha256": "3a41abd6d670122a4cc1f6a061dfcdee8276495b1b4c602f80c18cae19001e8f",
+      "reader_lines": 479,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "fee61dacd816909c7b379fd490b06aa79935e738b0085bcbb488635e4a8b1fd6",
+      "dossier_code_sha256": "752ab61c22b1e7f9efceb621aa3c48c42d6eda541cd880f16cdb19d8383ee345"
+    },
+    {
       "path": "GcdOmegaGraphNestedColouringsThreshold/Sanity.lean",
       "source_sha256": "df9a517d12f20d157a617805789716ef38e58def1bf793ea6b0c1956acd1d316",
       "source_lines": 301,
@@ -16,16 +26,16 @@
       "path": "GcdOmegaGraphNestedColouringsThreshold/fidelity.json",
       "source_sha256": "8aac87c7f97f0ef3d43c928176534b6c5b1dc7645b669e907c209e753a6a2e55",
       "source_lines": 327,
-      "reader_sha256": "ff6f5fd6e9d53d807f3766a3bc1495f38aa22b6eb0b2ac2b769c0dce483cbf0d",
-      "reader_lines": 283,
-      "summary": "standalone reader metadata export; reader prose normalized"
+      "reader_sha256": "b3ca7744353103fbdf5417efd63df453a66f45f1d794a49ebc0a7e3c675a0111",
+      "reader_lines": 284,
+      "summary": "standalone reader metadata export; shipped source digests recomputed; reader prose normalized"
     },
     {
       "path": "GcdOmegaGraphNestedColouringsThreshold/receipt.json",
-      "source_sha256": "6f14fba566876bc68c6f093b11d27fddb9fb56a38a86a05dfb91e9d0bc5c4ae4",
-      "source_lines": 2042,
-      "reader_sha256": "8f9b48816295e884994c8fa5696c7d68f1e3318b982f22d979a347fb7ffec267",
-      "reader_lines": 1800,
+      "source_sha256": "8fb332e1d715adb16133fda914880bffc26283ffcf712282b48637d5c5f8e754",
+      "source_lines": 2055,
+      "reader_sha256": "fcbba257bd3654e49e13548af797f8d6d50f1b92cd55ba0690656841d481f58c",
+      "reader_lines": 1801,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {

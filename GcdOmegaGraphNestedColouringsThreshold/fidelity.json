@@ -2,7 +2,7 @@
   "schema_version": 2,
   "target": "GcdOmegaGraphNestedColouringsThreshold",
   "spec_module": "Challenge",
-  "sources_sha256": "4894b058569de1aa2ec9d38aab169af1470f62c49745664d48610affa9627f89",
+  "sources_sha256": "4bcb845ca3674c11f0364aa334fcdcbc1c1a2b8bec623f29652bf7efbb962e05",
   "spec_sha256": "cfddf75efd248900e806cc54f6360e41421c24107334003fd16c4560cb54cf6b",
   "scope": "Five main results and sixteen supporting propositions in the informal claim ledger, compared with all twenty-one frozen theorem types and their nine surface definitions.",
   "out_of_scope_note": "The source excludes minimality of a 17-vertex obstruction among arbitrary finite sets at k = 1 (including vertices above 70) or at any k ≥ 2. It also excludes thresholds with positive spare allowance d ≥ 1 in the pointwise deadline.",
@@ -279,5 +279,6 @@
       "justification": "Given 2^k ≤ n, the inserted base lies in the interval. Division by 2^k gives the inclusive upper bound for the prime count; at equality the quotient is 1 and the cardinality is 1.",
       "blocking": false
     }
-  ]
+  ],
+  "shipped_source_files": 9
 }
