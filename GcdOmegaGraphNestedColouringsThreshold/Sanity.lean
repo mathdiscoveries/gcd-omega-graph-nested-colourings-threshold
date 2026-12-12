@@ -12,7 +12,7 @@ public import GcdOmegaGraphNestedColouringsThreshold
 
 Affirmative + negative tests for every non-`Sort` definition in `Challenge.lean`
 (`G`, `deadline`, `IsProperColouring`, `IsNested`, `IsNestedPrefix`, `colourZero`,
-`scaledClique`, `halfLift`) and exact kernel-bound non-vacuity witnesses (`∃ ..., True`)
+`scaledClique`, `halfLift`) and exact kernel-bound hypothesis-satisfiability witnesses (`∃ ..., True`)
 for every hypothesis-bearing theorem in `Challenge.lean`, plus witnesses for the
 antecedents that sit inside the conclusions of `isNested_dilate` and
 `threshold_cmp_three_pow`, strictly using `{propext, Classical.choice, Quot.sound}`.
@@ -171,7 +171,7 @@ theorem halfLift_even_inactive : halfLift (fun _ => 1) 22 = 1 := by decide
 /-- Refutes the guarded lift on the same vertex: the value is not `0`. -/
 theorem halfLift_even_inactive_ne_zero : halfLift (fun _ => 1) 22 ≠ 0 := by decide
 
-/-! ### Exact kernel non-vacuity witnesses (`∃ ..., True`) for `Challenge.lean` theorems -/
+/-! ### Exact kernel hypothesis-satisfiability witnesses (`∃ ..., True`) for `Challenge.lean` theorems -/
 
 theorem isNestedPrefix_of_isNested_nonvacuous :
     ∃ (N : ℕ) (k : ℕ) (c : ℕ → ℕ) (_ : IsNested N k c), True :=

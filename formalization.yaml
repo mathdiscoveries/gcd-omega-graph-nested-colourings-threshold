@@ -110,19 +110,27 @@ review:
     - "AI systems (automated statement-fidelity assessment)"
   notes: >-
     Checked locally via lake build, the Lean 4.35 kernel,
-    GcdOmegaGraphNestedColouringsThreshold/Verify.lean (32 public theorems and
-    lemmas explicitly listed in Verify.lean, standard axioms only; zero sorry in
-    Solution.lean and the audited library while Challenge.lean intentionally
-    holds 21 sorry placeholders), and
-    GcdOmegaGraphNestedColouringsThreshold/Sanity.lean (18 hypothesis-satisfiability witnesses
-    and affirmative/negative definition tests). An automated statement-fidelity
+    GcdOmegaGraphNestedColouringsThreshold/Verify.lean (32 explicit #print axioms
+    queries for public theorems and lemmas in Solution.lean and the audited
+    library, standard axioms only; zero sorry in Solution.lean and the audited
+    library while Challenge.lean intentionally holds 21 sorry placeholders),
+    the local kernel specification-comparison audit recorded in
+    GcdOmegaGraphNestedColouringsThreshold/receipt.json (separately recording
+    the 21 compared Challenge.lean theorem targets, their 9 transitively-checked
+    project definitions, and the 32 Verify.lean axiom queries), and
+    GcdOmegaGraphNestedColouringsThreshold/Sanity.lean (22 hypothesis-satisfiability
+    witnesses in total: 18 per-theorem witnesses plus 4 additional antecedent
+    witnesses for isNested_dilate and threshold_cmp_three_pow, alongside
+    affirmative/negative definition tests). An automated statement-fidelity
     assessment recorded in GcdOmegaGraphNestedColouringsThreshold/fidelity.json
-    maps all 21 compared Challenge.lean theorem statements and 9 definitions
-    against their informal mathematical statements (internal auditor session
-    entries and raw verdicts are omitted from the public export). Independent
-    Palomar Comparator verification and automated editorial review take place in
-    the Palomar submission pipeline after submission. No human mathematician has
-    yet refereed the proof.
+    maps all 21 compared Challenge.lean theorem statements and edge-case signoffs
+    against their informal mathematical statements, while the 9 Lean definitions
+    are listed in GcdOmegaGraphNestedColouringsThreshold/receipt.json under
+    kernel_fidelity.surface (internal auditor session entries and raw verdicts
+    are omitted from the public export). Independent Palomar
+    Comparator verification and automated editorial review take place in the
+    Palomar submission pipeline after submission. No human mathematician has yet
+    refereed the proof.
 
 alignment:
   namespace: "GcdOmegaGraphNestedColouringsThreshold"

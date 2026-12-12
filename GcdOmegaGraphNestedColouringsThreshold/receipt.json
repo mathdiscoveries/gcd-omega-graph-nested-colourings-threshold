@@ -206,6 +206,7 @@
       "GcdOmegaGraphNestedColouringsThreshold.threshold_lt_three_pow": "∀ (k : Nat), instLENat.le 9 k → instLTNat.lt (instHMul.hMul 35 (instHPow.hPow 2 k)) (instHPow.hPow 3 k)",
       "GcdOmegaGraphNestedColouringsThreshold.two_pow_cardFactors_le": "∀ {n : Nat},   instLENat.le 1 n →     instLENat.le (instHPow.hPow 2 (ArithmeticFunction.instFunLikeNat.coe ArithmeticFunction.cardFactors n)) n"
     },
+    "verify_axiom_queries_count": 32,
     "trusted_definition_surface": [
       "GcdOmegaGraphNestedColouringsThreshold.G (GcdOmegaGraphNestedColouringsThreshold.Defs)",
       "GcdOmegaGraphNestedColouringsThreshold.G._proof_1 (GcdOmegaGraphNestedColouringsThreshold.Defs)",
@@ -220,7 +221,9 @@
       "GcdOmegaGraphNestedColouringsThreshold.scaledClique (GcdOmegaGraphNestedColouringsThreshold.Defs)"
     ],
     "custom_definition_count": 11,
-    "spec_comparator_checked": 32,
+    "spec_comparator_checked": 30,
+    "spec_comparator_theorems_checked": 21,
+    "spec_comparator_definitions_checked": 9,
     "spec_mismatches": []
   },
   "kernel_fidelity": {
@@ -296,6 +299,29 @@
       "GcdOmegaGraphNestedColouringsThreshold.exists_isNested_8959": 0,
       "GcdOmegaGraphNestedColouringsThreshold.colorable_8960": 0
     },
+    "witness_coverage": {
+      "GcdOmegaGraphNestedColouringsThreshold.isNestedPrefix_of_isNested": "required",
+      "GcdOmegaGraphNestedColouringsThreshold.exists_isNested_iff_exists_isNestedPrefix": "inapplicable",
+      "GcdOmegaGraphNestedColouringsThreshold.colourZero_isNested": "inapplicable",
+      "GcdOmegaGraphNestedColouringsThreshold.exists_isNested_iff": "required",
+      "GcdOmegaGraphNestedColouringsThreshold.exists_isNestedPrefix_iff": "required",
+      "GcdOmegaGraphNestedColouringsThreshold.no_online_optimal_colouring": "required",
+      "GcdOmegaGraphNestedColouringsThreshold.colourZero_online_optimal": "required",
+      "GcdOmegaGraphNestedColouringsThreshold.scaledClique_spec": "required",
+      "GcdOmegaGraphNestedColouringsThreshold.G_eq_bot": "required",
+      "GcdOmegaGraphNestedColouringsThreshold.forced_clique": "required",
+      "GcdOmegaGraphNestedColouringsThreshold.not_exists_isNested_70": "inapplicable",
+      "GcdOmegaGraphNestedColouringsThreshold.cardFactors_gcd_two_pow_mul": "required",
+      "GcdOmegaGraphNestedColouringsThreshold.deadline_add_two_pow_mul": "inapplicable",
+      "GcdOmegaGraphNestedColouringsThreshold.isNested_dilate": "required",
+      "GcdOmegaGraphNestedColouringsThreshold.isNested_mono": "required",
+      "GcdOmegaGraphNestedColouringsThreshold.isNested_halfLift": "required",
+      "GcdOmegaGraphNestedColouringsThreshold.isProperColouring_halfLift": "required",
+      "GcdOmegaGraphNestedColouringsThreshold.threshold_cmp_three_pow": "inapplicable",
+      "GcdOmegaGraphNestedColouringsThreshold.half_threshold": "required",
+      "GcdOmegaGraphNestedColouringsThreshold.exists_isNested_8959": "inapplicable",
+      "GcdOmegaGraphNestedColouringsThreshold.colorable_8960": "inapplicable"
+    },
     "nonvacuity": {
       "GcdOmegaGraphNestedColouringsThreshold.isNestedPrefix_of_isNested": "∃ (N : ℕ) (k : ℕ) (c : ℕ → ℕ) (_ : GcdOmegaGraphNestedColouringsThreshold.IsNested N k c), True",
       "GcdOmegaGraphNestedColouringsThreshold.exists_isNested_iff_exists_isNestedPrefix": "∃ (N : ℕ) (k : ℕ), True",
@@ -327,18 +353,13 @@
         "GcdOmegaGraphNestedColouringsThreshold.Sanity.cardFactors_gcd_two_pow_mul_nonvacuous"
       ],
       "GcdOmegaGraphNestedColouringsThreshold.colorable_8960": [],
-      "GcdOmegaGraphNestedColouringsThreshold.colourZero_isNested": [
-        "GcdOmegaGraphNestedColouringsThreshold.Sanity.colourZero_isNested_nonvacuous",
-        "GcdOmegaGraphNestedColouringsThreshold.Sanity.threshold_cmp_three_pow_nonvacuous"
-      ],
+      "GcdOmegaGraphNestedColouringsThreshold.colourZero_isNested": [],
       "GcdOmegaGraphNestedColouringsThreshold.colourZero_online_optimal": [
         "GcdOmegaGraphNestedColouringsThreshold.Sanity.colourZero_online_optimal_nonvacuous",
         "GcdOmegaGraphNestedColouringsThreshold.Sanity.half_threshold_nonvacuous",
         "GcdOmegaGraphNestedColouringsThreshold.Sanity.no_online_optimal_colouring_nonvacuous"
       ],
-      "GcdOmegaGraphNestedColouringsThreshold.deadline_add_two_pow_mul": [
-        "GcdOmegaGraphNestedColouringsThreshold.Sanity.deadline_add_two_pow_mul_nonvacuous"
-      ],
+      "GcdOmegaGraphNestedColouringsThreshold.deadline_add_two_pow_mul": [],
       "GcdOmegaGraphNestedColouringsThreshold.exists_isNestedPrefix_iff": [
         "GcdOmegaGraphNestedColouringsThreshold.Sanity.exists_isNestedPrefix_iff_nonvacuous",
         "GcdOmegaGraphNestedColouringsThreshold.Sanity.exists_isNested_iff_nonvacuous"
@@ -348,9 +369,7 @@
         "GcdOmegaGraphNestedColouringsThreshold.Sanity.exists_isNestedPrefix_iff_nonvacuous",
         "GcdOmegaGraphNestedColouringsThreshold.Sanity.exists_isNested_iff_nonvacuous"
       ],
-      "GcdOmegaGraphNestedColouringsThreshold.exists_isNested_iff_exists_isNestedPrefix": [
-        "GcdOmegaGraphNestedColouringsThreshold.Sanity.exists_isNested_iff_exists_isNestedPrefix_nonvacuous"
-      ],
+      "GcdOmegaGraphNestedColouringsThreshold.exists_isNested_iff_exists_isNestedPrefix": [],
       "GcdOmegaGraphNestedColouringsThreshold.forced_clique": [
         "GcdOmegaGraphNestedColouringsThreshold.Sanity.forced_clique_nonvacuous"
       ],
@@ -383,12 +402,20 @@
       "GcdOmegaGraphNestedColouringsThreshold.scaledClique_spec": [
         "GcdOmegaGraphNestedColouringsThreshold.Sanity.scaledClique_spec_nonvacuous"
       ],
-      "GcdOmegaGraphNestedColouringsThreshold.threshold_cmp_three_pow": [
-        "GcdOmegaGraphNestedColouringsThreshold.Sanity.colourZero_isNested_nonvacuous",
-        "GcdOmegaGraphNestedColouringsThreshold.Sanity.threshold_cmp_three_pow_nonvacuous"
-      ]
+      "GcdOmegaGraphNestedColouringsThreshold.threshold_cmp_three_pow": []
     },
     "surface": [
+      "GcdOmegaGraphNestedColouringsThreshold.IsNestedPrefix",
+      "GcdOmegaGraphNestedColouringsThreshold.deadline",
+      "GcdOmegaGraphNestedColouringsThreshold.IsProperColouring",
+      "GcdOmegaGraphNestedColouringsThreshold.G",
+      "GcdOmegaGraphNestedColouringsThreshold.Vertices",
+      "GcdOmegaGraphNestedColouringsThreshold.IsNested",
+      "GcdOmegaGraphNestedColouringsThreshold.colourZero",
+      "GcdOmegaGraphNestedColouringsThreshold.scaledClique",
+      "GcdOmegaGraphNestedColouringsThreshold.halfLift"
+    ],
+    "domain_model_surface": [
       "GcdOmegaGraphNestedColouringsThreshold.IsNestedPrefix",
       "GcdOmegaGraphNestedColouringsThreshold.deadline",
       "GcdOmegaGraphNestedColouringsThreshold.IsProperColouring",
@@ -1127,13 +1154,48 @@
         "name": "GcdOmegaGraphNestedColouringsThreshold.Sanity.isNested_dilate_nonvacuous",
         "statement": "∃ (N : ℕ) (M : ℕ) (_k : ℕ) (j : ℕ) (_c : ℕ → ℕ) (_ : 2 ^ j * N ≤ M), True"
       }
-    ]
+    ],
+    "definition_tests": {
+      "affirmative": [
+        "GcdOmegaGraphNestedColouringsThreshold.Sanity.colourZero_values",
+        "GcdOmegaGraphNestedColouringsThreshold.Sanity.coprime_edge",
+        "GcdOmegaGraphNestedColouringsThreshold.Sanity.deadline_1_70",
+        "GcdOmegaGraphNestedColouringsThreshold.Sanity.deadline_scaling_ex",
+        "GcdOmegaGraphNestedColouringsThreshold.Sanity.edge_70_15",
+        "GcdOmegaGraphNestedColouringsThreshold.Sanity.edge_70_21",
+        "GcdOmegaGraphNestedColouringsThreshold.Sanity.halfLift_even",
+        "GcdOmegaGraphNestedColouringsThreshold.Sanity.halfLift_even_inactive",
+        "GcdOmegaGraphNestedColouringsThreshold.Sanity.isNestedPrefix_ex",
+        "GcdOmegaGraphNestedColouringsThreshold.Sanity.isNested_dilate_nested_hyp_nonvacuous",
+        "GcdOmegaGraphNestedColouringsThreshold.Sanity.isNested_dilate_proper_hyp_nonvacuous",
+        "GcdOmegaGraphNestedColouringsThreshold.Sanity.isNested_ex",
+        "GcdOmegaGraphNestedColouringsThreshold.Sanity.isProperColouring_ex",
+        "GcdOmegaGraphNestedColouringsThreshold.Sanity.isProperColouring_of_lt",
+        "GcdOmegaGraphNestedColouringsThreshold.Sanity.repeated_factor_edge",
+        "GcdOmegaGraphNestedColouringsThreshold.Sanity.scaledClique_6_1"
+      ],
+      "negative": [
+        "GcdOmegaGraphNestedColouringsThreshold.Sanity.colourZero_six_ne",
+        "GcdOmegaGraphNestedColouringsThreshold.Sanity.deadline_1_70_ne",
+        "GcdOmegaGraphNestedColouringsThreshold.Sanity.deadline_scaling_needs_shift",
+        "GcdOmegaGraphNestedColouringsThreshold.Sanity.halfLift_even_inactive_ne_zero",
+        "GcdOmegaGraphNestedColouringsThreshold.Sanity.halfLift_odd_ne",
+        "GcdOmegaGraphNestedColouringsThreshold.Sanity.no_loop",
+        "GcdOmegaGraphNestedColouringsThreshold.Sanity.nonedge_70_10",
+        "GcdOmegaGraphNestedColouringsThreshold.Sanity.nonedge_70_14",
+        "GcdOmegaGraphNestedColouringsThreshold.Sanity.not_isNestedPrefix_const",
+        "GcdOmegaGraphNestedColouringsThreshold.Sanity.not_isNested_exceeds",
+        "GcdOmegaGraphNestedColouringsThreshold.Sanity.not_isProperColouring_const",
+        "GcdOmegaGraphNestedColouringsThreshold.Sanity.not_mem_scaledClique_6_1",
+        "GcdOmegaGraphNestedColouringsThreshold.Sanity.repeated_factor_not_one"
+      ]
+    }
   },
   "target": "GcdOmegaGraphNestedColouringsThreshold",
   "spec_file": "Challenge.lean",
   "sanity_file": "GcdOmegaGraphNestedColouringsThreshold/Sanity.lean",
   "source_files": 9,
-  "sources_sha256": "b64136877508812350336bb32b4d04f14a81e44741ef0bfa4d7f325f49675963",
+  "sources_sha256": "4894b058569de1aa2ec9d38aab169af1470f62c49745664d48610affa9627f89",
   "per_file_sha256": {
     "GcdOmegaGraphNestedColouringsThreshold.lean": "2f9765a3afddea5f0d0dda67134787fcb1155078f01ebeb975ae5de279811853",
     "GcdOmegaGraphNestedColouringsThreshold/Basic.lean": "5f1357325fbd00d9053edcf388aa99c456635be192f3a610393086eb250e4d72",
@@ -1142,7 +1204,7 @@
     "GcdOmegaGraphNestedColouringsThreshold/Defs.lean": "7c5c69c0551a5c3b3416d3ce3c27e2352eb220639ffd27ea8c9495a2384b935f",
     "GcdOmegaGraphNestedColouringsThreshold/Main.lean": "d2eb46e382c4cbe575e2f9e11b92aad94e6758b62f6237872fbfcc636c70ebc6",
     "GcdOmegaGraphNestedColouringsThreshold/Obstruction.lean": "b7d8c8585762b242c697f793c67cd097e7ea600de43a0f574703ddc09b1409f2",
-    "GcdOmegaGraphNestedColouringsThreshold/Sanity.lean": "ac6ed1eb86790651c94dc743b9cd1bb67f2beed256b4bb69091c660bd624af9f",
+    "GcdOmegaGraphNestedColouringsThreshold/Sanity.lean": "df9a517d12f20d157a617805789716ef38e58def1bf793ea6b0c1956acd1d316",
     "GcdOmegaGraphNestedColouringsThreshold/Verify.lean": "29e8cf63e12f747fa922ccf404da71ba0af106d8f8ef0288fa84d7221326ca6a"
   },
   "inputs_sha256": {
@@ -1673,59 +1735,59 @@
     "file": "Sanity.lean",
     "spec_file": "Challenge.lean",
     "theorems": [
-      "GcdOmegaGraphNestedColouringsThreshold.Sanity.repeated_factor_edge",
-      "GcdOmegaGraphNestedColouringsThreshold.Sanity.repeated_factor_not_one",
-      "GcdOmegaGraphNestedColouringsThreshold.Sanity.coprime_edge",
-      "GcdOmegaGraphNestedColouringsThreshold.Sanity.no_loop",
-      "GcdOmegaGraphNestedColouringsThreshold.Sanity.nonedge_70_10",
-      "GcdOmegaGraphNestedColouringsThreshold.Sanity.nonedge_70_14",
-      "GcdOmegaGraphNestedColouringsThreshold.Sanity.edge_70_15",
-      "GcdOmegaGraphNestedColouringsThreshold.Sanity.edge_70_21",
-      "GcdOmegaGraphNestedColouringsThreshold.Sanity.deadline_1_70",
-      "GcdOmegaGraphNestedColouringsThreshold.Sanity.deadline_1_70_ne",
-      "GcdOmegaGraphNestedColouringsThreshold.Sanity.deadline_scaling_ex",
-      "GcdOmegaGraphNestedColouringsThreshold.Sanity.deadline_scaling_needs_shift",
-      "GcdOmegaGraphNestedColouringsThreshold.Sanity.isProperColouring_ex",
+      "GcdOmegaGraphNestedColouringsThreshold.Sanity.isNested_halfLift_nonvacuous",
+      "GcdOmegaGraphNestedColouringsThreshold.Sanity.isNested_dilate_proper_hyp_nonvacuous",
+      "GcdOmegaGraphNestedColouringsThreshold.Sanity.no_online_optimal_colouring_nonvacuous",
+      "GcdOmegaGraphNestedColouringsThreshold.Sanity.isNested_mono_nonvacuous",
       "GcdOmegaGraphNestedColouringsThreshold.Sanity.not_isProperColouring_const",
-      "GcdOmegaGraphNestedColouringsThreshold.Sanity.isNested_ex",
-      "GcdOmegaGraphNestedColouringsThreshold.Sanity.not_isNested_exceeds",
-      "GcdOmegaGraphNestedColouringsThreshold.Sanity.isNestedPrefix_ex",
+      "GcdOmegaGraphNestedColouringsThreshold.Sanity.no_loop",
       "GcdOmegaGraphNestedColouringsThreshold.Sanity.not_isNestedPrefix_const",
-      "GcdOmegaGraphNestedColouringsThreshold.Sanity.colourZero_values",
-      "GcdOmegaGraphNestedColouringsThreshold.Sanity.colourZero_six_ne",
+      "GcdOmegaGraphNestedColouringsThreshold.Sanity.isNested_ex",
+      "GcdOmegaGraphNestedColouringsThreshold.Sanity.forced_clique_nonvacuous",
+      "GcdOmegaGraphNestedColouringsThreshold.Sanity.edge_70_15",
+      "GcdOmegaGraphNestedColouringsThreshold.Sanity.isNestedPrefix_ex",
       "GcdOmegaGraphNestedColouringsThreshold.Sanity.scaledClique_6_1",
-      "GcdOmegaGraphNestedColouringsThreshold.Sanity.not_mem_scaledClique_6_1",
-      "GcdOmegaGraphNestedColouringsThreshold.Sanity.halfLift_even",
-      "GcdOmegaGraphNestedColouringsThreshold.Sanity.halfLift_odd_ne",
-      "GcdOmegaGraphNestedColouringsThreshold.Sanity.halfLift_even_inactive",
-      "GcdOmegaGraphNestedColouringsThreshold.Sanity.halfLift_even_inactive_ne_zero",
+      "GcdOmegaGraphNestedColouringsThreshold.Sanity.exists_isNested_iff_nonvacuous",
+      "GcdOmegaGraphNestedColouringsThreshold.Sanity.deadline_1_70",
+      "GcdOmegaGraphNestedColouringsThreshold.Sanity.not_isNested_exceeds",
+      "GcdOmegaGraphNestedColouringsThreshold.Sanity.edge_70_21",
+      "GcdOmegaGraphNestedColouringsThreshold.Sanity.cardFactors_gcd_two_pow_mul_nonvacuous",
+      "GcdOmegaGraphNestedColouringsThreshold.Sanity.repeated_factor_not_one",
+      "GcdOmegaGraphNestedColouringsThreshold.Sanity.nonedge_70_10",
+      "GcdOmegaGraphNestedColouringsThreshold.Sanity.isProperColouring_ex",
+      "GcdOmegaGraphNestedColouringsThreshold.Sanity.deadline_add_two_pow_mul_nonvacuous",
+      "GcdOmegaGraphNestedColouringsThreshold.Sanity.half_threshold_nonvacuous",
+      "GcdOmegaGraphNestedColouringsThreshold.Sanity.nonedge_70_14",
+      "GcdOmegaGraphNestedColouringsThreshold.Sanity.colourZero_values",
+      "GcdOmegaGraphNestedColouringsThreshold.Sanity.deadline_scaling_ex",
+      "GcdOmegaGraphNestedColouringsThreshold.Sanity.coprime_edge",
       "GcdOmegaGraphNestedColouringsThreshold.Sanity.isNestedPrefix_of_isNested_nonvacuous",
       "GcdOmegaGraphNestedColouringsThreshold.Sanity.exists_isNested_iff_exists_isNestedPrefix_nonvacuous",
-      "GcdOmegaGraphNestedColouringsThreshold.Sanity.colourZero_isNested_nonvacuous",
-      "GcdOmegaGraphNestedColouringsThreshold.Sanity.exists_isNested_iff_nonvacuous",
-      "GcdOmegaGraphNestedColouringsThreshold.Sanity.exists_isNestedPrefix_iff_nonvacuous",
-      "GcdOmegaGraphNestedColouringsThreshold.Sanity.no_online_optimal_colouring_nonvacuous",
-      "GcdOmegaGraphNestedColouringsThreshold.Sanity.colourZero_online_optimal_nonvacuous",
-      "GcdOmegaGraphNestedColouringsThreshold.Sanity.scaledClique_spec_nonvacuous",
-      "GcdOmegaGraphNestedColouringsThreshold.Sanity.G_eq_bot_nonvacuous",
-      "GcdOmegaGraphNestedColouringsThreshold.Sanity.forced_clique_nonvacuous",
-      "GcdOmegaGraphNestedColouringsThreshold.Sanity.cardFactors_gcd_two_pow_mul_nonvacuous",
-      "GcdOmegaGraphNestedColouringsThreshold.Sanity.deadline_add_two_pow_mul_nonvacuous",
-      "GcdOmegaGraphNestedColouringsThreshold.Sanity.isProperColouring_of_lt",
-      "GcdOmegaGraphNestedColouringsThreshold.Sanity.isNested_dilate_nonvacuous",
-      "GcdOmegaGraphNestedColouringsThreshold.Sanity.isNested_dilate_nested_hyp_nonvacuous",
-      "GcdOmegaGraphNestedColouringsThreshold.Sanity.isNested_dilate_proper_hyp_nonvacuous",
-      "GcdOmegaGraphNestedColouringsThreshold.Sanity.isNested_mono_nonvacuous",
-      "GcdOmegaGraphNestedColouringsThreshold.Sanity.isNested_halfLift_nonvacuous",
-      "GcdOmegaGraphNestedColouringsThreshold.Sanity.isProperColouring_halfLift_nonvacuous",
-      "GcdOmegaGraphNestedColouringsThreshold.Sanity.threshold_cmp_three_pow_nonvacuous",
       "GcdOmegaGraphNestedColouringsThreshold.Sanity.threshold_cmp_three_pow_upper_nonvacuous",
+      "GcdOmegaGraphNestedColouringsThreshold.Sanity.exists_isNestedPrefix_iff_nonvacuous",
+      "GcdOmegaGraphNestedColouringsThreshold.Sanity.halfLift_even",
       "GcdOmegaGraphNestedColouringsThreshold.Sanity.threshold_cmp_three_pow_lower_nonvacuous",
-      "GcdOmegaGraphNestedColouringsThreshold.Sanity.half_threshold_nonvacuous"
+      "GcdOmegaGraphNestedColouringsThreshold.Sanity.halfLift_even_inactive_ne_zero",
+      "GcdOmegaGraphNestedColouringsThreshold.Sanity.G_eq_bot_nonvacuous",
+      "GcdOmegaGraphNestedColouringsThreshold.Sanity.not_mem_scaledClique_6_1",
+      "GcdOmegaGraphNestedColouringsThreshold.Sanity.repeated_factor_edge",
+      "GcdOmegaGraphNestedColouringsThreshold.Sanity.deadline_scaling_needs_shift",
+      "GcdOmegaGraphNestedColouringsThreshold.Sanity.scaledClique_spec_nonvacuous",
+      "GcdOmegaGraphNestedColouringsThreshold.Sanity.colourZero_six_ne",
+      "GcdOmegaGraphNestedColouringsThreshold.Sanity.threshold_cmp_three_pow_nonvacuous",
+      "GcdOmegaGraphNestedColouringsThreshold.Sanity.halfLift_odd_ne",
+      "GcdOmegaGraphNestedColouringsThreshold.Sanity.colourZero_isNested_nonvacuous",
+      "GcdOmegaGraphNestedColouringsThreshold.Sanity.isNested_dilate_nested_hyp_nonvacuous",
+      "GcdOmegaGraphNestedColouringsThreshold.Sanity.isProperColouring_halfLift_nonvacuous",
+      "GcdOmegaGraphNestedColouringsThreshold.Sanity.colourZero_online_optimal_nonvacuous",
+      "GcdOmegaGraphNestedColouringsThreshold.Sanity.deadline_1_70_ne",
+      "GcdOmegaGraphNestedColouringsThreshold.Sanity.halfLift_even_inactive",
+      "GcdOmegaGraphNestedColouringsThreshold.Sanity.isProperColouring_of_lt",
+      "GcdOmegaGraphNestedColouringsThreshold.Sanity.isNested_dilate_nonvacuous"
     ],
-    "nonvacuous_witnesses": 22,
-    "positive_tests": 15,
-    "negative_tests": 12,
+    "nonvacuous_witnesses": 14,
+    "positive_tests": 16,
+    "negative_tests": 13,
     "errors": []
   },
   "reader_copy_rewrites": {
