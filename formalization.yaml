@@ -118,10 +118,13 @@ review:
     GcdOmegaGraphNestedColouringsThreshold/receipt.json (separately recording
     the 21 compared Challenge.lean theorem targets, their 9 transitively-checked
     project definitions, and the 32 Verify.lean axiom queries), and
-    GcdOmegaGraphNestedColouringsThreshold/Sanity.lean (22 hypothesis-satisfiability
-    witnesses in total: 18 per-theorem witnesses plus 4 additional antecedent
-    witnesses for isNested_dilate and threshold_cmp_three_pow, alongside
-    affirmative/negative definition tests). An automated statement-fidelity
+    GcdOmegaGraphNestedColouringsThreshold/Sanity.lean (22 witness declarations
+    in total: 14 theorem-hypothesis witnesses covering the 14 targets whose
+    hypothesis coverage receipt.json marks required, 4 parameter-only
+    binder-inhabitation witnesses for targets whose hypothesis coverage
+    receipt.json marks inapplicable, and 4 additional witnesses for antecedents
+    within theorem conclusions of isNested_dilate and threshold_cmp_three_pow,
+    alongside affirmative/negative definition tests). An automated statement-fidelity
     assessment recorded in GcdOmegaGraphNestedColouringsThreshold/fidelity.json
     maps all 21 compared Challenge.lean theorem statements and edge-case signoffs
     against their informal mathematical statements, while the 9 Lean definitions
