@@ -278,16 +278,16 @@
     },
     {
       "path": "GcdOmegaGraphNestedColouringsThreshold/fidelity.json",
-      "source_sha256": "8aac87c7f97f0ef3d43c928176534b6c5b1dc7645b669e907c209e753a6a2e55",
-      "source_lines": 327,
-      "reader_sha256": "b3ca7744353103fbdf5417efd63df453a66f45f1d794a49ebc0a7e3c675a0111",
-      "reader_lines": 284,
-      "summary": "standalone reader metadata export; shipped source digests recomputed; reader prose normalized"
+      "source_sha256": "7639e2bdd8f9218dcbfea47705e5b033f384f3c4b7cfcf0f1136babd8288415e",
+      "source_lines": 316,
+      "reader_sha256": "4f5e63f90d371065489765dfc42468bae3ca7a9c28e85fac9bafd3e3c7256ab4",
+      "reader_lines": 301,
+      "summary": "standalone reader metadata export; reader prose normalized"
     },
     {
       "path": "GcdOmegaGraphNestedColouringsThreshold/receipt.json",
-      "source_sha256": "8fb332e1d715adb16133fda914880bffc26283ffcf712282b48637d5c5f8e754",
-      "source_lines": 2055,
+      "source_sha256": "5f4d708a66dea652ec87b3b98c4bfce6285e9b58a956c57b5c68910e2aa51ab0",
+      "source_lines": 2071,
       "reader_sha256": "fcbba257bd3654e49e13548af797f8d6d50f1b92cd55ba0690656841d481f58c",
       "reader_lines": 1801,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
@@ -319,8 +319,8 @@
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "3a8025cde50b56e0789e109718ae87c4452153ebc6a3771c9702867af8630450",
-      "source_lines": 216,
+      "source_sha256": "282cd28838fe7f5cfbdd012343276ab8bba499dafee81a0cdd6eb13cbf5e38cf",
+      "source_lines": 217,
       "reader_sha256": "a73be117da9bed1c80c7e8cdfddc1298dbfdb335ad3c41e38528aa0455a9353d",
       "reader_lines": 214,
       "summary": "standalone reader metadata export"
