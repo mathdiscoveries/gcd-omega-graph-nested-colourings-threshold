@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "For k >= 1, a deadline-bounded prefix-nested colouring of the gcd-Omega graph exists exactly for N < 35 * 2^k"
-  description: "For k >= 0 and N >= 1, let G_N^(k) be the graph on {1, ..., N} where distinct x, y are adjacent iff Omega(gcd(x, y)) = k, with deadline lim_k(x) = pi(floor(x / 2^k)). A colouring is prefix-nested if it is proper and uses at most lim_k(n) + 1 = pi(floor(n / 2^k)) + 1 colours on every initial segment {1, ..., n}; satisfying c(x) <= lim_k(x) implies the prefix-nested bound for the same colouring, and existence is equivalent after relabeling colours. This Lean 4 + Mathlib formalization proves that for k = 0 the least-prime-factor rule is nested and optimal on every initial segment for all N, whereas for every k >= 1 a nested colouring exists iff N < 35 * 2^k, and consequently for k >= 1 no colouring of the positive integers is optimal on all initial segments (zero sorry, zero native_decide, standard axioms only). https://mathdiscoveries.org/results/gcd-omega-graph-nested-colourings-threshold"
+  description: "For k >= 0 and N >= 1, let G_N^(k) be the graph on {1, ..., N} where distinct x, y are adjacent iff Omega(gcd(x, y)) = k, with deadline lim_k(x) = pi(floor(x / 2^k)). A colouring is prefix-nested if it is proper and uses at most lim_k(n) + 1 = pi(floor(n / 2^k)) + 1 colours on every initial segment {1, ..., n}; satisfying c(x) <= lim_k(x) implies the prefix-nested bound for the same colouring, and existence is equivalent after relabeling colours. This Lean 4 + Mathlib formalization proves that for k = 0 the least-prime-factor rule is nested and optimal on every initial segment for all N, whereas for every k >= 1 a nested colouring exists iff N < 35 * 2^k, and consequently for k >= 1 no colouring of the positive integers is optimal on all initial segments (all proofs in the implementation library are sorry-free and use only standard Lean axioms; the standalone specification interface contains 21 intentional placeholder statements for comparison). https://mathdiscoveries.org/results/gcd-omega-graph-nested-colourings-threshold"
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -113,7 +113,7 @@ sources:
 related_formalizations: []
 
 status:
-  scope: "Lean 4 + Mathlib formalization (21 compared theorems covering all main results and proof pieces; zero sorry, zero native_decide, standard axioms only)."
+  scope: "Lean 4 + Mathlib formalization (21 compared theorems covering all main results and proof pieces; zero sorry, zero native_decide, and standard axioms only in Solution.lean and the audited implementation library, while Challenge.lean intentionally holds 21 sorry placeholders)."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
