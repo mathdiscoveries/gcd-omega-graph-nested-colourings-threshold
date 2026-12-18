@@ -79,6 +79,36 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Full text read end-to-end (arXiv:1812.11685v1). Surveys mu-colouring and (gamma,mu)-colouring complexity on general finite graph classes and studies k-(gamma,mu)-choosability; no arithmetic or gcd-Omega graphs."
+  - title: "Exploring the complexity boundary between coloring and list-coloring"
+    authors:
+      - "F. Bonomo"
+      - "G. Durán"
+      - "J. Marenco"
+    id: "https://doi.org/10.1007/s10479-008-0391-5"
+    type: paper
+    location: "Annals of Operations Research 169 (2009), 3-16"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Secondary metadata and abstract only (full journal text not read). Background complexity framework for mu-colouring on perfect graph subclasses; no arithmetic or gcd-Omega graphs."
+  - title: "On the graphical representation of an integer"
+    authors:
+      - "S. Kalita"
+    id: "https://doi.org/10.1142/S2811007226500185"
+    type: paper
+    location: "Mathematics Open (2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Crossref abstract and snippet only (full text unavailable behind publisher HTTP 403). Defines a prime-gcd graph on divisors > 1 of a single integer n; distinct vertex set from {1..N} and no prefix-deadline colouring."
+  - title: "Obstructions to coloring arithmetic graphs"
+    authors:
+      - "L. Wang"
+      - "R. Wang"
+    id: "https://arxiv.org/abs/2609.15081"
+    type: paper
+    location: "arXiv:2609.15081 (2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Abstract inspected (arXiv:2609.15081v1). Neighbouring study of colouring obstructions on arithmetic graphs joining a, b with max(a,b)/gcd(a,b) <= n; distinct adjacency rule from Omega(gcd(x,y)) = k."
 
 related_formalizations: []
 
