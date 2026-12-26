@@ -1,0 +1,827 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "sha256_CertData.lean.txt",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "sha256_Challenge.lean.txt",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "sha256_Sanity.lean.txt",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "sha256_Verify.lean.txt",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "sha256_lean-axioms.txt",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "sha256_lean-receipt.json",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "sha256_lean-toolchain.txt",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "sha256_nested-k8-n8959.json",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "sha256_proper12-k8-n8960.json",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lean_receipt_pass",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lean_fidelity_pass",
+      "ok": true
+    },
+    {
+      "detail": "sources_sha256 mismatch between receipt and fidelity",
+      "name": "lean_sources_sha_match",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "certdata_sha_in_receipt",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "verify_sha_in_receipt",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "sanity_sha_in_receipt",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "axioms_sha_in_receipt",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "verify_matches_challenge",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "axioms_all_standard",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "fidelity_core_sha256",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "fidelity_target_match",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "fidelity_claims_cover_challenge",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "fidelity_all_counts_as_lean",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "fidelity_counts_match_receipt",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "fidelity_sources_sha_present",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "footgun_signoffs_justified",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "footgun_signoffs_in_challenge",
+      "ok": true
+    },
+    {
+      "detail": "receipt spec_footguns differ from fidelity footgun_signoffs",
+      "name": "footgun_signoffs_match_receipt",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "sanity_count_match",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "sanity_names_match",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "sanity_counts_recomputed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "sanity_credits_within_total",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "obs_Q62_clique",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "obs_Q62_deadlines",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "obs_S_uncolourable",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "obs_S_inclusion_minimal",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "obs_force_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "obs_force_9",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "obs_force_15",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "obs_force_21",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "obs_70_blocked",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "obs_70_non_edges",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "obs_70_adj_count",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cert_nested_matches_lean",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cert_proper_matches_lean",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cert8_nested_keys",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cert8_proper_keys",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cert8_nested_deadlines",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cert8_proper_bounds",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cert8_nested_proper",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cert8_proper_proper",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "restrict_nested_dl_k1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "restrict_nested_edge_k1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "restrict_proper_bnd_k1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "restrict_proper_edge_k1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "restrict_nested_dl_k2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "restrict_nested_edge_k2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "restrict_proper_bnd_k2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "restrict_proper_edge_k2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "restrict_nested_dl_k3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "restrict_nested_edge_k3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "restrict_proper_bnd_k3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "restrict_proper_edge_k3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "restrict_nested_dl_k4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "restrict_nested_edge_k4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "restrict_proper_bnd_k4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "restrict_proper_edge_k4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "restrict_nested_dl_k5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "restrict_nested_edge_k5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "restrict_proper_bnd_k5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "restrict_proper_edge_k5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "restrict_nested_dl_k6",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "restrict_nested_edge_k6",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "restrict_proper_bnd_k6",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "restrict_proper_edge_k6",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "restrict_nested_dl_k7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "restrict_nested_edge_k7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "restrict_proper_bnd_k7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "restrict_proper_edge_k7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lift9_nested_dl",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lift9_nested_edge",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lift9_proper_bnd",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lift9_proper_edge",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "non_cograph_p4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "non_chordal_c4",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {
+    "tab_stabilization": "    $1$ & $69$ & $70$ & $3$ & $68$ & $34$ & $647$ & $69$ & $681$ & Restrict $k=8$; $17$-v $S$ blocks $70$ \\\\\n    $2$ & $139$ & $140$ & $9$ & $104$ & $36$ & $782$ & $105$ & $818$ & Restrict $k=8$; $2S$ blocks $140$ \\\\\n    $3$ & $279$ & $280$ & $27$ & $131$ & $27$ & $836$ & $132$ & $872$ & Restrict $k=8$; $4S$ blocks $280$ \\\\\n    $4$ & $559$ & $560$ & $81$ & $146$ & $15$ & $854$ & $147$ & $890$ & Restrict $k=8$; $8S$ blocks $560$ \\\\\n    $5$ & $1119$ & $1120$ & $243$ & $154$ & $8$ & $860$ & $155$ & $896$ & Restrict $k=8$; $16S$ blocks $1120$ \\\\\n    $6$ & $2239$ & $2240$ & $729$ & $159$ & $5$ & $863$ & $160$ & $899$ & Restrict $k=8$; $32S$ blocks $2240$ \\\\\n    $7$ & $4479$ & $4480$ & $2187$ & $161$ & $2$ & $864$ & $162$ & $900$ & Restrict $k=8$; $64S$ blocks $4480$ \\\\\n    $8$ & $8959$ & $8960$ & $6561$ & $162$ & $1$ & $864$ & $163$ & $900$ & Pure-kernel certs (\\texttt{decide +kernel}) \\\\\n    $9$ & $17919$ & $17920$ & $19683$ & $162$ & $0$ & $864$ & $163$ & $900$ & Halving lift $x \\mapsto x/2$ ($35\\cdot 2^k < 3^k$) \\\\"
+  },
+  "values": {
+    "all_lean": {
+      "auxiliary": false,
+      "key": "all_lean",
+      "note": "All Challenge.lean declarations exact in pure-kernel Lean 4",
+      "ratio": "21 of 21",
+      "raw": "21/21",
+      "tex": "21 of 21",
+      "word": null
+    },
+    "cert8_active_8959": {
+      "auxiliary": false,
+      "key": "cert8_active_8959",
+      "note": "Active vertices in G_8959^(8)",
+      "ratio": null,
+      "raw": "162",
+      "tex": "162",
+      "word": "one hundred sixty-two"
+    },
+    "cert8_active_8960": {
+      "auxiliary": false,
+      "key": "cert8_active_8960",
+      "note": "Active vertices in G_8960^(8)",
+      "ratio": null,
+      "raw": "163",
+      "tex": "163",
+      "word": "one hundred sixty-three"
+    },
+    "cert8_edges_8959": {
+      "auxiliary": false,
+      "key": "cert8_edges_8959",
+      "note": "Edges in G_8959^(8)",
+      "ratio": null,
+      "raw": "864",
+      "tex": "864",
+      "word": "eight hundred sixty-four"
+    },
+    "cert8_edges_8960": {
+      "auxiliary": false,
+      "key": "cert8_edges_8960",
+      "note": "Edges in G_8960^(8)",
+      "ratio": null,
+      "raw": "900",
+      "tex": "900",
+      "word": "nine hundred"
+    },
+    "chi_thresh": {
+      "auxiliary": false,
+      "key": "chi_thresh",
+      "note": "Exact chromatic number pi(35) + 1 = 12 at N = 35 * 2^k",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "k_cert": {
+      "auxiliary": false,
+      "key": "k_cert",
+      "note": "Crossover base level k = 8 for Lean certificates",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "k_cross": {
+      "auxiliary": false,
+      "key": "k_cross",
+      "note": "First k where 35 * 2^k < 3^k",
+      "ratio": null,
+      "raw": "9",
+      "tex": "9",
+      "word": "nine"
+    },
+    "k_down_max": {
+      "auxiliary": false,
+      "key": "k_down_max",
+      "note": "Largest downward-transfer parameter k_cert - 1 = 7",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    },
+    "lean_decls": {
+      "auxiliary": false,
+      "key": "lean_decls",
+      "note": "Total compared Challenge.lean theorems",
+      "ratio": null,
+      "raw": "21",
+      "tex": "21",
+      "word": "twenty-one"
+    },
+    "lean_footguns": {
+      "auxiliary": false,
+      "key": "lean_footguns",
+      "note": "Division/truncating-subtraction footguns signed off",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "lean_main": {
+      "auxiliary": false,
+      "key": "lean_main",
+      "note": "Headline theorems formalized in pure-kernel Lean 4",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "lean_modules": {
+      "auxiliary": false,
+      "key": "lean_modules",
+      "note": "Lean module files inside GcdOmegaGraphNestedColouringsThreshold/",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "lean_support": {
+      "auxiliary": false,
+      "key": "lean_support",
+      "note": "Supporting lemmas and certificate theorems in Challenge.lean",
+      "ratio": null,
+      "raw": "16",
+      "tex": "16",
+      "word": "sixteen"
+    },
+    "lean_total_files": {
+      "auxiliary": false,
+      "key": "lean_total_files",
+      "note": "Total Lean source files (8 submodules + root + Challenge + Solution)",
+      "ratio": null,
+      "raw": "11",
+      "tex": "11",
+      "word": "eleven"
+    },
+    "main_lean": {
+      "auxiliary": false,
+      "key": "main_lean",
+      "note": "Headline theorems exact in pure-kernel Lean 4",
+      "ratio": "5 of 5",
+      "raw": "5/5",
+      "tex": "5 of 5",
+      "word": null
+    },
+    "obs_c15": {
+      "auxiliary": false,
+      "key": "obs_c15",
+      "note": "Forced colour c(15) = 4",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "obs_c21": {
+      "auxiliary": false,
+      "key": "obs_c21",
+      "note": "Forced colour c(21) = 3",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "obs_clique_max": {
+      "auxiliary": false,
+      "key": "obs_clique_max",
+      "note": "Largest vertex in Q_62^(1)",
+      "ratio": null,
+      "raw": "62",
+      "tex": "62",
+      "word": "sixty-two"
+    },
+    "obs_clique_size": {
+      "auxiliary": false,
+      "key": "obs_clique_size",
+      "note": "Size of forced prime clique Q_62^(1)",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "obs_del_size": {
+      "auxiliary": false,
+      "key": "obs_del_size",
+      "note": "Deleted-vertex subgraph size 16",
+      "ratio": null,
+      "raw": "16",
+      "tex": "16",
+      "word": "sixteen"
+    },
+    "obs_forced_count": {
+      "auxiliary": false,
+      "key": "obs_forced_count",
+      "note": "Vertices of S \\ {70} forced before 70 fails",
+      "ratio": null,
+      "raw": "16",
+      "tex": "16",
+      "word": "sixteen"
+    },
+    "obs_max_prime_31": {
+      "auxiliary": false,
+      "key": "obs_max_prime_31",
+      "note": "Largest prime factor in Q_62^(1)",
+      "ratio": null,
+      "raw": "31",
+      "tex": "31",
+      "word": "thirty-one"
+    },
+    "obs_n": {
+      "auxiliary": false,
+      "key": "obs_n",
+      "note": "Obstruction bound N = 70 at k = 1",
+      "ratio": null,
+      "raw": "70",
+      "tex": "70",
+      "word": "seventy"
+    },
+    "obs_pi35": {
+      "auxiliary": false,
+      "key": "obs_pi35",
+      "note": "pi(35) = lim_1(70)",
+      "ratio": null,
+      "raw": "11",
+      "tex": "11",
+      "word": "eleven"
+    },
+    "obs_primes_31_count": {
+      "auxiliary": false,
+      "key": "obs_primes_31_count",
+      "note": "Primes <= 31 in Q_62^(1)",
+      "ratio": null,
+      "raw": "11",
+      "tex": "11",
+      "word": "eleven"
+    },
+    "obs_q70_adj": {
+      "auxiliary": false,
+      "key": "obs_q70_adj",
+      "note": "Clique neighbours of 70 with gcd = 2",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "obs_size": {
+      "auxiliary": false,
+      "key": "obs_size",
+      "note": "Vertices in minimal obstruction S",
+      "ratio": null,
+      "raw": "17",
+      "tex": "17",
+      "word": "seventeen"
+    },
+    "p2_k8": {
+      "auxiliary": false,
+      "key": "p2_k8",
+      "note": "2^8 = 256",
+      "ratio": null,
+      "raw": "256",
+      "tex": "256",
+      "word": "two hundred fifty-six"
+    },
+    "p3_k8": {
+      "auxiliary": false,
+      "key": "p3_k8",
+      "note": "3^8 = 6561",
+      "ratio": null,
+      "raw": "6561",
+      "tex": "6561",
+      "word": "six thousand five hundred sixty-one"
+    },
+    "p3_k9": {
+      "auxiliary": false,
+      "key": "p3_k9",
+      "note": "3^9 = 19683",
+      "ratio": null,
+      "raw": "19683",
+      "tex": "19{,}683",
+      "word": "nineteen thousand six hundred eighty-three"
+    },
+    "p3_p2_ub": {
+      "auxiliary": false,
+      "key": "p3_p2_ub",
+      "note": "Integer ceiling 26 > (3/2)^8 = 6561/256",
+      "ratio": null,
+      "raw": "26",
+      "tex": "26",
+      "word": "twenty-six"
+    },
+    "p4_n": {
+      "auxiliary": false,
+      "key": "p4_n",
+      "note": "Order N = 12 of P_4 non-cograph witness {4, 6, 9, 12}",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "sanity_def_tests": {
+      "auxiliary": false,
+      "key": "sanity_def_tests",
+      "note": "Combined affirmative and negative definition tests",
+      "ratio": null,
+      "raw": "29",
+      "tex": "29",
+      "word": "twenty-nine"
+    },
+    "sanity_neg": {
+      "auxiliary": false,
+      "key": "sanity_neg",
+      "note": "Negative definition tests the package receipt credits",
+      "ratio": null,
+      "raw": "13",
+      "tex": "13",
+      "word": "thirteen"
+    },
+    "sanity_nonvac": {
+      "auxiliary": false,
+      "key": "sanity_nonvac",
+      "note": "Hypothesis-satisfiability witnesses the package receipt credits",
+      "ratio": null,
+      "raw": "14",
+      "tex": "14",
+      "word": "fourteen"
+    },
+    "sanity_pos": {
+      "auxiliary": false,
+      "key": "sanity_pos",
+      "note": "Affirmative definition tests the package receipt credits",
+      "ratio": null,
+      "raw": "16",
+      "tex": "16",
+      "word": "sixteen"
+    },
+    "sanity_total": {
+      "auxiliary": false,
+      "key": "sanity_total",
+      "note": "Theorems in Sanity.lean",
+      "ratio": null,
+      "raw": "49",
+      "tex": "49",
+      "word": "forty-nine"
+    },
+    "thresh_coeff": {
+      "auxiliary": false,
+      "key": "thresh_coeff",
+      "note": "Sharp threshold coefficient 35 = 70 / 2",
+      "ratio": null,
+      "raw": "35",
+      "tex": "35",
+      "word": "thirty-five"
+    },
+    "thresh_k8": {
+      "auxiliary": false,
+      "key": "thresh_k8",
+      "note": "35 * 2^8 = 8960",
+      "ratio": null,
+      "raw": "8960",
+      "tex": "8960",
+      "word": "eight thousand nine hundred sixty"
+    },
+    "thresh_k8_m1": {
+      "auxiliary": false,
+      "key": "thresh_k8_m1",
+      "note": "35 * 2^8 - 1 = 8959",
+      "ratio": null,
+      "raw": "8959",
+      "tex": "8959",
+      "word": "eight thousand nine hundred fifty-nine"
+    },
+    "thresh_k9": {
+      "auxiliary": false,
+      "key": "thresh_k9",
+      "note": "35 * 2^9 = 17920",
+      "ratio": null,
+      "raw": "17920",
+      "tex": "17{,}920",
+      "word": "seventeen thousand nine hundred twenty"
+    },
+    "thresh_k9_m1": {
+      "auxiliary": false,
+      "key": "thresh_k9_m1",
+      "note": "35 * 2^9 - 1 = 17919",
+      "ratio": null,
+      "raw": "17919",
+      "tex": "17{,}919",
+      "word": "seventeen thousand nine hundred nineteen"
+    },
+    "twice_p3_k8": {
+      "auxiliary": false,
+      "key": "twice_p3_k8",
+      "note": "2 * 3^8 = 13122 > 8960",
+      "ratio": null,
+      "raw": "13122",
+      "tex": "13{,}122",
+      "word": "thirteen thousand one hundred twenty-two"
+    }
+  }
+}
