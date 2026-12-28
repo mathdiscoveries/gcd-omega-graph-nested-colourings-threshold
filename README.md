@@ -23,6 +23,8 @@ lake build
 - **F. Bonomo, G. Durán, J. Marenco**, *"Exploring the complexity boundary between coloring and list-coloring"* ([doi:10.1007/s10479-008-0391-5](https://doi.org/10.1007/s10479-008-0391-5), Ann. Oper. Res. 169 (2009), 3–16; secondary metadata/abstract only, journal text not read) — Background complexity framework for mu-colouring on subclasses of perfect graphs; no arithmetic or gcd-Omega graphs.
 - **S. Kalita**, *"On the graphical representation of an integer"* ([doi:10.1142/S2811007226500185](https://doi.org/10.1142/S2811007226500185), Mathematics Open (2026); Crossref abstract and snippet only, full text unavailable behind publisher HTTP 403) — Neighbouring prime-gcd graph on divisors `> 1` of a single integer `n`; distinct vertex set and no prefix-deadline colouring.
 - **L. Wang, R. Wang**, *"Obstructions to coloring arithmetic graphs"* ([arXiv:2609.15081](https://arxiv.org/abs/2609.15081), 2026; abstract inspected) — Neighbouring study of colouring obstructions on arithmetic graphs joining `a, b` with `max(a,b)/gcd(a,b) <= n`; distinct adjacency rule from `Omega(gcd(x,y)) = k`.
+- Ravi Ranjan, Shubh N. Singh, "On prime coprime graphs of certain finite groups" ([arXiv:2507.15993](https://arxiv.org/abs/2507.15993)).
+- G. Thamizhendhi, V. Abirami, "List Coloring of the Unitary Divisor Graphs" ([doi:10.9734/arjom/2026/v22i111186](https://doi.org/10.9734/arjom/2026/v22i111186)).
 
 ## Provenance and Review Status
 

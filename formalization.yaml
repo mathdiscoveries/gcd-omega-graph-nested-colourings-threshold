@@ -109,6 +109,26 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Abstract inspected (arXiv:2609.15081v1). Neighbouring study of colouring obstructions on arithmetic graphs joining a, b with max(a,b)/gcd(a,b) <= n; distinct adjacency rule from Omega(gcd(x,y)) = k."
+  - title: "On prime coprime graphs of certain finite groups"
+    authors:
+      - "Ravi Ranjan"
+      - "Shubh N. Singh"
+    id: "arXiv:2507.15993"
+    type: paper
+    location: "https://arxiv.org/abs/2507.15993"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "List Coloring of the Unitary Divisor Graphs"
+    authors:
+      - "G. Thamizhendhi"
+      - "V. Abirami"
+    id: "doi:10.9734/arjom/2026/v22i111186"
+    type: paper
+    location: "https://doi.org/10.9734/arjom/2026/v22i111186"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
 
 related_formalizations: []
 
