@@ -4,7 +4,7 @@ These are the programs of the paper, with the files they read and write. The Lea
 
 | Program | What it does | Named in | Time |
 | --- | --- | --- | --- |
-| `paper/compute.py` | Hermetic exact replay for Draft 4 of the gcd-Omega nested-colourings manuscript. | Sections 3, 4 | 1 s |
+| `paper/compute.py` | Hermetic exact replay for Draft 6 of the gcd-Omega nested-colourings manuscript. | Sections 3, 4 | 1 s |
 | `paper/ouropen_emit.py` | Zero-dependency value emitter for standalone `compute.py` scripts. | not named in the text | used by `compute.py` |
 
 ## What rests on a program
@@ -23,7 +23,7 @@ A program below also reads records of how the paper was made. We do not publish 
 - `compute.py` reads `lean-inputs/lean-receipt.json`, of which the copy here differs, see Checksums
 - `compute.py` reads `lean-inputs/lean-fidelity.json`, of which the copy here differs, see Checksums
 
-These files belong to the edition 2026-12-25-v8 of the paper.
+These files belong to the edition 2026-12-28-v9 of the paper.
 
 ## Checksums
 
