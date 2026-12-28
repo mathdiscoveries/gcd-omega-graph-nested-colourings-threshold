@@ -34,7 +34,7 @@ sources:
     location: "Discrete Mathematics 312 (2012), 2027–2039"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). defines mu-colouring (f(v) <= mu(v)) and (gamma,mu)-colouring, situating list-nested colourings as mu-colourings with mu(x) = lim_k(x)+1; proves polynomial-time solvability on height-<= 2."
+    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). defines mu-colouring (f(v) <= mu(v)) and (gamma,mu)-colouring, so a proper colouring c is list-nested exactly when c+1 is a mu-colouring with mu(x) = lim_k(x)+1; proves polynomial-time solvability on height-<= 2."
   - title: "Nested colourings of graphs"
     authors:
       - "D. Cook II"
@@ -43,7 +43,7 @@ sources:
     location: "arXiv:1306.0140 (2013)"
     relationship: background
     author_endorsement: not-contacted
-    note: "Full text read end-to-end (arXiv:1306.0140v1). Terminology disambiguation: Definition 2.1 defines an unrelated graph-theoretic notion of \"nested colouring\" where each colour class is linearly ordered by open-neighbourhood inclusion."
+    note: "Full text read end-to-end (arXiv:1306.0140v1). Terminology disambiguation: Definition 2.2 defines an unrelated graph-theoretic notion of \"nested colouring\" where each colour class is linearly ordered by open-neighbourhood inclusion."
   - title: "Prime Certificates for Exact Vertex-Coprime Ramsey Numbers"
     authors:
       - "Z. Du"
@@ -143,14 +143,14 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model versions and session logs are unrecorded in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
       prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
 fidelity:
   divergences: "None."
 
