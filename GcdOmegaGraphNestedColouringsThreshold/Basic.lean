@@ -12,8 +12,9 @@ public import GcdOmegaGraphNestedColouringsThreshold.Defs
 
 Proves all general pieces from `Challenge.lean` in pure-kernel Lean 4 (`0 sorry`,
 `0 native_decide`, standard three axioms):
-- list form ↔ prefix form (`isNestedPrefix_of_isNested`,
-  `exists_isNested_iff_exists_isNestedPrefix`);
+- list form implies prefix form for the same colouring (`isNestedPrefix_of_isNested`),
+  and a list-form nested colouring exists iff a prefix-form one does
+  (`exists_isNested_iff_exists_isNestedPrefix`);
 - `k = 0` rule (`colourZero_isNested`);
 - clique bound (`scaledClique_spec`) and edgeless range (`G_eq_bot`);
 - forced clique (`forced_clique`);
@@ -120,7 +121,7 @@ theorem primeCounting_inj_on_primes {p q : ℕ} (hp : p.Prime) (hq : q.Prime)
   · exact h
   · exact absurd heq (ne_of_gt (primeCounting_lt_of_prime h hp))
 
-/-! ### Prefix form ↔ list form -/
+/-! ### List form implies prefix form, and existence is equivalent in the two forms -/
 
 theorem isNestedPrefix_of_isNested (N k : ℕ) (c : ℕ → ℕ) (h : IsNested N k c) :
     IsNestedPrefix N k c := by
@@ -351,7 +352,7 @@ theorem forced_clique (c : ℕ → ℕ) (v : List ℕ)
 
 /-! ### Piece 4: Lemma 3 (dilation) -/
 
-/-- The `j = 1` case of `cardFactors_gcd_two_pow_mul`, used by the halving
+/-- The `Ω` identity of `cardFactors_gcd_two_pow_mul` at `j = 1`, used by the halving
 lemma. -/
 theorem cardFactors_gcd_two_mul (x y : ℕ) (hx : x ≠ 0) (hy : y ≠ 0) :
     cardFactors (Nat.gcd (2 * x) (2 * y)) = cardFactors (Nat.gcd x y) + 1 := by

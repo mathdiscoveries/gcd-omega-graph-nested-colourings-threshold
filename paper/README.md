@@ -14,7 +14,7 @@ The paper's list of its claims ties no statement to a program.
 ## How to run
 
 Go to the folder of a program and start it there with `python3`. The programs with a time were run so, in a fresh copy without their recorded output, with the records that are named below. They ended without an error and gave the recorded text files here again byte for byte.
-They need Python 3 and no other package.
+The Python import scan found no third-party imports.
 
 ## Records that are not here as they were
 
@@ -27,9 +27,9 @@ These files belong to the edition 2026-12-28-v9 of the paper.
 
 ## Checksums
 
-`SHA256SUMS` lists every file here; check with `shasum -a 256 -c SHA256SUMS`. These files are copies that differ from the originals the paper was built with:
+`SHA256SUMS` covers the files in this folder and its subfolders except this `README.md` and `SHA256SUMS` itself. Check them here with `shasum -a 256 -c SHA256SUMS`. These files are copies that differ from the originals the paper was built with:
 
 - `lean-inputs/lean-fidelity.json`: the record as the Lean package here holds it. SHA-256 of the original: `7639e2bdd8f9218dcbfea47705e5b033f384f3c4b7cfcf0f1136babd8288415e`; of this copy: `4f5e63f90d371065489765dfc42468bae3ca7a9c28e85fac9bafd3e3c7256ab4`.
-- `lean-inputs/lean-receipt.json`: the record as the Lean package here holds it. SHA-256 of the original: `5f4d708a66dea652ec87b3b98c4bfce6285e9b58a956c57b5c68910e2aa51ab0`; of this copy: `fcbba257bd3654e49e13548af797f8d6d50f1b92cd55ba0690656841d481f58c`.
+- `lean-inputs/lean-receipt.json`: the record as the Lean package here holds it. SHA-256 of the original: `5f4d708a66dea652ec87b3b98c4bfce6285e9b58a956c57b5c68910e2aa51ab0`; of this copy: `4860163e735195706a728144c4fad4ba69893843d950fa0544a0933648f81e37`.
 - `numbers.json`: the name of the file format is neutral and notes of the build are left out. SHA-256 of the original: `055cfcb4296ceaae8699f526614b464273c6b57f8f439311d5522a2197df4380`; of this copy: `c7e9b4b6e74a8fdd61dd3841966e4bac0ff1c4d11f1b7f9baed5757ced73fd09`.
 - `ouropen_emit.py`: internal names in comments and messages are neutral, and the output always goes beside the script. SHA-256 of the original: `5578a23615177f555320f150c94aa2c9e13c7e4a982bcbbb709a754b1b91abf1`; of this copy: `5ed4857b29129e76e61fdac0cadfffec920caf0bb12b533b98408cf656c1ee2f`.

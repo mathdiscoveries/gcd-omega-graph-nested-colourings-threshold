@@ -34,7 +34,7 @@ sources:
     location: "Discrete Mathematics 312 (2012), 2027–2039"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). defines mu-colouring (f(v) <= mu(v)) and (gamma,mu)-colouring, so a proper colouring c is list-nested exactly when c+1 is a mu-colouring with mu(x) = lim_k(x)+1; proves polynomial-time solvability on height-<= 2."
+    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). defines mu-colouring (f(v) <= mu(v)) and (gamma,mu)-colouring, so a proper colouring c is list-nested exactly when c+1 is a mu-colouring with mu(x) = lim_k(x)+1; proves polynomial-time solvability on clique-trees of height at most 2."
   - title: "Nested colourings of graphs"
     authors:
       - "D. Cook II"
@@ -53,9 +53,9 @@ sources:
     id: "https://arxiv.org/abs/2605.26815"
     type: paper
     location: "arXiv:2605.26815 (2026)"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Full text read end-to-end (arXiv:2605.26815v2). Establishes exact coprime Ramsey numbers on the k=0 coprime graph via prime cliques (Lemma 3.1) and prime-bin colourings (Theorem 3.2), and notes chi(G_n) = pi(n)+1 as the base case."
+    note: "Full text read end-to-end (arXiv:2605.26815v2). Establishes exact coprime Ramsey numbers on the k=0 coprime graph via prime cliques (Lemma 3.1) and prime-bin colourings (Theorem 3.2), and notes chi(G_n) = pi(n)+1 as the base case. scaledClique_spec extends the clique of 1 and the primes up to n, from the proof of Lemma 3.1, to the clique of 2^k and the numbers 2^k p <= n (p prime) for n >= 2^k, and its k=0 case gives the lower bound in colourZero_online_optimal. The Ramsey numbers are not formalized here."
   - title: "On Generalized Coprime Graphs"
     authors:
       - "S. Mutharasu"
@@ -65,9 +65,9 @@ sources:
     id: "https://doi.org/10.7508/ijmsi.2014.02.001"
     type: paper
     location: "Iranian Journal of Mathematical Sciences and Informatics 9(2) (2014), 1-6"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Full open-access journal text read end-to-end. Theorems 3.1-3.2 prove omega(CP(n, A^(1))) = chi(CP(n, A^(1))) = pi(n)+1 for the k=0 coprime graph via the least-prime-divisor colouring for fixed n; does not treat Omega(gcd(x,y)) = k for k >= 1 or prefix-nested colourability."
+    note: "Full open-access journal text read end-to-end. Theorems 3.1-3.2 prove omega(CP(n, A^(1))) = chi(CP(n, A^(1))) = pi(n)+1 for the k=0 coprime graph via the least-prime-divisor colouring for fixed n; does not treat Omega(gcd(x,y)) = k for k >= 1 or prefix-nested colourability. colourZero_isNested shows that this colouring, with 1 coloured 0 and every x >= 2 coloured pi(lpf(x)), where lpf(x) is the least prime factor of x, is list-nested at k=0 for every N, and colourZero_online_optimal shows that it is optimal on {1, ..., n} for every n >= 1. The lower bound there uses the clique of 1 and the primes up to n from Theorem 3.1, which is the k=0 case of scaledClique_spec."
   - title: "Choosability in bounded sequential list coloring"
     authors:
       - "S. Gama"
@@ -89,7 +89,7 @@ sources:
     location: "Annals of Operations Research 169 (2009), 3-16"
     relationship: background
     author_endorsement: not-contacted
-    note: "Secondary metadata and abstract only (full journal text not read). Background complexity framework for mu-colouring on perfect graph subclasses; no arithmetic or gcd-Omega graphs."
+    note: "Secondary metadata and abstract only (full journal text not read). Background complexity framework for mu-colouring on perfect graph subclasses. The abstract reviewed here gives no indication of an arithmetic or gcd-Omega application."
   - title: "On the graphical representation of an integer"
     authors:
       - "S. Kalita"
@@ -98,7 +98,7 @@ sources:
     location: "Mathematics Open (2026)"
     relationship: background
     author_endorsement: not-contacted
-    note: "Crossref abstract and snippet only (full text unavailable behind publisher HTTP 403). Defines a prime-gcd graph on divisors > 1 of a single integer n; distinct vertex set from {1..N} and no prefix-deadline colouring."
+    note: "Crossref abstract and snippet only (full text unavailable behind publisher HTTP 403). Defines a prime-gcd graph on divisors > 1 of a single integer n; distinct vertex set from {1..N}. The abstract does not mention prefix-deadline colouring."
   - title: "Obstructions to coloring arithmetic graphs"
     authors:
       - "L. Wang"

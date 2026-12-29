@@ -13,8 +13,9 @@ public import GcdOmegaGraphNestedColouringsThreshold.CertData
 
 Proves `exists_isNested_8959` and `colorable_8960` in pure-kernel Lean 4
 (`0 sorry`, `0 native_decide`, standard three axioms):
-1. `activeGenFrom` generates a 275-element superset of all `x ∈ [1, 8960]` with
-   `Ω(x) ≥ 8` in ~200 steps, proved complete by induction on `k`.
+1. `activeGenFrom 2 8960 8` yields 275 list entries with 163 distinct values.
+   Induction on `k` proves that every active vertex (`x ∈ [1, 8960]` with
+   `Ω(x) ≥ 8`) occurs. The direct recursion makes 144 calls including the initial one.
 2. `isOmega8` tests `Ω(g) = 8` exactly on `1 ≤ g ≤ 4480` by stripping only the
    11 primes `≤ 31` (since `37 * 2^7 = 4736 > 4480`).
 3. `decide +kernel` verifies active-vertex completeness, key uniqueness, and properness

@@ -12,8 +12,9 @@ set_option autoImplicit false
 /-!
 # GcdOmegaGraphNestedColouringsThreshold Verification Entrypoint
 
-Prints the exact axiom footprint of every main theorem, proof piece, and public
-library theorem in the import closure of `GcdOmegaGraphNestedColouringsThreshold`.
+Prints the axiom dependencies of each declaration explicitly listed below: the 21
+compared theorems and 11 further named public project theorems in the root library
+`GcdOmegaGraphNestedColouringsThreshold`.
 All must depend strictly on `{propext, Classical.choice, Quot.sound}` with
 `0 sorry` and `0 native_decide`.
 -/

@@ -1,6 +1,6 @@
 {
   "schema": "reader-checksums-v1",
-  "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that the audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does.",
+  "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that an earlier audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does. The two digests of such a file belong to two stages. Audited: `dossier_sha256` is the digest at an earlier audit, before the comments were edited. Shipped: `reader_sha256` is the digest in the commit that holds this list, and `per_file_sha256` in `receipt.json`, which was issued again after those edits, gives the same one for each file it lists. The signature of the Lean code, `dossier_code_sha256`, is the same at both stages. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
   "files": [
     {
       "path": ".zenodo.json",
@@ -11,13 +11,90 @@
       "summary": "standalone reader metadata export"
     },
     {
-      "path": "GcdOmegaGraphNestedColouringsThreshold/Certificates.lean",
-      "source_sha256": "3a41abd6d670122a4cc1f6a061dfcdee8276495b1b4c602f80c18cae19001e8f",
-      "source_lines": 479,
-      "reader_sha256": "3a41abd6d670122a4cc1f6a061dfcdee8276495b1b4c602f80c18cae19001e8f",
-      "reader_lines": 479,
+      "path": "GcdOmegaGraphNestedColouringsThreshold/Basic.lean",
+      "source_sha256": "e5d1a94e7cf338a7b842b7905a9a5ee9092820ad44c1764b1a023d18172c73c8",
+      "source_lines": 548,
+      "reader_sha256": "e5d1a94e7cf338a7b842b7905a9a5ee9092820ad44c1764b1a023d18172c73c8",
+      "reader_lines": 548,
       "summary": "Comments edited after the audit; Lean code unchanged.",
-      "dossier_sha256": "fee61dacd816909c7b379fd490b06aa79935e738b0085bcbb488635e4a8b1fd6",
+      "dossier_sha256": "5f1357325fbd00d9053edcf388aa99c456635be192f3a610393086eb250e4d72",
+      "dossier_code_sha256": "25b8139af44033c78882cbda3b7fd39a76d672f0b0a8961c1b551d20f61ea79c",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          82,
+          false,
+          "mod_doc"
+        ],
+        [
+          174,
+          false,
+          "mod_doc"
+        ],
+        [
+          214,
+          false,
+          "mod_doc"
+        ],
+        [
+          281,
+          false,
+          "mod_doc"
+        ],
+        [
+          295,
+          false,
+          "mod_doc"
+        ],
+        [
+          295,
+          false,
+          "decl_doc"
+        ],
+        [
+          309,
+          false,
+          "decl_doc"
+        ],
+        [
+          316,
+          false,
+          "decl_doc"
+        ],
+        [
+          349,
+          false,
+          "mod_doc"
+        ],
+        [
+          357,
+          false,
+          "mod_doc"
+        ],
+        [
+          440,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "GcdOmegaGraphNestedColouringsThreshold/Certificates.lean",
+      "source_sha256": "fca0350e97ad5efc7b9eb2880e6682b38bea8c2e83889771956d98b18fd167a6",
+      "source_lines": 480,
+      "reader_sha256": "fca0350e97ad5efc7b9eb2880e6682b38bea8c2e83889771956d98b18fd167a6",
+      "reader_lines": 480,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "3a41abd6d670122a4cc1f6a061dfcdee8276495b1b4c602f80c18cae19001e8f",
       "dossier_code_sha256": "55a4c172bba323aafdc551bbdede0ebdb6d83d32af5bde7b5e8661b105d99716",
       "dossier_doc_slots": [
         [
@@ -60,6 +137,10 @@
           false,
           "decl_doc"
         ]
+      ],
+      "dossier_sha256s": [
+        "3a41abd6d670122a4cc1f6a061dfcdee8276495b1b4c602f80c18cae19001e8f",
+        "fee61dacd816909c7b379fd490b06aa79935e738b0085bcbb488635e4a8b1fd6"
       ]
     },
     {
@@ -285,26 +366,43 @@
       ]
     },
     {
+      "path": "GcdOmegaGraphNestedColouringsThreshold/Verify.lean",
+      "source_sha256": "9b14ef1a23e2c25b15a8868064a643c48dc9f370f96e9f8819d3cf265821cfae",
+      "source_lines": 53,
+      "reader_sha256": "9b14ef1a23e2c25b15a8868064a643c48dc9f370f96e9f8819d3cf265821cfae",
+      "reader_lines": 53,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "29e8cf63e12f747fa922ccf404da71ba0af106d8f8ef0288fa84d7221326ca6a",
+      "dossier_code_sha256": "ac113cf0e506e3e6f6a408117726272582b6172a7d1d99f3765f6e73d4d9de18",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
       "path": "GcdOmegaGraphNestedColouringsThreshold/fidelity.json",
-      "source_sha256": "7639e2bdd8f9218dcbfea47705e5b033f384f3c4b7cfcf0f1136babd8288415e",
-      "source_lines": 316,
-      "reader_sha256": "4f5e63f90d371065489765dfc42468bae3ca7a9c28e85fac9bafd3e3c7256ab4",
-      "reader_lines": 301,
+      "source_sha256": "f8e25f5cd50907db0e1d111a9b6e56f5ed03c69bb2ff7fbcecd9b011c5254027",
+      "source_lines": 331,
+      "reader_sha256": "273e96dbdb8e4655b5ce8abe2e4a46191e64a582955a6b6344af57384e85038e",
+      "reader_lines": 313,
       "summary": "standalone reader metadata export; reader prose normalized"
     },
     {
       "path": "GcdOmegaGraphNestedColouringsThreshold/receipt.json",
-      "source_sha256": "5f4d708a66dea652ec87b3b98c4bfce6285e9b58a956c57b5c68910e2aa51ab0",
-      "source_lines": 2071,
-      "reader_sha256": "fcbba257bd3654e49e13548af797f8d6d50f1b92cd55ba0690656841d481f58c",
+      "source_sha256": "eff1a7009c5f68bf1f865838b9be2dad1a3ba90b3c8f056518be431c4cd2e34e",
+      "source_lines": 2091,
+      "reader_sha256": "4860163e735195706a728144c4fad4ba69893843d950fa0544a0933648f81e37",
       "reader_lines": 1801,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "README.md",
-      "source_sha256": "03de74a513277c48d84a1b50d714d1476642674a7224976f30626bf9b0e977ab",
+      "source_sha256": "8f209e556c29d3416280dbbd538150c158e7cb98d5d359007f7522d87d3ae181",
       "source_lines": 31,
-      "reader_sha256": "e502319db68e840302d621c55e446802aebc51a3f0340b37392f239454ca92ed",
+      "reader_sha256": "c971d8a2ad84ababf456228a95b17c8a4322ed82c3b273bf9f120072b0530840",
       "reader_lines": 33,
       "summary": "reader checksum note added"
     },
@@ -327,9 +425,9 @@
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "46b5082c936d19e4872a1750c7c08750501f55c82620feaf7808baf801104bb2",
+      "source_sha256": "fb28b8aead0182918a87a591325c97e2424ad3898b9b1bb611491cc3e1666e50",
       "source_lines": 237,
-      "reader_sha256": "0e55270ed5b4e6a61d4722ce827b52c485d5f8c1302a337fc4bf8dce9992e1c8",
+      "reader_sha256": "89a4fbe1328f6b4bb952b7a40b3ff9ae56962320a0e709a789f70893581b631e",
       "reader_lines": 234,
       "summary": "standalone reader metadata export"
     },
