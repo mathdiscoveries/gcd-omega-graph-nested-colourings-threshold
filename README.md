@@ -1,4 +1,4 @@
-# For k >= 1, a deadline-bounded prefix-nested colouring of the gcd-Omega graph exists exactly for N < 35 * 2^k
+# For k >= 1, a colouring of the gcd-Omega graph that is optimal on every initial segment exists exactly for N < 35 * 2^k
 
 Lean 4 + Mathlib formalization packaged for the Palomar Registry.
 
@@ -15,7 +15,7 @@ lake build
 
 ## Prior Work and Antecedents
 
-- **F. Bonomo, Y. Faenza, G. Oriolo**, *"On coloring problems with local constraints"* ([doi:10.1016/j.disc.2012.03.019](https://doi.org/10.1016/j.disc.2012.03.019), Discrete Math. 312 (2012), 2027–2039) — Defines mu-colouring (`f(v) <= mu(v)`) and `(gamma,mu)`-colouring, so a proper colouring `c` is list-nested exactly when `c+1` is a mu-colouring with `mu(x) = lim_k(x)+1`; proves polynomial-time solvability on height-<= 2 clique-trees.
+- **F. Bonomo, Y. Faenza, G. Oriolo**, *"On coloring problems with local constraints"* ([doi:10.1016/j.disc.2012.03.019](https://doi.org/10.1016/j.disc.2012.03.019), Discrete Math. 312 (2012), 2027–2039) — Defines mu-colouring (`f(v) <= mu(v)`) and `(gamma,mu)`-colouring, so a proper colouring `c` is list-nested exactly when `c+1` is a mu-colouring with `mu(x) = lim_k(x)+1`. The authors give a polynomial-time algorithm for mu-colouring on clique-trees of height at most 2.
 - **D. Cook II**, *"Nested colourings of graphs"* ([arXiv:1306.0140](https://arxiv.org/abs/1306.0140), 2013) — Terminology disambiguation: Definition 2.2 defines an unrelated graph-theoretic notion of "nested colouring" where each colour class is linearly ordered by open-neighbourhood inclusion.
 - **Z. Du, W. Xi, Z. Deng, L. Ma**, *"Prime Certificates for Exact Vertex-Coprime Ramsey Numbers"* ([arXiv:2605.26815](https://arxiv.org/abs/2605.26815), 2026) — Establishes exact coprime Ramsey numbers on the `k=0` coprime graph via prime cliques (Lemma 3.1) and prime-bin colourings (Theorem 3.2), and notes `chi(G_n) = pi(n)+1` as the base case.
 - **S. Mutharasu, N. Mohamed Rilwan, M. K. Angel Jebitha, T. Tamizh Chelvam**, *"On Generalized Coprime Graphs"* ([doi:10.7508/ijmsi.2014.02.001](https://doi.org/10.7508/ijmsi.2014.02.001), Iranian J. Math. Sci. Inform. 9(2) (2014), 1–6) — Theorems 3.1–3.2 prove `omega = chi = pi(n)+1` for the fixed-`n` `k=0` coprime graph via least-prime-divisor colouring; does not address `k >= 1` or prefix-nested colourability.
@@ -25,6 +25,15 @@ lake build
 - **L. Wang, R. Wang**, *"Obstructions to coloring arithmetic graphs"* ([arXiv:2609.15081](https://arxiv.org/abs/2609.15081), 2026; abstract inspected) — Neighbouring study of colouring obstructions on arithmetic graphs joining `a, b` with `max(a,b)/gcd(a,b) <= n`; distinct adjacency rule from `Omega(gcd(x,y)) = k`.
 - Ravi Ranjan, Shubh N. Singh, "On prime coprime graphs of certain finite groups" ([arXiv:2507.15993](https://arxiv.org/abs/2507.15993)).
 - G. Thamizhendhi, V. Abirami, "List Coloring of the Unitary Divisor Graphs" ([doi:10.9734/arjom/2026/v22i111186](https://doi.org/10.9734/arjom/2026/v22i111186)).
+
+## Reading the archived search log
+
+The following notes qualify the original novelty search log for this result. Line numbers refer to the archived search record.
+
+- **Field A, line 10.** For $k\ge 0$ and $n\ge 2^k$, the scaled clique gives the lower bounds $\pi(\lfloor n/2^k\rfloor)+1\le\omega(G_n^{(k)})\le\chi(G_n^{(k)})$. A colouring supplies the reverse bound on $\chi$. At $k=0$ the least-prime-factor colouring works for every $n\ge 1$. For $k\ge 1$ the paper gives nested colourings for $1\le n<35\cdot 2^k$ and an ordinary 12-colouring at $n=35\cdot 2^k$, where $\pi(35)+1=12$. This argument makes no assertion about the upper bound beyond that endpoint.
+- **Field A, line 16.** The searches did not locate an earlier application of $\mu$-colouring to the positive-level prefix problem. The coverage limits on lines 70–74 leave open the possibility of earlier work.
+- **C6, line 59.** For the unitary divisor graph, the [abstract of Thamizhendhi and Abirami](https://doi.org/10.9734/arjom/2026/v22i111186) gives $r+1\le\chi_\ell\le 2^r$, where $r$ counts the distinct prime divisors of $n$. The log lost the exponent in the upper bound.
+- **C11, line 64.** [Rich](https://doi.org/10.5281/zenodo.20933665) studies the multiplicity of the eigenvalue $-1$ of the adjacency matrix of the coprime graph. This is precisely $G_N^{(0)}$, since for positive integers $\Omega(\gcd(x,y))=0$ exactly when $\gcd(x,y)=1$. The spectral question differs from the prefix-colouring question at $k\ge 1$.
 
 ## Provenance and Review Status
 

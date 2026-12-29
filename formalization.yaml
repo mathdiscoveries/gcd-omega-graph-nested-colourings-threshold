@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "For k >= 1, a deadline-bounded prefix-nested colouring of the gcd-Omega graph exists exactly for N < 35 * 2^k"
+  name: "For k >= 1, a colouring of the gcd-Omega graph that is optimal on every initial segment exists exactly for N < 35 * 2^k"
   description: "For k >= 0 and N >= 1, let G_N^(k) be the graph on {1, ..., N} where distinct x, y are adjacent iff Omega(gcd(x, y)) = k, with deadline lim_k(x) = pi(floor(x / 2^k)). A colouring is prefix-nested if it is proper and uses at most lim_k(n) + 1 = pi(floor(n / 2^k)) + 1 colours on every initial segment {1, ..., n}; satisfying c(x) <= lim_k(x) implies the prefix-nested bound for the same colouring, and existence is equivalent after relabeling colours. This Lean 4 + Mathlib formalization proves that for k = 0 the least-prime-factor rule is nested and optimal on every initial segment for all N, whereas for every k >= 1 a nested colouring exists iff N < 35 * 2^k, and consequently for k >= 1 no colouring of the positive integers is optimal on all initial segments (all proofs in the implementation library are sorry-free and use only standard Lean axioms; the standalone specification interface contains 21 intentional placeholder statements for comparison). https://mathdiscoveries.org/results/gcd-omega-graph-nested-colourings-threshold"
   authors:
     - "Tyler B. Hughes"
@@ -34,7 +34,7 @@ sources:
     location: "Discrete Mathematics 312 (2012), 2027–2039"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). defines mu-colouring (f(v) <= mu(v)) and (gamma,mu)-colouring, so a proper colouring c is list-nested exactly when c+1 is a mu-colouring with mu(x) = lim_k(x)+1; proves polynomial-time solvability on clique-trees of height at most 2."
+    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). The authors define mu-colouring (f(v) <= mu(v)) and (gamma,mu)-colouring, so a proper colouring c is list-nested exactly when c+1 is a mu-colouring with mu(x) = lim_k(x)+1. The authors give a polynomial-time algorithm for mu-colouring on clique-trees of height at most 2."
   - title: "Nested colourings of graphs"
     authors:
       - "D. Cook II"
@@ -128,7 +128,7 @@ sources:
     location: "https://doi.org/10.9734/arjom/2026/v22i111186"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background prior-work reference surfaced in litsearch."
+    note: "The abstract gives r+1 <= chi_l <= 2^r for the unitary divisor graph, where r counts the distinct prime divisors of n (search log C6)."
 
 related_formalizations: []
 
