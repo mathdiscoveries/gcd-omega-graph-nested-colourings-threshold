@@ -2,6 +2,8 @@
   "schema_version": 2,
   "discipline": "pure-math",
   "sources_sha256": "2c27f36aab91d159bd435b0da117287eb3acdb1968fdbd69b1ed2c6073363752",
+  "verdict": "PASS",
+  "blocking_reds": 0,
   "scope": {
     "axiom_reports": 32,
     "compared_theorems": 21,
@@ -10,304 +12,302 @@
   },
   "claims": [
     {
-      "claim_id": "colourZero_isNested",
-      "is_main": true,
+      "id": "colourZero_isNested",
       "informal_statement": "Theorem (i): \"`k = 0`: `c(1) = 0`, `c(x) = π(minFac x)` for `x ≥ 2` is nested for every `N`\".",
       "lean_theorem": "GcdOmegaGraphNestedColouringsThreshold.colourZero_isNested",
       "lean_statement_sha256": "e04b4d006a806a31bb7e23adbdeacb27075a65e884a71b9247f7437c70ecac6a",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "justification": "The universal parameter N includes zero, where the vertex interval is empty. On positive vertices colourZero assigns 0 at 1 and the inclusive prime rank of minFac elsewhere. At level zero adjacency means coprimality. Equal prime ranks away from 1 would give a common prime, and minFac x ≤ x supplies the list bound.",
-      "witness_coverage": "inapplicable"
+      "is_main": true,
+      "witness_coverage": "inapplicable",
+      "justification": "Lean proves for every N, with N = 0 included, that the fixed function GcdOmegaGraphNestedColouringsThreshold.colourZero is proper on GcdOmegaGraphNestedColouringsThreshold.G N 0 and stays at or below the deadline at k = 0, which is the claim. The value of GcdOmegaGraphNestedColouringsThreshold.colourZero at 0 lies outside every vertex set."
     },
     {
-      "claim_id": "exists_isNested_iff",
-      "is_main": true,
+      "id": "exists_isNested_iff",
       "informal_statement": "Theorem (ii): \"for `k ≥ 1`, nested colouring of `G_N^(k)` exists iff `N < 35 * 2^k`\" (list form, `N ≥ 1`).",
       "lean_theorem": "GcdOmegaGraphNestedColouringsThreshold.exists_isNested_iff",
       "lean_statement_sha256": "395fdb98a6da3bb6286597b3fb43eed46a64f6cbf10510522c76e1471f7ba94f",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "justification": "Both k and N have lower bound 1. The existential requires properness and the pointwise deadline for one map on the entire interval. Restriction and dilation to the obstruction at 70 exclude equality and all larger sizes. The witness at 8959, dilation, halving and restriction cover every N strictly below 35·2^k.",
+      "is_main": true,
       "witness_coverage": "required",
-      "nonvacuous_witness": "GcdOmegaGraphNestedColouringsThreshold.Sanity.exists_isNested_iff_nonvacuous"
+      "nonvacuous_witness": "GcdOmegaGraphNestedColouringsThreshold.Sanity.exists_isNested_iff_nonvacuous",
+      "justification": "Same ranges (k at least 1, N at least 1), same strict bound N < 35 * 2^k, and both directions of the equivalence. GcdOmegaGraphNestedColouringsThreshold.IsNested is the list form of the source: proper, with c(x) at most the deadline of x on {1, ..., N}."
     },
     {
-      "claim_id": "exists_isNestedPrefix_iff",
-      "is_main": true,
+      "id": "exists_isNestedPrefix_iff",
       "informal_statement": "Theorem (ii) in prefix form.",
       "lean_theorem": "GcdOmegaGraphNestedColouringsThreshold.exists_isNestedPrefix_iff",
       "lean_statement_sha256": "c49b2d41f44db9a4ed330d75cdecc8e7a3a4fbb74fffd790ea78c98d1002da6d",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "justification": "For positive k and N the same strict cutoff holds for one proper map whose distinct labels on each positive prefix through N number at most the deadline plus one. The proof transfers existence in both directions using exists_isNested_iff_exists_isNestedPrefix.",
+      "is_main": true,
       "witness_coverage": "required",
-      "nonvacuous_witness": "GcdOmegaGraphNestedColouringsThreshold.Sanity.exists_isNestedPrefix_iff_nonvacuous"
+      "nonvacuous_witness": "GcdOmegaGraphNestedColouringsThreshold.Sanity.exists_isNestedPrefix_iff_nonvacuous",
+      "justification": "Same ranges and strict bound as the source, both directions. GcdOmegaGraphNestedColouringsThreshold.IsNestedPrefix counts the distinct colours on {1, ..., n} for every n from 1 to N and bounds that count by the deadline of n plus one, as the prefix form does."
     },
     {
-      "claim_id": "no_online_optimal_colouring",
-      "is_main": true,
+      "id": "no_online_optimal_colouring",
       "informal_statement": "Corollary (`k ≥ 1`): \"for `k ≥ 1` no `c : ℕ → ℕ` is, for every `n ≥ 1`, a proper colouring of `G_n^(k)` using at most `m` colours on `{1..n}` whenever `G_n^(k)` is `m`-colourable.\"",
       "lean_theorem": "GcdOmegaGraphNestedColouringsThreshold.no_online_optimal_colouring",
       "lean_statement_sha256": "cf7b94c89cb2460defb082ddbea1c8893837ecd3e83128c55dd0620b78784de2",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "justification": "For each positive k the negated existential binds one map before quantifying over all positive n. Properness is required on each prefix, and its image size must be at most every feasible m. Taking the least feasible m gives the chromatic bound, while the image itself gives a feasible palette. The proof would force prefix nesting at the excluded endpoint.",
+      "is_main": true,
       "witness_coverage": "required",
-      "nonvacuous_witness": "GcdOmegaGraphNestedColouringsThreshold.Sanity.no_online_optimal_colouring_nonvacuous"
+      "nonvacuous_witness": "GcdOmegaGraphNestedColouringsThreshold.Sanity.no_online_optimal_colouring_nonvacuous",
+      "justification": "Lean denies one function c that, for every n at least 1, is proper on GcdOmegaGraphNestedColouringsThreshold.G n k and uses at most m colours on {1, ..., n} for every m with GcdOmegaGraphNestedColouringsThreshold.G n k colourable by m colours. That is the source sentence. The bracketed wording with the chromatic number is a restatement: the bound for every such m is the bound for the least one, and a proper colouring never uses fewer. Lean has no separate theorem for that restatement."
     },
     {
-      "claim_id": "colourZero_online_optimal",
-      "is_main": true,
+      "id": "colourZero_online_optimal",
       "informal_statement": "Corollary (`k = 0`): the `k = 0` colouring `colourZero` is, for every `n ≥ 1`, a proper colouring of `G_n^(0)` using at most `m` colours on `{1..n}` whenever `G_n^(0)` is `m`-colourable.",
       "lean_theorem": "GcdOmegaGraphNestedColouringsThreshold.colourZero_online_optimal",
       "lean_statement_sha256": "348b2f176b16e21704ff5fa5da75f3e8bfeb537c1f809cc3e564c741ac5aba13",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "justification": "The map is the same colourZero at every positive n. Lean asserts properness and bounds its image cardinality by every m with a colouring into Fin m. The scaled clique at level zero gives the lower bound for any such m. In particular the image size equals the least feasible palette size.",
+      "is_main": true,
       "witness_coverage": "required",
-      "nonvacuous_witness": "GcdOmegaGraphNestedColouringsThreshold.Sanity.colourZero_online_optimal_nonvacuous"
+      "nonvacuous_witness": "GcdOmegaGraphNestedColouringsThreshold.Sanity.colourZero_online_optimal_nonvacuous",
+      "justification": "Lean proves, for every n at least 1, that GcdOmegaGraphNestedColouringsThreshold.colourZero is proper on GcdOmegaGraphNestedColouringsThreshold.G n 0 and that its number of colours on {1, ..., n} is at most every m for which GcdOmegaGraphNestedColouringsThreshold.G n 0 is m-colourable. The bracketed wording with the chromatic number restates this bound at the least such m. Lean has no separate theorem for that restatement."
     },
     {
-      "claim_id": "isNestedPrefix_of_isNested",
-      "is_main": false,
+      "id": "isNestedPrefix_of_isNested",
       "informal_statement": "\"These are equivalent (relabel by first appearance; `lim_k` nondecreasing)\": the list form implies the prefix form for the same colouring.",
       "lean_theorem": "GcdOmegaGraphNestedColouringsThreshold.isNestedPrefix_of_isNested",
       "lean_statement_sha256": "da2e50bca95abfd4488c0c21ee429bcb1c535e56d133cef0da9442b616d98f6b",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "justification": "The input and output predicates have identical N, k and c. For every positive n ≤ N, deadline_mono places the image of the prefix inside the natural labels from 0 through deadline k n. The original properness proof carries over.",
+      "is_main": false,
       "witness_coverage": "required",
-      "nonvacuous_witness": "GcdOmegaGraphNestedColouringsThreshold.Sanity.isNestedPrefix_of_isNested_nonvacuous"
+      "nonvacuous_witness": "GcdOmegaGraphNestedColouringsThreshold.Sanity.isNestedPrefix_of_isNested_nonvacuous",
+      "justification": "For all N and k and every c, the list form for c gives the prefix form for the same c. No range is added."
     },
     {
-      "claim_id": "exists_isNested_iff_exists_isNestedPrefix",
-      "is_main": false,
+      "id": "exists_isNested_iff_exists_isNestedPrefix",
       "informal_statement": "\"These are equivalent (relabel by first appearance; `lim_k` nondecreasing)\": a list-form nested colouring exists iff a prefix-form one does.",
       "lean_theorem": "GcdOmegaGraphNestedColouringsThreshold.exists_isNested_iff_exists_isNestedPrefix",
       "lean_statement_sha256": "15c151a706a54b8a5e923559ae0aa4a6bd8f35d59712b8ccbd714f1a8c2421bd",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "justification": "The two existential quantifiers allow different maps for every natural N and k. The reverse proof ranks labels by their first position, using the number of distinct labels seen there minus one. Later first appearances give strictly larger ranks, and each vertex meets its deadline by the prefix bound.",
-      "witness_coverage": "inapplicable"
+      "is_main": false,
+      "witness_coverage": "inapplicable",
+      "justification": "For all N and k, with no restriction, existence in the list form is equivalent to existence in the prefix form. The two existential quantifiers are separate, as in the source, which relabels the colours."
     },
     {
-      "claim_id": "scaledClique_spec",
-      "is_main": false,
+      "id": "scaledClique_spec",
       "informal_statement": "Piece 1 (clique bound): \"for `n ≥ 2^k`, `{2^k} ∪ {2^k p : p prime, 2^k p ≤ n}` is a clique (gcd = `2^k`) of size `π(n/2^k) + 1`\".",
       "lean_theorem": "GcdOmegaGraphNestedColouringsThreshold.scaledClique_spec",
       "lean_statement_sha256": "2297adde030a8a6e73d82322f1592ea3d8372e74502cbe5da89c3e4f642286e4",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "justification": "Under 2^k ≤ n the inserted base and all scaled primes lie in the required interval. Distinct members have gcd 2^k, giving the stated factor count. Scaling is injective and no prime equals 1, so the base contributes one beyond the inclusive prime count.",
+      "is_main": false,
       "witness_coverage": "required",
-      "nonvacuous_witness": "GcdOmegaGraphNestedColouringsThreshold.Sanity.scaledClique_spec_nonvacuous"
+      "nonvacuous_witness": "GcdOmegaGraphNestedColouringsThreshold.Sanity.scaledClique_spec_nonvacuous",
+      "justification": "Under 2^k at most n, Lean proves the three stated parts: every element lies in {1, ..., n}, distinct elements have gcd with exactly k prime factors, and the size is the prime count of floor(n / 2^k) plus one. The clique property is stated through this pairwise condition, which is adjacency in GcdOmegaGraphNestedColouringsThreshold.G n k by definition."
     },
     {
-      "claim_id": "G_eq_bot",
-      "is_main": false,
+      "id": "G_eq_bot",
       "informal_statement": "Piece 1: \"For `n < 2^k` the graph is edgeless\" (here for `n < 2 * 2^k`, which contains it).",
       "lean_theorem": "GcdOmegaGraphNestedColouringsThreshold.G_eq_bot",
       "lean_statement_sha256": "7b2b3bce5f030f5373ea67f5e2d88e98dedaab60d96528cc55928393362f6c98",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "justification": "The bottom graph on Vertices n has no edges. Distinct positive vertices have gcd at most ⌊n/2⌋, whereas a gcd with k factors is at least 2^k. The strict hypothesis n < 2·2^k makes these bounds incompatible and includes n < 2^k.",
+      "is_main": false,
       "witness_coverage": "required",
-      "nonvacuous_witness": "GcdOmegaGraphNestedColouringsThreshold.Sanity.G_eq_bot_nonvacuous"
+      "nonvacuous_witness": "GcdOmegaGraphNestedColouringsThreshold.Sanity.G_eq_bot_nonvacuous",
+      "justification": "For n < 2 * 2^k Lean proves that GcdOmegaGraphNestedColouringsThreshold.G n k equals the graph with no edges. The bracketed case n < 2^k is contained in this range."
     },
     {
-      "claim_id": "forced_clique",
-      "is_main": false,
+      "id": "forced_clique",
       "informal_statement": "Piece 2 (Lemma 1, forced clique): \"clique `v_0..v_m` with `c(v_i) ≤ i` forces `c(v_i) = i`\". Stated for any list whose entries have pairwise distinct colours.",
       "lean_theorem": "GcdOmegaGraphNestedColouringsThreshold.forced_clique",
       "lean_statement_sha256": "1a7f084c0624333f2aa3bdfdcdf12a4fcda1c610cc316bb1f040c7d8ee07299c",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "justification": "Lean quantifies over any natural-valued map and finite list. Pairwise colour inequality and the upper bound at each valid zero-based index force equality at every such index by strong induction. There is no additional graph hypothesis.",
+      "is_main": false,
       "witness_coverage": "required",
-      "nonvacuous_witness": "GcdOmegaGraphNestedColouringsThreshold.Sanity.forced_clique_nonvacuous"
+      "nonvacuous_witness": "GcdOmegaGraphNestedColouringsThreshold.Sanity.forced_clique_nonvacuous",
+      "justification": "For any c and any finite list, pairwise distinct colours along the list and c(v_i) at most i at every index give c(v_i) = i at every index. The hypotheses are those of the source; the empty list is allowed and gives nothing."
     },
     {
-      "claim_id": "not_exists_isNested_70",
-      "is_main": false,
+      "id": "not_exists_isNested_70",
       "informal_statement": "$G_{70}^{(1)}$ has no list-nested colouring.",
       "lean_theorem": "GcdOmegaGraphNestedColouringsThreshold.not_exists_isNested_70",
       "lean_statement_sha256": "6746c6cf8d55132c6bc33c0e6c5668ece2e7ff762f8da619cb8e9e3e339f4ebd",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "justification": "The negation covers all maps satisfying IsNested 70 1 on the full interval. The forced clique fixes labels 0 through 11. Vertices 3, 9, 15 and 21 then receive 0, 1, 4 and 3, leaving no permitted label for 70. The proof makes no minimality claim.",
-      "witness_coverage": "inapplicable"
+      "is_main": false,
+      "witness_coverage": "inapplicable",
+      "justification": "Lean denies any c that is list-nested at N = 70 and k = 1, for the whole graph on {1, ..., 70}, as the source states."
     },
     {
-      "claim_id": "cardFactors_gcd_two_pow_mul",
-      "is_main": false,
+      "id": "cardFactors_gcd_two_pow_mul",
       "informal_statement": "Piece 4 (Lemma 3, dilation): \"Let `j ≥ 0`. For `x, y ≥ 1`, `gcd(2^j x, 2^j y) = 2^j gcd(x, y)`, so `Ω(gcd(2^j x, 2^j y)) = j + Ω(gcd(x, y))`\".",
       "lean_theorem": "GcdOmegaGraphNestedColouringsThreshold.cardFactors_gcd_two_pow_mul",
       "lean_statement_sha256": "89a4adf624542b02ea0901f46dc7ccf7cb3e3d75e468105d477b9a9818a6c5b0",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "justification": "For every natural j and positive x and y, Lean gives both the gcd equality and the additive factor count. The gcd is positive, and multiplication by 2^j contributes exactly j factors with multiplicity, including when j is zero.",
+      "is_main": false,
       "witness_coverage": "required",
-      "nonvacuous_witness": "GcdOmegaGraphNestedColouringsThreshold.Sanity.cardFactors_gcd_two_pow_mul_nonvacuous"
+      "nonvacuous_witness": "GcdOmegaGraphNestedColouringsThreshold.Sanity.cardFactors_gcd_two_pow_mul_nonvacuous",
+      "justification": "Both identities are proved for every j and all x, y at least 1: the gcd scales by 2^j, and its number of prime factors with multiplicity grows by j."
     },
     {
-      "claim_id": "deadline_add_two_pow_mul",
-      "is_main": false,
+      "id": "deadline_add_two_pow_mul",
       "informal_statement": "Piece 4 (Lemma 3, deadline scaling): \"`lim_(k+j)(2^j x) = lim_k(x)`\" for every `j ≥ 0`.",
       "lean_theorem": "GcdOmegaGraphNestedColouringsThreshold.deadline_add_two_pow_mul",
       "lean_statement_sha256": "80bd11433c39ddb9c522c12b48999b2149c652aadb6ef5a763203929fc916081",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "justification": "All three inputs range over naturals. Cancelling the positive common factor 2^j in the numerator and denominator preserves the floor quotient and hence the inclusive prime count. This covers x = 0 as well.",
-      "witness_coverage": "inapplicable"
+      "is_main": false,
+      "witness_coverage": "inapplicable",
+      "justification": "The identity is proved for all natural k, j and x with no hypothesis, which is the range of the source."
     },
     {
-      "claim_id": "isNested_dilate",
-      "is_main": false,
+      "id": "isNested_dilate",
       "informal_statement": "Piece 4 (Lemma 3(a), restriction): \"If `c` is a nested colouring of `G_M^(k+j)` and `2^j N ≤ M`, then `x ↦ c(2^j x)` is a nested colouring of `G_N^(k)`. The same holds with 'proper colouring with colours in `{0, …, m - 1}`' in place of 'nested'.\"",
       "lean_theorem": "GcdOmegaGraphNestedColouringsThreshold.isNested_dilate",
       "lean_statement_sha256": "304e7d921240622ed8fb47b58aaa7c2dba057e645fd8df8c2e5e6c99ad358beb",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "justification": "The common bound 2^j·N ≤ M governs both implications. The first pulls back the given nested map along x ↦ 2^j·x. Independently, for each m the second preserves properness and values below m on the respective vertex intervals. The palette is empty for m = 0.",
+      "is_main": false,
       "witness_coverage": "required",
-      "nonvacuous_witness": "GcdOmegaGraphNestedColouringsThreshold.Sanity.isNested_dilate_nonvacuous"
+      "nonvacuous_witness": "GcdOmegaGraphNestedColouringsThreshold.Sanity.isNested_dilate_nonvacuous",
+      "justification": "Under 2^j * N at most M, Lean proves both halves: the list-nested statement, and for every m the statement for proper colourings with values below m on the vertices. The new colouring is x to c(2^j * x) in both."
     },
     {
-      "claim_id": "isNested_mono",
-      "is_main": false,
+      "id": "isNested_mono",
       "informal_statement": "Piece 5 (prefix monotonicity): \"nested on `{1..N}` restricts to `{1..N'}` for `N' ≤ N`\".",
       "lean_theorem": "GcdOmegaGraphNestedColouringsThreshold.isNested_mono",
       "lean_statement_sha256": "8d179f25ccb3407394893917fd378c6a7ad55772278a0016eff816c016e1c7ad",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "justification": "Under N′ ≤ N, the smaller vertex interval embeds into the larger with identical gcd tests and deadlines. The output reuses the input map, so it is precisely the indicated restriction, including equality of the sizes.",
+      "is_main": false,
       "witness_coverage": "required",
-      "nonvacuous_witness": "GcdOmegaGraphNestedColouringsThreshold.Sanity.isNested_mono_nonvacuous"
+      "nonvacuous_witness": "GcdOmegaGraphNestedColouringsThreshold.Sanity.isNested_mono_nonvacuous",
+      "justification": "For N' at most N, a function list-nested at N is list-nested at N', with the same k and the same function. Colourings are total functions read only on the vertices, so this is the restriction in the source."
     },
     {
-      "claim_id": "isNested_halfLift",
-      "is_main": false,
+      "id": "isNested_halfLift",
       "informal_statement": "Piece 6 (Lemma 4, halving): \"Let `k ≥ 1` and `2 ≤ N < 3^k`. If `G_(⌊N/2⌋)^(k-1)` has a nested colouring `c'`, then `c(x) = c'(x/2)` for even `x ≤ N`, `c(x) = 0` for odd `x ≤ N` is a nested colouring of `G_N^(k)`.\"",
       "lean_theorem": "GcdOmegaGraphNestedColouringsThreshold.isNested_halfLift",
       "lean_statement_sha256": "1b0c8e887a939f682b2c7db8f4605bd529f4d805964f5d09821836f800f3dd1c",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "justification": "Lean assumes k ≥ 1 and 2 ≤ N < 3^k and takes a nested map at size ⌊N/2⌋ and level k−1. Every edge has even endpoints in this range. The lift takes the original label at every even vertex’s half and assigns zero to every odd vertex. It preserves properness and meets the pointwise deadlines.",
+      "is_main": false,
       "witness_coverage": "required",
-      "nonvacuous_witness": "GcdOmegaGraphNestedColouringsThreshold.Sanity.isNested_halfLift_nonvacuous"
+      "nonvacuous_witness": "GcdOmegaGraphNestedColouringsThreshold.Sanity.isNested_halfLift_nonvacuous",
+      "justification": "The ranges k at least 1 and 2 at most N < 3^k are those of the source, the hypothesis is at floor(N / 2) and k - 1, and the result is about GcdOmegaGraphNestedColouringsThreshold.halfLift, which is c'(x / 2) at even x and 0 at odd x."
     },
     {
-      "claim_id": "isProperColouring_halfLift",
-      "is_main": false,
+      "id": "isProperColouring_halfLift",
       "informal_statement": "Piece 6 (Lemma 4, proper `m`-colouring form): \"The same holds with 'proper colouring with colours in `{0, …, m - 1}`' (`m ≥ 1`) in place of 'nested'.\"",
       "lean_theorem": "GcdOmegaGraphNestedColouringsThreshold.isProperColouring_halfLift",
       "lean_statement_sha256": "2529515fa8e1d05156f039162306b6b336e739890e0d8e40646af718c96d3ab0",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "justification": "Under the same size and level inequalities and m ≥ 1, the premises require properness and labels below m on the halved interval. The result gives both properties for the prescribed lift on all vertices through N. The positive palette permits the odd label zero.",
+      "is_main": false,
       "witness_coverage": "required",
-      "nonvacuous_witness": "GcdOmegaGraphNestedColouringsThreshold.Sanity.isProperColouring_halfLift_nonvacuous"
+      "nonvacuous_witness": "GcdOmegaGraphNestedColouringsThreshold.Sanity.isProperColouring_halfLift_nonvacuous",
+      "justification": "Same ranges as the source, with m at least 1. Lean concludes both that GcdOmegaGraphNestedColouringsThreshold.halfLift of c' is proper on GcdOmegaGraphNestedColouringsThreshold.G N k and that its values on the vertices are below m."
     },
     {
-      "claim_id": "threshold_cmp_three_pow",
-      "is_main": false,
+      "id": "threshold_cmp_three_pow",
       "informal_statement": "Piece 7 (Lemma 5): \"`35 * 2^k < 3^k` for every `k ≥ 9`, and `35 * 2^k > 3^k` for `0 ≤ k ≤ 8`\".",
       "lean_theorem": "GcdOmegaGraphNestedColouringsThreshold.threshold_cmp_three_pow",
       "lean_statement_sha256": "d291d06a3311448c90611e981a585fc5037fe73622d8e39f3d121a09cd11d818",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "justification": "For natural k the conjunction gives both strict comparisons with the stated directions. The proof handles 0 through 8 by finite cases and establishes the other range by induction starting at 9.",
-      "witness_coverage": "inapplicable"
+      "is_main": false,
+      "witness_coverage": "inapplicable",
+      "justification": "Both strict inequalities are proved with the cutoffs of the source: 35 * 2^k < 3^k for k at least 9, and 3^k < 35 * 2^k for k at most 8, with k = 0 included."
     },
     {
-      "claim_id": "half_threshold",
-      "is_main": false,
+      "id": "half_threshold",
       "informal_statement": "Piece 7: \"`floor((35*2^k - 1)/2) = 35*2^(k-1) - 1`\" (for `k ≥ 1`).",
       "lean_theorem": "GcdOmegaGraphNestedColouringsThreshold.half_threshold",
       "lean_statement_sha256": "f7d3821391bd20a9d800ae2a554040b48070c69e70ac727ffc7339122fc0956e",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "justification": "For positive k, write 35·2^k as twice 35·2^(k−1). Subtracting one and taking the natural quotient by two gives exactly 35·2^(k−1)−1. The boundary k = 1 gives 34 on each side.",
+      "is_main": false,
       "witness_coverage": "required",
-      "nonvacuous_witness": "GcdOmegaGraphNestedColouringsThreshold.Sanity.half_threshold_nonvacuous"
+      "nonvacuous_witness": "GcdOmegaGraphNestedColouringsThreshold.Sanity.half_threshold_nonvacuous",
+      "justification": "The identity is proved for every k at least 1, with floor division by 2. Neither subtraction truncates in this range."
     },
     {
-      "claim_id": "exists_isNested_8959",
-      "is_main": false,
+      "id": "exists_isNested_8959",
       "informal_statement": "$G_{8959}^{(8)}$ has a list-nested colouring.",
       "lean_theorem": "GcdOmegaGraphNestedColouringsThreshold.exists_isNested_8959",
       "lean_statement_sha256": "20bcb8a8a75912425167362b962ad3369d54a357f2e47052b5567ba67d7d6e3c",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "justification": "The existential supplies certLookup nestedCert8959 on the full interval at level 8. The checked keys cover all possible edge endpoints, equal labels cannot occur on an edge, and both stored and default labels meet the deadline. No certificate validity premise remains.",
-      "witness_coverage": "inapplicable"
+      "is_main": false,
+      "witness_coverage": "inapplicable",
+      "justification": "Lean proves that some c is list-nested at N = 8959 and k = 8, by a kernel check of a stored colouring. The statement is existence only, as in the source."
     },
     {
-      "claim_id": "colorable_8960",
-      "is_main": false,
+      "id": "colorable_8960",
       "informal_statement": "Certificate for the corollary: `G_8960^(8)` has a proper 12-colouring.",
       "lean_theorem": "GcdOmegaGraphNestedColouringsThreshold.colorable_8960",
       "lean_statement_sha256": "66ba1e0f791d9c5dfc21be7388a94f16af8e517b6a183fa09b5cada5c89276c8",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "justification": "Lean constructs a proper colouring into Fin 12 from proper12Cert8960, with every edge endpoint covered. This proves 12-colourability at level 8 and size 8960. The scaled clique has π(35)+1 = 12 members, so all labels are forced to occur even though Colorable has no surjectivity clause.",
-      "witness_coverage": "inapplicable"
+      "is_main": false,
+      "witness_coverage": "inapplicable",
+      "justification": "Lean proves Mathlib's Colorable 12 for GcdOmegaGraphNestedColouringsThreshold.G 8960 8, by a kernel check of a stored colouring. It does not say that 12 is least, and neither does the source."
     }
   ],
   "footgun_signoffs": [
     {
       "declaration": "GcdOmegaGraphNestedColouringsThreshold.deadline",
       "kind": "division_operator",
-      "justification": "The natural quotient by 2^k gives ⌊x/2^k⌋ for every k and x. The divisor is positive even at k = 0, and a quotient of zero gives prime count zero."
+      "justification": "The division is the floor of x / 2^k in the source definition of the deadline. The divisor 2^k is never zero."
     },
     {
       "declaration": "GcdOmegaGraphNestedColouringsThreshold.halfLift",
       "kind": "division_operator",
-      "justification": "The branch using x / 2 requires 2 ∣ x, so the quotient is exact. The divisor is positive, and odd inputs use the constant zero branch."
+      "justification": "The quotient x / 2 is taken only in the branch where 2 divides x, so it is exact."
     },
     {
       "declaration": "GcdOmegaGraphNestedColouringsThreshold.half_threshold",
       "kind": "division_operator",
-      "justification": "Natural division by the positive integer 2 floors the odd numerator 35·2^k−1 for k ≥ 1. This is the floor in the stated identity."
+      "justification": "The division is the floor written in the source identity, with divisor 2."
     },
     {
       "declaration": "GcdOmegaGraphNestedColouringsThreshold.half_threshold",
       "kind": "nat_truncating_sub",
-      "justification": "The assumption 1 ≤ k makes k−1 the ordinary predecessor. Each product from which one is subtracted is at least 35, so no subtraction loses information."
+      "justification": "With 1 <= k assumed, k - 1 is the true predecessor, and 35 * 2^k and 35 * 2^(k - 1) are both at least 1, so no subtraction truncates."
     },
     {
       "declaration": "GcdOmegaGraphNestedColouringsThreshold.isNested_halfLift",
       "kind": "division_operator",
-      "justification": "The input size N / 2 is ⌊N/2⌋, including for odd N. Since N ≥ 2, the interval contains every positive half of an even vertex through N."
+      "justification": "N / 2 is the floor of N / 2 in the source, with divisor 2."
     },
     {
       "declaration": "GcdOmegaGraphNestedColouringsThreshold.isNested_halfLift",
       "kind": "nat_truncating_sub",
-      "justification": "The lower bound k ≥ 1 makes the source level k−1 exact. The level is zero at k = 1, as intended."
+      "justification": "The theorem assumes 1 <= k, so k - 1 is the true predecessor."
     },
     {
       "declaration": "GcdOmegaGraphNestedColouringsThreshold.isProperColouring_halfLift",
       "kind": "division_operator",
-      "justification": "The halved graph and the pointwise palette hypothesis use the same floor ⌊N/2⌋. The divisor 2 is positive and the interval contains exactly the halves of the positive even vertices through N."
+      "justification": "N / 2 is the floor of N / 2 in the source. It appears in the hypothesis that c' is proper and in the vertex range of its colour bound, and means the same in both."
     },
     {
       "declaration": "GcdOmegaGraphNestedColouringsThreshold.isProperColouring_halfLift",
       "kind": "nat_truncating_sub",
-      "justification": "The level subtraction k−1 cannot underflow by 1 ≤ k. The palette bound is expressed directly as a strict inequality with m."
+      "justification": "The theorem assumes 1 <= k, so the level k - 1 in the hypothesis on c' is the true predecessor."
     },
     {
       "declaration": "GcdOmegaGraphNestedColouringsThreshold.scaledClique",
       "kind": "division_operator",
-      "justification": "As 2^k is positive, p ≤ ⌊n/2^k⌋ is equivalent to 2^k·p ≤ n. The quotient therefore selects exactly the specified prime multipliers, including the upper endpoint."
+      "justification": "The primes p are taken up to floor(n / 2^k). Since 2^k is positive, this is the same as 2^k * p <= n, the condition in the source."
     },
     {
       "declaration": "GcdOmegaGraphNestedColouringsThreshold.scaledClique_spec",
       "kind": "division_operator",
-      "justification": "The cardinality uses the same natural floor quotient by positive 2^k as the prime filter. At n = 2^k it equals 1 before prime counting, so the clique consists of the base alone."
+      "justification": "The size is the prime count of floor(n / 2^k) plus one, with the floor written in the source. The divisor 2^k is never zero."
     }
   ],
-  "verdict": "PASS",
-  "blocking_reds": 0,
   "external_hypotheses": []
 }

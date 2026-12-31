@@ -166,8 +166,13 @@ review:
     library while Challenge.lean intentionally holds 21 sorry placeholders),
     the local kernel specification-comparison audit recorded in
     GcdOmegaGraphNestedColouringsThreshold/receipt.json (separately recording
-    the 21 compared Challenge.lean theorem targets, their 9 transitively-checked
-    project definitions, and the 32 Verify.lean axiom queries), and
+    the 21 compared Challenge.lean theorem targets, the 11 project constants
+    those statements reach, and the 32 Verify.lean axiom queries; the 11,
+    counted there as spec_comparator_definitions_checked, are the 9 definitions
+    written in Challenge.lean and the 2 auxiliary theorems G._proof_1 and
+    G._proof_2, in which Lean stores the proofs of the symm and loopless fields
+    of G, and the comparison checked the type and the value or proof term of
+    each of the 11), and
     GcdOmegaGraphNestedColouringsThreshold/Sanity.lean (22 witness declarations
     in total: 14 theorem-hypothesis witnesses covering the 14 targets whose
     hypothesis coverage receipt.json marks required, 4 parameter-only

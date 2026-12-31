@@ -3,6 +3,14 @@
   "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that an earlier audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does. The two digests of such a file belong to two stages. Audited: `dossier_sha256` is the digest at an earlier audit, before the comments were edited. Shipped: `reader_sha256` is the digest in the commit that holds this list, and `per_file_sha256` in `receipt.json`, which was issued again after those edits, gives the same one for each file it lists. The signature of the Lean code, `dossier_code_sha256`, is the same at both stages. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
   "files": [
     {
+      "path": ".zenodo.json",
+      "source_sha256": "23d6348366f26ff156c50f12ab61a7a1364dcd98df30b98ca4bba0f656c6c647",
+      "source_lines": 58,
+      "reader_sha256": "9f713bb9532776cc6f2fbd2ad5fb474bc8f905094e5d561e6dea1ff3b40aa419",
+      "reader_lines": 83,
+      "summary": "standalone reader metadata export"
+    },
+    {
       "path": "GcdOmegaGraphNestedColouringsThreshold/Basic.lean",
       "source_sha256": "e5d1a94e7cf338a7b842b7905a9a5ee9092820ad44c1764b1a023d18172c73c8",
       "source_lines": 548,
@@ -376,18 +384,18 @@
     },
     {
       "path": "GcdOmegaGraphNestedColouringsThreshold/fidelity.json",
-      "source_sha256": "f8e25f5cd50907db0e1d111a9b6e56f5ed03c69bb2ff7fbcecd9b011c5254027",
-      "source_lines": 331,
-      "reader_sha256": "273e96dbdb8e4655b5ce8abe2e4a46191e64a582955a6b6344af57384e85038e",
+      "source_sha256": "42b31f664a47ad6b8a1d83fe9424318e24b481f9eab06450245e2d8c87c74805",
+      "source_lines": 336,
+      "reader_sha256": "2cfa91b122fc58cbbfdf8116e50080625ae584081ad29a5533d586a7efd6df07",
       "reader_lines": 313,
       "summary": "standalone reader metadata export; reader prose normalized"
     },
     {
       "path": "GcdOmegaGraphNestedColouringsThreshold/receipt.json",
-      "source_sha256": "eff1a7009c5f68bf1f865838b9be2dad1a3ba90b3c8f056518be431c4cd2e34e",
-      "source_lines": 2091,
-      "reader_sha256": "4860163e735195706a728144c4fad4ba69893843d950fa0544a0933648f81e37",
-      "reader_lines": 1801,
+      "source_sha256": "a9693c9a940aa4bbb175fff668926581766ba8f009f7423d92bfd1b0ec458453",
+      "source_lines": 2094,
+      "reader_sha256": "e749a8531d44bc00aea22df632360e98f4842b98ac7578eb4dd6f5d715397bd9",
+      "reader_lines": 1802,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
@@ -417,10 +425,10 @@
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "bb6ac6cdc8690b6085e5db6954895b96d9ace8178d1b4e45227b43c9e88b1b18",
-      "source_lines": 237,
-      "reader_sha256": "b3946ac1cdd2be8b742cee78cacff46e84ddec7de6d9833403fa457769d9a27e",
-      "reader_lines": 234,
+      "source_sha256": "40b242c51262dfb356a40159750e49155bddc5dea7407dff6afaf5b6897ecfa2",
+      "source_lines": 242,
+      "reader_sha256": "3eb332aaee25589c1dc4687a8d3befb5bd16b76d0454c37f5421824f7ec1591e",
+      "reader_lines": 239,
       "summary": "standalone reader metadata export"
     },
     {
