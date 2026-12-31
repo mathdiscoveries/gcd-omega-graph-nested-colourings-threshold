@@ -1,4 +1,4 @@
-"""Hermetic exact replay for Draft 6 of the gcd-Omega nested-colourings manuscript.
+"""Hermetic exact replay for the gcd-Omega nested-colourings manuscript.
 
 Every computed quantity printed in the manuscript is derived here from first
 principles and from the SHA-256-pinned Lean receipt, sanity, and certificate
